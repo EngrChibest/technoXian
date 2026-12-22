@@ -246,7 +246,7 @@ export default function CorporateClubForm() {
             <TextField
               required
               fullWidth
-              label="Email Address of Organization's Rep"
+              label="Organization Rep Email"
               name="repEmail"
               type="email"
               placeholder="Example: user@website.com"
@@ -260,7 +260,7 @@ export default function CorporateClubForm() {
             <TextField
               required
               fullWidth
-              label="Contact Number of Organization's Rep"
+              label="Organization Rep Phone"
               name="repPhone"
               type="tel"
               placeholder="Example: +234 915 644 4478"

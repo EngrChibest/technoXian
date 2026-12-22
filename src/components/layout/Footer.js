@@ -127,6 +127,7 @@ const Footer = ({ className, topOuterDivider, topDivider, ...props }) => {
                             style={{ color: "#727272" }}
                             href="https://goo.gl/maps/GBFMVqU6aRVPsMNe9"
                             target="_blank"
+                            rel="noopener noreferrer"
                           >
                             Abuja, Nigeria
                           </a>
@@ -175,7 +176,7 @@ const Footer = ({ className, topOuterDivider, topDivider, ...props }) => {
               className="footer-copyright"
               style={{ color: "#9CA9B3", textAlign: "center" }}
             >
-              &copy; {currentYear} TechnoXian Nigeria. All right reserved
+              &copy; {currentYear} TechnoXian Nigeria. All rights reserved.
             </div>
           </div>
         </div>

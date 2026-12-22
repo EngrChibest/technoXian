@@ -99,9 +99,9 @@ export default function WRCRegistrationForm() {
 
   return (
     <InbuiltFormWrapper
-      title="WORLD ROBOTICS CHAMPIONSHIP’2026"
-      subtitle="JULY 2–5, 2026 — Learning, Sharing, Competing, Winning! Youngsters from around the world coming together to challenge in 10 categories."
-      submitLabel="Register for WRC 2026"
+      title="WORLD ROBOTICS CHAMPIONSHIP"
+      subtitle="Learning, Sharing, Competing, Winning! Register your interest to join youngsters from around the world competing across 10 robotics categories."
+      submitLabel="Register for WRC"
       submitting={submitting}
       serverError={serverError}
       successMessage={successMessage}
@@ -159,8 +159,9 @@ export default function WRCRegistrationForm() {
           <TextField
             required
             fullWidth
-            label="Current City of Residence"
+            label="City of Residence"
             name="cityOfResidence"
+            placeholder="e.g. Abuja, Lagos"
             value={formData.cityOfResidence}
             onChange={handleChange}
             error={Boolean(errors.cityOfResidence)}
