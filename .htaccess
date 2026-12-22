@@ -1,11 +1,16 @@
 <IfModule mod_rewrite.c>
-
   RewriteEngine On
   RewriteBase /
+
+  # Do not rewrite PHP API routes
+  RewriteRule ^api/ - [L]
+
+  # Serve existing files, directories, and index.html directly
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
 
+  # Fall back to React Router SPA entry point
+  RewriteRule . /index.html [L]
 </IfModule>

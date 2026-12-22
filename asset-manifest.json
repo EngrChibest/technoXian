@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.c1ac667a.css",
-    "main.js": "/static/js/main.2f93ef74.js",
+    "main.js": "/static/js/main.7a282438.js",
     "static/media/volunteer-hero.png": "/static/media/volunteer-hero.22040af518b50c66b83b.png",
     "static/media/robo-club-2.png": "/static/media/robo-club-2.8e26035cd03c8bd55b9a.png",
     "static/media/corporate-hero.png": "/static/media/corporate-hero.88796ca0500345dc323a.png",
@@ -69,10 +69,10 @@
     "index.html": "/index.html",
     "static/media/bodered.svg": "/static/media/bodered.e9102b6d3b53ae30295a.svg",
     "main.c1ac667a.css.map": "/static/css/main.c1ac667a.css.map",
-    "main.2f93ef74.js.map": "/static/js/main.2f93ef74.js.map"
+    "main.7a282438.js.map": "/static/js/main.7a282438.js.map"
   },
   "entrypoints": [
     "static/css/main.c1ac667a.css",
-    "static/js/main.2f93ef74.js"
+    "static/js/main.7a282438.js"
   ]
 }
