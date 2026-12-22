@@ -1,0 +1,79 @@
+name: Deploy to cPanel (technoxiannigeria.com)
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build React App & Deploy to cPanel
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+
+      - name: Build production bundle
+        env:
+          CI: 'false'
+        run: npm run build
+
+      - name: Verify build output includes PHP API and .htaccess
+        run: |
+          test -f build/index.html
+          test -f build/.htaccess
+          test -f build/api/submit.php
+          test -f build/api/db.php
+          test -f build/api/.htaccess
+
+      - name: Check required cPanel FTP secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$FTP_SERVER" ] && missing="$missing FTP_SERVER"
+          [ -z "$FTP_USERNAME" ] && missing="$missing FTP_USERNAME"
+          [ -z "$FTP_PASSWORD" ] && missing="$missing FTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing required GitHub Actions secrets:$missing. Add them under Settings -> Secrets and variables -> Actions (see CPANEL_DEPLOYMENT.md)."
+            exit 1
+          fi
+
+      - name: Deploy build/ to cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ vars.FTP_PORT || '21' }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: ${{ vars.FTP_SECURITY || 'loose' }}
+          local-dir: ./build/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          timeout: 120000
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            api/config.php
+            .well-known/**
+            cgi-bin/**
