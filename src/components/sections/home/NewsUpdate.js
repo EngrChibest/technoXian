@@ -3,9 +3,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 // Import Swiper styles
 // Import Swiper styles
-import 'swiper/swiper.min.css'
-import 'swiper/modules/pagination/pagination.min.css'
-import "swiper/modules/navigation/navigation.min.css";
+import 'swiper/css'
+import 'swiper/css/pagination'
+import 'swiper/css/navigation'
 
 // import required modules
 import { Autoplay, Pagination} from "swiper";

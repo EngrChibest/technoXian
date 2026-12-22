@@ -1,210 +1,222 @@
-import React, { useRef } from 'react';
-import { Alert, Box, Button, Modal, TextField, Typography } from '@mui/material';
+import React, { useState } from 'react';
+import { Box, Button, Modal, TextField, Typography } from '@mui/material';
 import PrimaryButton from '../../elements/PrimaryButton';
-import emailjs from '@emailjs/browser';
 import ErrorIcon from '@mui/icons-material/Error';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Link } from 'react-router-dom';
+import { EMAIL_REGEX, submitFormToDatabase } from '../../../utils/formApi';
 
-export default function ContactForm(){
-    const regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    const [open, setOpen] = React.useState(false);
-    const [error, setError] = React.useState({});
-    const [valid, setValid] = React.useState(false);
-    const [formData, setFormData] = React.useState(
-      {fullName: "", email: "", subject: "", message: ""}
-    )
+const modalStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: { xs: '90%', sm: 400 },
+  bgcolor: 'background.paper',
+  textAlign: 'center',
+  boxShadow:
+    'rgb(145 158 171 / 20%) 0px 11px 15px -7px, rgb(145 158 171 / 14%) 0px 24px 38px 3px, rgb(145 158 171 / 12%) 0px 9px 46px 8px',
+  padding: '32px',
+  borderRadius: '25px',
+};
 
-    const handleOpen = () => setOpen(true);
-    const handleClose = () => setOpen(false);
-    const form = useRef()
+const INITIAL_STATE = { fullName: '', email: '', subject: '', message: '' };
 
-    const style = {
-      position: 'absolute',
-      top: '50%',
-      left: '50%',
-      transform: 'translate(-50%, -50%)',
-      width: 400,
-      bgcolor: 'background.paper',
-      boxShadow: 24,
-      textAlign: 'center',
-      boxShadow: "rgb(145 158 171 / 20%) 0px 11px 15px -7px, rgb(145 158 171 / 14%) 0px 24px 38px 3px, rgb(145 158 171 / 12%) 0px 9px 46px 8px",
-      padding: "32px",
-      borderRadius: "25px"
-    };
+export default function ContactForm() {
+  const [modalState, setModalState] = useState({ open: false, type: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [formData, setFormData] = useState(INITIAL_STATE);
 
-    function isValidForm(values) {
-        const errors ={};
-        if (!values.fullName){
-          errors.fullName = "Name is required !  ";
-        } else if (values.fullName.length > 20) {
-          errors.fullName = 'Name cannot exceed 20 characters !  ';
-        } else if (!isNaN(values.fullName)) {
-          errors.fullName = "Must input string !  ";
-        }
-    
-        if (!values.email){
-          errors.email = "Email is required !  ";
-        }  else if (!regex.test(values.email)){
-           errors.email = "This is not a valid email !  ";
-        };
+  const handleClose = () => setModalState((prev) => ({ ...prev, open: false }));
 
-        if (!values.subject){
-        errors.subject = "Subject is required !";
-        }
+  function validateForm(values) {
+    const nextErrors = {};
+    if (!values.fullName.trim()) {
+      nextErrors.fullName = 'Full Name is required.';
+    } else if (values.fullName.trim().length > 150) {
+      nextErrors.fullName = 'Full Name cannot exceed 150 characters.';
+    } else if (!isNaN(values.fullName.trim())) {
+      nextErrors.fullName = 'Please enter a valid name.';
+    }
 
-        if (!values.message){
-        errors.message = "Message is required !";
-        }
-        return errors;
-    
+    if (!values.email.trim()) {
+      nextErrors.email = 'Email is required.';
+    } else if (!EMAIL_REGEX.test(values.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+
+    if (!values.subject.trim()) {
+      nextErrors.subject = 'Subject is required.';
+    }
+
+    if (!values.message.trim()) {
+      nextErrors.message = 'Message is required.';
+    }
+    return nextErrors;
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  }
+
+  async function submitForm(event) {
+    event.preventDefault();
+    const validationErrors = validateForm(formData);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      setModalState({
+        open: true,
+        type: 'error',
+        message: Object.values(validationErrors).join(' '),
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    const result = await submitFormToDatabase('contact', formData, honeypot);
+    setSubmitting(false);
+
+    if (result.ok) {
+      setFormData(INITIAL_STATE);
+      setErrors({});
+      setModalState({
+        open: true,
+        type: 'success',
+        message: result.message || 'Thanks for your submission!',
+      });
+    } else {
+      if (result.errors && Object.keys(result.errors).length > 0) {
+        setErrors(result.errors);
       }
-    
-      function handleChange (e){
-        const {name, value} = e.target
-        setFormData({ ...formData, [name]: value});
-      }
-        
-        function submitForm(event){
-          event.preventDefault()
-          setOpen(true)
-          
-          setError(isValidForm(formData))
-          
-          setValid(true)
-          console.log(valid)
-          
+      setModalState({
+        open: true,
+        type: 'error',
+        message: result.message || 'Unable to submit your message right now.',
+      });
+    }
+  }
 
-          if (formData.fullName && formData.email && formData.subject && formData.message){
-            if((formData.fullName.length <= 20 && isNaN(formData.fullName)) && regex.test(formData.email)){
-              emailjs.sendForm(
-                "service_rrnwta1",
-                // service_xebv99g
-                "template_kdqz52f",
-                // template_brdmdz5
-                form.current,
-                "gKdEXk3FIbAD9UjWJ"
-                // user_5DWzDq3qay2fpLzpX1XoN
-              )
-              .then(
-                (result) => {
-                  console.log(result.text);
-                },
-                (error) => {
-                  console.log(error.text);
-                }
-              );
-              setFormData({fullName: '', email: '',subject: "", message: ""})
-            }
-          } 
-          //setFormData({fullName: '', email: '',subject: "", message: ""})
-        }
-
-    return(
-        <Box className='Contact-form-box' data-aos="fade-up">
-          {Object.keys(error).length ? <center> 
-            <Modal
-            keepMounted
-            open={open}
-            onClose={handleClose}
-          >
-            <Box sx={style} style={{color: 'red'}}>
-              <ErrorIcon sx={{fontSize: '100px'}}/>
-              <Typography id="keep-mounted-modal-title" variant="h6" component="h2" style={{color: 'red'}}>
-                Error Submiting This Form!
+  return (
+    <Box className='Contact-form-box' data-aos="fade-up">
+      <Modal keepMounted open={modalState.open} onClose={handleClose}>
+        <Box sx={modalStyle} style={{ color: modalState.type === 'success' ? 'green' : 'red' }}>
+          {modalState.type === 'success' ? (
+            <>
+              <CheckCircleIcon sx={{ fontSize: '90px' }} />
+              <Typography variant="h6" component="h2" sx={{ mt: 1, mb: 1 }}>
+                {modalState.message}
               </Typography>
-              <Typography id="keep-mounted-modal-description" sx={{ mt: 2, mb: 4 }}>
-                {error.fullName}  { error.email}  
-                { error.subject} {error.message}
+              <Link to='/'>
+                <Button onClick={handleClose} variant="contained" sx={{ backgroundColor: '#00A859', mt: 3 }}>
+                  Continue
+                </Button>
+              </Link>
+            </>
+          ) : (
+            <>
+              <ErrorIcon sx={{ fontSize: '90px' }} />
+              <Typography variant="h6" component="h2" style={{ color: 'red' }}>
+                Error Submitting This Form
               </Typography>
-
-              <Button onClick={handleClose} variant="contained" sx={{backgroundColor:'#00B9BC'}}>Continue</Button>
-            </Box>
-          </Modal>
-          </center> : <center></center>}
-        {!Object.keys(error).length && valid && <center> 
-            <Modal
-              keepMounted
-              open={open}
-              onClose={handleClose}
-            >
-              <Box sx={style} style={{color: 'green'}}>
-                <CheckCircleIcon sx={{fontSize: '100px'}}/>
-                <Typography id="keep-mounted-modal-title" variant="h6" component="h6" style={{mt: 2, mb: 5 }}>
-                  Thanks for your submission
-                </Typography>
-
-                <Link to='/'>
-                  <Button onClick={handleClose} variant="contained" sx={{backgroundColor:'#00B9BC', mt: 5}}>Continue</Button>
-                </Link>
-              </Box>
-            </Modal>
-          </center>}
-            <h3 className="mt-0 mb-16 reveal-from-bottom contact-h3" data-reveal-delay="200" style={{color: '#000000', marginTop: '40px'}}>
-                Drop us a line
-            </h3>
-            <Typography variant='p' className='form-subtitle' fontSize={'17px'} sx={{lineHeight: '25px'}}>
-                Please feel free to contact us if you have any further questions or concerns. 
-            </Typography>
-            <Box
-                component="form"
-                sx={{
-                    '& .MuiTextField-root': { width: '100%' },
-                }}
-                ref={form}
-                autoComplete="off"
-                onSubmit={submitForm}
-            >
-              <center>
-                <TextField
-                id="standard-password-input"
-                label="Full Name"
-                type="text"
-                variant="standard"
-                name='fullName'
-                value={formData.fullName}
-                onChange={handleChange}
-
-                sx={{mt: '30px'}}
-                />
-                <TextField
-                id="standard-password-input"
-                label="Email"
-                type="email"
-                variant="standard"
-                name='email'
-                value={formData.email}
-                onChange={handleChange}                    
-
-                sx={{mt: '30px'}}
-                />
-                <TextField
-                id="standard-password-input"
-                label="Subject"
-                type="text"
-                variant="standard"
-                name='subject'
-                value={formData.subject}
-                onChange={handleChange}
-
-                sx={{mt: '30px'}}
-                />
-                <TextField
-                id="standard-password-input"
-                label="Your Message"
-                type="text"
-                variant="standard"
-                name='message'
-                value={formData.message}
-                onChange={handleChange}
-
-                sx={{mt: '30px'}}
-                />
-                <div style={{ marginTop: '8%', marginBottom: '8%'}}>
-                    <PrimaryButton text={'Submit'} bgColor={'#00A859'}/>
-                </div>
-              </center>
-            </Box>
+              <Typography sx={{ mt: 2, mb: 3 }}>
+                {modalState.message}
+              </Typography>
+              <Button onClick={handleClose} variant="contained" sx={{ backgroundColor: '#00B9BC' }}>
+                Continue
+              </Button>
+            </>
+          )}
         </Box>
-    )
+      </Modal>
+
+      <h3 className="mt-0 mb-16 reveal-from-bottom contact-h3" data-reveal-delay="200" style={{ color: '#000000', marginTop: '40px' }}>
+        Drop us a line
+      </h3>
+      <Typography variant='body1' className='form-subtitle' fontSize={'17px'} sx={{ lineHeight: '25px' }}>
+        Please feel free to contact us if you have any further questions or concerns.
+      </Typography>
+      <Box
+        component="form"
+        sx={{
+          '& .MuiTextField-root': { width: '100%' },
+        }}
+        noValidate
+        autoComplete="off"
+        onSubmit={submitForm}
+      >
+        <Box sx={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }} aria-hidden="true">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </Box>
+        <center>
+          <TextField
+            id="contact-fullName"
+            label="Full Name"
+            type="text"
+            variant="standard"
+            name='fullName'
+            value={formData.fullName}
+            onChange={handleChange}
+            error={Boolean(errors.fullName)}
+            helperText={errors.fullName}
+            sx={{ mt: '30px' }}
+          />
+          <TextField
+            id="contact-email"
+            label="Email"
+            type="email"
+            variant="standard"
+            name='email'
+            value={formData.email}
+            onChange={handleChange}
+            error={Boolean(errors.email)}
+            helperText={errors.email}
+            sx={{ mt: '30px' }}
+          />
+          <TextField
+            id="contact-subject"
+            label="Subject"
+            type="text"
+            variant="standard"
+            name='subject'
+            value={formData.subject}
+            onChange={handleChange}
+            error={Boolean(errors.subject)}
+            helperText={errors.subject}
+            sx={{ mt: '30px' }}
+          />
+          <TextField
+            id="contact-message"
+            label="Your Message"
+            type="text"
+            multiline
+            minRows={3}
+            variant="standard"
+            name='message'
+            value={formData.message}
+            onChange={handleChange}
+            error={Boolean(errors.message)}
+            helperText={errors.message}
+            sx={{ mt: '30px' }}
+          />
+          <div style={{ marginTop: '8%', marginBottom: '8%', opacity: submitting ? 0.7 : 1, pointerEvents: submitting ? 'none' : 'auto' }}>
+            <PrimaryButton text={submitting ? 'Submitting...' : 'Submit'} bgColor={'#00A859'} />
+          </div>
+        </center>
+      </Box>
+    </Box>
+  );
 }

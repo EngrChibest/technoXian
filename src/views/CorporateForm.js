@@ -1,33 +1,32 @@
 import { Grid } from "@mui/material";
 import React from "react";
 import Image from "../components/elements/Image";
-import LayoutDefault from '../layouts/LayoutDefault'
+import CorporateClubForm from "../components/forms/CorporateClubForm";
+import LayoutDefault from '../layouts/LayoutDefault';
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-export default function CorporateForm () {
+export default function CorporateForm() {
+  React.useEffect(() => {
+    AOS.init({ easing: 'ease-out-back', duration: 1200, once: true });
+  }, []);
 
-    React.useEffect(() => {
-      setTimeout(function() {
-      AOS.init({ easing: 'ease-out-back', duration: 3000, startEvent: 'DOMContentLoaded', once: false});
-    }, []); })
-
-    return (
-      <LayoutDefault>
-      <div className="container-sm" >
-          <Grid container sx={{mt: '15%', mx: 'auto'}} data-aos="fade-up">
-            <Grid item xs={12} sm={5} md={5}>
-              <Image
-                src={require('../../src/assets/images/section/form/corporate.png')}
-                alt="Hero" 
-                style={{height: '90vh', objectFit: 'cover'}}
-              />
-            </Grid>
-            <Grid item xs={12} sm={7} md={7} className='form-margin' data-aos="fade-up">
-                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScfqK9J3ExtPWDjRXugdsqjP4iMQ1g5-IxRy4axYSuNoUYFXQ/viewform?embedded=true" className='form-dimension' frameborder="0">Loading…</iframe>
-            </Grid>
+  return (
+    <LayoutDefault>
+      <div className="container-sm" style={{ paddingBottom: '64px' }}>
+        <Grid container spacing={4} sx={{ mt: { xs: '110px', md: '130px' }, mx: 'auto', alignItems: 'flex-start' }} data-aos="fade-up">
+          <Grid item xs={12} md={5}>
+            <Image
+              src={require('../../src/assets/images/section/form/corporate.png')}
+              alt="TechnoXian Corporate Club"
+              style={{ width: '100%', maxHeight: '760px', objectFit: 'cover', borderRadius: '16px' }}
+            />
           </Grid>
+          <Grid item xs={12} md={7}>
+            <CorporateClubForm />
+          </Grid>
+        </Grid>
       </div>
-      </LayoutDefault>
-    )
+    </LayoutDefault>
+  );
 }

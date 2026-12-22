@@ -21,7 +21,7 @@ import ScrollToTop from './ScrollToTop';
 
 const AppRoute = () => {
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL}>
       <ScrollToTop/>
       <PopUpModal/>
       <Routes>
