@@ -63,26 +63,11 @@ All 7 website forms submit directly to your domain's MySQL database via PHP (`/a
 
 ---
 
-## Step 4: Create `public_html/api/config.php` on cPanel (One-Time)
+## Step 4: Database Configuration (`api/config.php`)
 
-1. In cPanel **File Manager**, open `public_html/api/`.
-2. Copy `config.example.php` to `config.php` (in `public_html/api/config.php`).
-3. Edit `public_html/api/config.php` with your Step 1 MySQL credentials:
-   ```php
-   return [
-       'db_host' => 'localhost',
-       'db_port' => 3306,
-       'db_name' => 'YOUR_CPANEL_DB_NAME',
-       'db_user' => 'YOUR_CPANEL_DB_USER',
-       'db_pass' => 'YOUR_CPANEL_DB_PASSWORD',
-       'db_charset' => 'utf8mb4',
-       'allowed_origins' => [
-           'https://technoxiannigeria.com',
-           'https://www.technoxiannigeria.com',
-       ],
-   ];
-   ```
-   *(Direct web access to `config.php` and `db.php` is automatically blocked by `public_html/api/.htaccess`.)*
+- **Automatic (via GitHub Secrets):** If `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` are saved under **Settings → Secrets and variables → Actions**, the workflow automatically generates and deploys `public_html/api/config.php` on every run—you do not need to edit it manually on cPanel.
+- **Manual fallback:** If you prefer not to store DB secrets in GitHub, copy `public_html/api/config.example.php` to `public_html/api/config.php` in cPanel **File Manager** and fill in your credentials. The workflow automatically preserves a manual `api/config.php`.
+- Direct web access to `config.php` and `db.php` is always blocked by `public_html/api/.htaccess`.
 
 ---
 

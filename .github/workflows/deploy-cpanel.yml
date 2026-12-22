@@ -33,6 +33,44 @@ jobs:
           CI: 'false'
         run: npm run build
 
+      - name: Generate build/api/config.php from GitHub Secrets (if configured)
+        id: db_config
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+        run: |
+          if [ -n "$DB_NAME" ] && [ -n "$DB_USER" ] && [ -n "$DB_PASS" ]; then
+            node -e '
+              const fs = require("fs");
+              const esc = (v) => String(v).replace(/\\/g, "\\\\").replace(/\x27/g, "\\\x27");
+              const host = process.env.DB_HOST || "localhost";
+              const content = [
+                "<?php",
+                "return [",
+                `    \x27db_host\x27 => \x27${esc(host)}\x27,`,
+                "    \x27db_port\x27 => 3306,",
+                `    \x27db_name\x27 => \x27${esc(process.env.DB_NAME)}\x27,`,
+                `    \x27db_user\x27 => \x27${esc(process.env.DB_USER)}\x27,`,
+                `    \x27db_pass\x27 => \x27${esc(process.env.DB_PASS)}\x27,`,
+                "    \x27db_charset\x27 => \x27utf8mb4\x27,",
+                "    \x27allowed_origins\x27 => [",
+                "        \x27https://technoxiannigeria.com\x27,",
+                "        \x27https://www.technoxiannigeria.com\x27,",
+                "    ],",
+                "];",
+                "",
+              ].join("\n");
+              fs.writeFileSync("build/api/config.php", content, { mode: 0o600 });
+            '
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+            echo "Generated build/api/config.php from GitHub Secrets."
+          else
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+            echo "DB secrets not set; existing api/config.php on cPanel will be preserved."
+          fi
+
       - name: Verify build output includes PHP API and .htaccess
         run: |
           test -f build/index.html
@@ -56,7 +94,30 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy build/ to cPanel via FTPS
+      - name: Deploy build/ to cPanel via FTPS (with generated api/config.php)
+        if: steps.db_config.outputs.generated == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ vars.FTP_PORT || '21' }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: ${{ vars.FTP_SECURITY || 'loose' }}
+          local-dir: ./build/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          timeout: 120000
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            .well-known/**
+            cgi-bin/**
+
+      - name: Deploy build/ to cPanel via FTPS (preserving manual api/config.php)
+        if: steps.db_config.outputs.generated != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
