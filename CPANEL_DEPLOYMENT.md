@@ -75,3 +75,21 @@ All 7 website forms submit directly to your domain's MySQL database via PHP (`/a
 
 1. Confirm `technoxiannigeria.com` DNS **A record** points to your **cPanel server IP** (not GitHub Pages).
 2. Submit a test entry on `https://technoxiannigeria.com/register` (or `/contact`) and verify the new row appears in **phpMyAdmin**.
+
+---
+
+## Step 6: Student & Staff Course Portal (`/login`)
+
+The portal uses the same cPanel MySQL database (`api/config.php`) and automatically creates its 7 `portal_*` tables on first request (they are also included in `database/schema.sql`):
+
+- `portal_users`, `portal_sessions`, `portal_courses`, `portal_enrollments`, `portal_lessons`, `portal_lesson_progress`, `portal_announcements`
+
+### First-Time Administrator Setup
+1. Visit `https://technoxiannigeria.com/login` after deployment.
+2. When no staff/admin account exists yet, an **Admin Setup** tab is shown once to create the primary administrator account.
+3. Once created, sign in as Admin to:
+   - Create courses with fees (`₦`) and payment instructions.
+   - Add lessons/modules and post course announcements.
+   - Create additional **Staff** or **Admin** accounts under **Users & Staff**.
+   - Review student payment references under **Payment Approvals** and click **Verify & Approve** (or **Reject** with a reason) to unlock course content for verified students.
+

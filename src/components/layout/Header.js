@@ -1,11 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import LoginIcon from '@mui/icons-material/Login';
+import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 import Logo from '../../assets/images/nav-logo.png';
-import { Button, Menu, MenuItem } from '@mui/material';
-import { styled, useTheme } from '@mui/material/styles';
+import { Button } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { useAuth } from '../../context/AuthContext';
 
 const propTypes = {
   navPosition: PropTypes.string,
@@ -38,6 +41,7 @@ const Header = ({
   const nav = useRef(null);
   const hamburger = useRef(null);
   const theme = useTheme();
+  const { user, dashboardPath } = useAuth();
 
   useEffect(() => {
     isActive && openMenu();
@@ -252,14 +256,44 @@ const Header = ({
                   {!hideSignin &&
                     <ul
                       className="list-reset header-nav-right"
+                      style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}
                     >
-                      <li style={{border: 'none'}}>
-                        <Link to='/register' className='btn-align'>
-                          <Button 
+                      <li style={{ border: 'none' }}>
+                        <Link
+                          to={user ? dashboardPath : '/login'}
+                          onClick={closeMenu}
+                          className="btn-align"
+                          id="header-signin-link"
+                        >
+                          <Button
+                            variant="outlined"
+                            startIcon={user ? <DashboardOutlinedIcon fontSize="small" /> : <LoginIcon fontSize="small" />}
+                            sx={{
+                              fontSize: '15px',
+                              fontWeight: 600,
+                              textTransform: 'none',
+                              whiteSpace: 'nowrap',
+                              borderColor: '#00A859',
+                              color: '#00A859',
+                              '&:hover': {
+                                borderColor: '#008C4A',
+                                backgroundColor: '#ECFDF5',
+                              },
+                            }}
+                          >
+                            {user ? 'Dashboard' : 'Sign In'}
+                          </Button>
+                        </Link>
+                      </li>
+                      <li style={{ border: 'none' }}>
+                        <Link to="/register" onClick={closeMenu} className="btn-align">
+                          <Button
                             variant="contained"
                             sx={{
-                              fontSize: '16px',
-                              textTransform: 'capitalize'
+                              fontSize: '15px',
+                              fontWeight: 600,
+                              textTransform: 'none',
+                              whiteSpace: 'nowrap',
                             }}
                           >
                             Register

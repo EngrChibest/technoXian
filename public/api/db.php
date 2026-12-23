@@ -54,6 +54,7 @@ function tx_apply_cors(array $config): void
 
     if ($origin !== '' && in_array($origin, $allowed, true)) {
         header('Access-Control-Allow-Origin: ' . $origin);
+        header('Access-Control-Allow-Credentials: true');
         header('Vary: Origin');
     }
 
