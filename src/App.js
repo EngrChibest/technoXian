@@ -1,5 +1,6 @@
 import React from 'react';
 import AppRoute from './utils/AppRoute';
+import { AuthProvider } from './context/AuthContext';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 const App = () => {
@@ -9,7 +10,7 @@ const App = () => {
       primary: {
         light: '#11B96A',
         main: '#00A859',
-        dark: '#00A859',
+        dark: '#008C4A',
         contrastText: '#fff',
       }
     },
@@ -23,7 +24,9 @@ const App = () => {
 
   return (
     <ThemeProvider theme={theme}>
-      <AppRoute />
+      <AuthProvider>
+        <AppRoute />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

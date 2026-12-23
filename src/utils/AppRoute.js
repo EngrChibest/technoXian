@@ -16,6 +16,9 @@ import Volunteer from '../views/Volunteer';
 import VolunteerForm from '../views/VolunteerForm';
 import NXRLabForm from '../views/NXRLabFom';
 import PopUp from '../views/PopUp';
+import Login from '../views/Login';
+import StudentDashboard from '../views/StudentDashboard';
+import StaffDashboard from '../views/StaffDashboard';
 import PopUpModal from '../components/sections/popup/PopUpModal';
 import ScrollToTop from './ScrollToTop';
 
@@ -40,6 +43,9 @@ const AppRoute = () => {
         <Route path="/volunteer" element={<Volunteer />} />
         <Route path="/popup" element={<PopUp />} />
         <Route path="/volunteer-form" element={<VolunteerForm />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/dashboard/student" element={<StudentDashboard />} />
+        <Route path="/dashboard/staff" element={<StaffDashboard />} />
       </Routes>
     </Router>
   );

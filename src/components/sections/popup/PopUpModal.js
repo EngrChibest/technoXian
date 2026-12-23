@@ -1,19 +1,27 @@
 import React from 'react';
 import { Box, Button, IconButton, Modal, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import CloseIcon from '@mui/icons-material/Close';
 
 export default function PopUpModal() {
+  const location = useLocation();
+  const isPortalRoute =
+    location.pathname.startsWith('/login') || location.pathname.startsWith('/dashboard');
+
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
   React.useEffect(() => {
+    if (isPortalRoute) {
+      setOpen(false);
+      return undefined;
+    }
     const timer = setTimeout(() => {
       handleOpen();
     }, 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isPortalRoute]);
 
   const style = {
     position: 'absolute',
