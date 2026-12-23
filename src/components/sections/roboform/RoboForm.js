@@ -186,8 +186,9 @@ export default function RoboForm() {
           <TextField
             required
             fullWidth
-            label="Current City of Residence"
+            label="City of Residence"
             name="cityOfResidence"
+            placeholder="e.g. Abuja, Lagos"
             value={formData.cityOfResidence}
             onChange={handleChange}
             error={Boolean(errors.cityOfResidence)}

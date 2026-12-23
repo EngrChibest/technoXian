@@ -18,7 +18,7 @@ export default function PopUp() {
           <Grid item xs={12} md={5}>
             <Image
               src={require('../../src/assets/images/section/form/nxr-lab.jpg')}
-              alt="World Robotics Championship 2026"
+              alt="World Robotics Championship"
               style={{ width: '100%', maxHeight: '760px', objectFit: 'cover', borderRadius: '16px' }}
             />
           </Grid>

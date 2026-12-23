@@ -10,7 +10,7 @@ All 7 website forms submit directly to your domain's MySQL database via PHP (`/a
 | NXR LAB Inquiry | `/nxr-lab-form` | `nxr_lab_inquiries` |
 | Corporate Club Registration (3 sections) | `/corporate-form` | `corporate_registrations` |
 | Volunteer Registration Form | `/volunteer-form` | `volunteer_registrations` |
-| World Robotics Championship 2026 | `/popup` | `wrc_registrations` |
+| World Robotics Championship | `/popup` | `wrc_registrations` |
 | Contact Us | `/contact` | `contact_messages` |
 | Newsletter Subscription | `/` (Home) | `newsletter_subscribers` |
 
@@ -74,9 +74,4 @@ All 7 website forms submit directly to your domain's MySQL database via PHP (`/a
 ## Step 5: Verify DNS & Live Forms
 
 1. Confirm `technoxiannigeria.com` DNS **A record** points to your **cPanel server IP** (not GitHub Pages).
-2. Visit `https://technoxiannigeria.com/api/health.php` — you should see:
-   ```json
-   {"ok":true,"database":"connected","tables_found":7,"tables_expected":7,"missing_tables":[]}
-   ```
-3. Submit a test entry on `https://technoxiannigeria.com/register` (or `/contact`) and verify the new row appears in **phpMyAdmin**.
-4. *(Optional)* Delete `public_html/api/health.php` on cPanel once verified.
+2. Submit a test entry on `https://technoxiannigeria.com/register` (or `/contact`) and verify the new row appears in **phpMyAdmin**.
