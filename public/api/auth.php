@@ -14,11 +14,12 @@ declare(strict_types=1);
  * POST /api/auth.php?action=update_user_access (admin only — role switch & restrictions)
  * POST /api/auth.php?action=update_profile     (authenticated user)
  * POST /api/auth.php?action=change_password    (authenticated user)
+ * POST /api/auth.php?action=accept_terms       (authenticated user)
  */
 
 require_once __DIR__ . '/portal_bootstrap.php';
 
-const TX_USER_SELECT_COLS = '`id`, `portal_code`, `full_name`, `email`, `phone`, `title`, `role`, `is_active`, `access_restricted`, `read_only_restricted`, `admin_dashboard_restricted`, `restriction_reason`, `last_login_at`, `created_at`';
+const TX_USER_SELECT_COLS = '`id`, `portal_code`, `full_name`, `email`, `phone`, `title`, `role`, `is_active`, `access_restricted`, `read_only_restricted`, `admin_dashboard_restricted`, `restriction_reason`, `last_login_at`, `terms_accepted_at`, `terms_version`, `created_at`';
 
 try {
     $config = tx_load_config();
@@ -517,6 +518,41 @@ try {
         tx_json_response(200, [
             'success' => true,
             'message' => 'Password changed successfully.',
+        ]);
+    }
+
+    if ($action === 'accept_terms') {
+        $actor = tx_require_auth($pdo);
+        $version = tx_clean_str($payload['version'] ?? TX_CURRENT_TERMS_VERSION, 32);
+        if ($version === '') {
+            $version = TX_CURRENT_TERMS_VERSION;
+        }
+
+        $upd = $pdo->prepare(
+            'UPDATE `portal_users` SET `terms_accepted_at` = UTC_TIMESTAMP(), `terms_version` = ? WHERE `id` = ?'
+        );
+        $upd->execute([$version, $actor['id']]);
+
+        $stmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ? LIMIT 1');
+        $stmt->execute([$actor['id']]);
+        $updated = tx_format_user($stmt->fetch());
+
+        tx_log_activity(
+            $pdo,
+            $updated,
+            'Legal & Compliance',
+            'Terms & Policies Accepted',
+            "{$updated['fullName']} accepted TechnoXian Nigeria Terms & Policies ({$version}).",
+            'info',
+            'user',
+            $actor['id'],
+            $updated['fullName']
+        );
+
+        tx_json_response(200, [
+            'success' => true,
+            'message' => 'Terms and Policies accepted.',
+            'user'    => $updated,
         ]);
     }
 

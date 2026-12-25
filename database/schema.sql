@@ -147,6 +147,8 @@ CREATE TABLE IF NOT EXISTS `portal_users` (
   `admin_dashboard_restricted` TINYINT(1) NOT NULL DEFAULT 0,
   `restriction_reason` VARCHAR(255) NULL,
   `last_login_at` DATETIME NULL,
+  `terms_accepted_at` DATETIME NULL,
+  `terms_version` VARCHAR(32) NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),

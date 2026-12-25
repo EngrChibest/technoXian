@@ -12,6 +12,7 @@ require_once __DIR__ . '/db.php';
 
 const TX_SESSION_COOKIE = 'tx_portal_session';
 const TX_SESSION_TTL_SECONDS = 604800; // 7 days
+const TX_CURRENT_TERMS_VERSION = '2026-v1';
 
 function tx_column_exists(PDO $pdo, string $table, string $column): bool
 {
@@ -46,6 +47,8 @@ function tx_ensure_portal_schema(PDO $pdo): void
           `admin_dashboard_restricted` TINYINT(1) NOT NULL DEFAULT 0,
           `restriction_reason` VARCHAR(255) NULL,
           `last_login_at` DATETIME NULL,
+          `terms_accepted_at` DATETIME NULL,
+          `terms_version` VARCHAR(32) NULL,
           `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
           `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
           PRIMARY KEY (`id`),
@@ -309,6 +312,8 @@ function tx_ensure_portal_schema(PDO $pdo): void
         'admin_dashboard_restricted' => "ALTER TABLE `portal_users` ADD COLUMN `admin_dashboard_restricted` TINYINT(1) NOT NULL DEFAULT 0 AFTER `read_only_restricted`",
         'restriction_reason'         => "ALTER TABLE `portal_users` ADD COLUMN `restriction_reason` VARCHAR(255) NULL AFTER `admin_dashboard_restricted`",
         'last_login_at'              => "ALTER TABLE `portal_users` ADD COLUMN `last_login_at` DATETIME NULL AFTER `restriction_reason`",
+        'terms_accepted_at'          => "ALTER TABLE `portal_users` ADD COLUMN `terms_accepted_at` DATETIME NULL AFTER `last_login_at`",
+        'terms_version'              => "ALTER TABLE `portal_users` ADD COLUMN `terms_version` VARCHAR(32) NULL AFTER `terms_accepted_at`",
     ];
     foreach ($userMigrations as $col => $alterSql) {
         if (!tx_column_exists($pdo, 'portal_users', $col)) {
@@ -448,6 +453,8 @@ function tx_format_user(array $row): array
         'adminDashboardRestricted' => $adminRestricted,
         'restrictionReason'        => isset($row['restriction_reason']) && $row['restriction_reason'] !== null ? (string)$row['restriction_reason'] : '',
         'lastLoginAt'              => isset($row['last_login_at']) && $row['last_login_at'] !== null ? (string)$row['last_login_at'] : null,
+        'termsAcceptedAt'          => isset($row['terms_accepted_at']) && $row['terms_accepted_at'] !== null ? (string)$row['terms_accepted_at'] : null,
+        'termsVersion'             => isset($row['terms_version']) && $row['terms_version'] !== null ? (string)$row['terms_version'] : null,
         'createdAt'                => (string)($row['created_at'] ?? ''),
     ];
 }
@@ -463,7 +470,8 @@ function tx_current_user(PDO $pdo): ?array
     $stmt = $pdo->prepare(
         'SELECT u.`id`, u.`portal_code`, u.`full_name`, u.`email`, u.`phone`, u.`title`,
                 u.`role`, u.`is_active`, u.`access_restricted`, u.`read_only_restricted`,
-                u.`admin_dashboard_restricted`, u.`restriction_reason`, u.`last_login_at`, u.`created_at`
+                u.`admin_dashboard_restricted`, u.`restriction_reason`, u.`last_login_at`,
+                u.`terms_accepted_at`, u.`terms_version`, u.`created_at`
          FROM `portal_sessions` s
          INNER JOIN `portal_users` u ON u.`id` = s.`user_id`
          WHERE s.`token_hash` = ? AND s.`expires_at` > UTC_TIMESTAMP()

@@ -75,6 +75,14 @@ export const AuthProvider = ({ children }) => {
     return authApi.changePassword(payload);
   };
 
+  const acceptTerms = async (version) => {
+    const res = await authApi.acceptTerms(version);
+    if (res.ok && res.user) {
+      setUser(res.user);
+    }
+    return res;
+  };
+
   const effectiveRole = user ? user.effectiveRole || user.role : null;
   const isStaff = Boolean(effectiveRole === 'staff' || effectiveRole === 'admin');
   const isAdmin = Boolean(effectiveRole === 'admin');
@@ -99,6 +107,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         updateProfile,
         changePassword,
+        acceptTerms,
       }}
     >
       {children}

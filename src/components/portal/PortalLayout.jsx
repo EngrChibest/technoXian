@@ -3,12 +3,21 @@ import { motion } from 'framer-motion';
 import { AlertTriangle } from 'lucide-react';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
+import TermsAgreementModal from './TermsAgreementModal';
+import { CURRENT_TERMS_VERSION } from '../../data/termsPolicies';
 
 const PortalLayout = ({ children, role, title, user, pendingVerifications = 0 }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  const needsTermsAcceptance = Boolean(
+    user && (!user.termsAcceptedAt || user.termsVersion !== CURRENT_TERMS_VERSION)
+  );
+
   return (
     <div className="tx-portal flex min-h-screen bg-bg-soft">
+      {/* Mandatory Scroll-to-Read Terms & Policies Modal on First Dashboard Login */}
+      <TermsAgreementModal isOpen={needsTermsAcceptance} />
+
       {/* Mobile Backdrop */}
       {isSidebarOpen && (
         <div
