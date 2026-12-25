@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
 import Home from '../views/Home';
@@ -23,9 +23,21 @@ import PortalWrapper from '../pages/portal/PortalWrapper';
 import PopUpModal from '../components/sections/popup/PopUpModal';
 import ScrollToTop from './ScrollToTop';
 
-const ConditionalPopUp = () => {
+const RouteChromeManager = () => {
   const { pathname } = useLocation();
-  if (pathname.startsWith('/portal') || pathname.startsWith('/login') || pathname.startsWith('/dashboard')) {
+  const isPortalOrAuth =
+    pathname.startsWith('/portal') ||
+    pathname.startsWith('/login') ||
+    pathname.startsWith('/dashboard');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('tx-portal-root', isPortalOrAuth);
+    return () => {
+      document.documentElement.classList.remove('tx-portal-root');
+    };
+  }, [isPortalOrAuth]);
+
+  if (isPortalOrAuth) {
     return null;
   }
   return <PopUpModal />;
@@ -35,7 +47,7 @@ const AppRoute = () => {
   return (
     <Router>
       <ScrollToTop />
-      <ConditionalPopUp />
+      <RouteChromeManager />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

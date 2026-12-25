@@ -35,7 +35,14 @@
 }
 
 /* Peak Point-inspired Portal UI helpers scoped cleanly */
+/* Reset Cruip 20px root font-size to crisp 16px on Login & Portal routes */
+html.tx-portal-root,
+html:has(.tx-portal) {
+  font-size: 16px !important;
+}
+
 .tx-portal {
+  font-size: 14px;
   font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--text);
   background-color: var(--bg-soft);
