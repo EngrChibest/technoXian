@@ -1,9 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Users,
   UserPlus,
   Shield,
   Lock,
+  KeyRound,
+  Eye,
+  EyeOff,
+  RefreshCw,
+  Copy,
+  Check,
   Search,
   X,
   Loader2,
@@ -12,6 +17,26 @@ import {
 } from 'lucide-react';
 import { authApi, portalApi, formatDateTime } from '../../utils/portalApi';
 import { useToast } from '../../context/ToastContext';
+
+function generateTempPassword() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  const pick = (n) => {
+    let out = '';
+    const bytes = new Uint32Array(n);
+    if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+      for (let i = 0; i < n; i += 1) {
+        out += chars[bytes[i] % chars.length];
+      }
+    } else {
+      for (let i = 0; i < n; i += 1) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+    return out;
+  };
+  return `TX-${pick(4)}-${pick(4)}`;
+}
 
 const PortalUsers = ({ user }) => {
   const isReadOnly = Boolean(user?.readOnlyRestricted);
@@ -46,6 +71,15 @@ const PortalUsers = ({ user }) => {
     restrictionReason: '',
   });
   const [savingAccess, setSavingAccess] = useState(false);
+
+  // Admin Password Reset Modal
+  const [resetTarget, setResetTarget] = useState(null);
+  const [resetPassword, setResetPassword] = useState('');
+  const [resetConfirm, setResetConfirm] = useState('');
+  const [resetForceLogout, setResetForceLogout] = useState(true);
+  const [showResetPw, setShowResetPw] = useState(false);
+  const [copiedResetPw, setCopiedResetPw] = useState(false);
+  const [resettingPw, setResettingPw] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -103,6 +137,62 @@ const PortalUsers = ({ user }) => {
     showToast('User access & role updated!', 'success');
     setAccessTarget(null);
     loadUsers();
+  };
+
+  const openResetModal = (target) => {
+    setResetTarget(target);
+    setResetPassword('');
+    setResetConfirm('');
+    setResetForceLogout(true);
+    setShowResetPw(false);
+    setCopiedResetPw(false);
+  };
+
+  const handleGeneratePassword = () => {
+    const generated = generateTempPassword();
+    setResetPassword(generated);
+    setResetConfirm(generated);
+    setShowResetPw(true);
+    setCopiedResetPw(false);
+  };
+
+  const handleCopyResetPassword = () => {
+    if (!resetPassword) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(resetPassword).catch(() => {});
+    }
+    setCopiedResetPw(true);
+    setTimeout(() => setCopiedResetPw(false), 1800);
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    if (!resetTarget) return;
+    if (resetPassword.length < 8) {
+      showToast('New password must be at least 8 characters long.', 'error');
+      return;
+    }
+    if (resetPassword !== resetConfirm) {
+      showToast('Passwords do not match.', 'error');
+      return;
+    }
+
+    setResettingPw(true);
+    const res = await authApi.adminResetPassword({
+      userId: resetTarget.id,
+      newPassword: resetPassword,
+      forceLogout: resetForceLogout,
+    });
+    setResettingPw(false);
+
+    if (!res.ok) {
+      showToast(res.message || 'Could not reset password.', 'error');
+      return;
+    }
+    showToast(res.message || `Password reset for ${resetTarget.fullName}!`, 'success');
+    setResetTarget(null);
+    setResetPassword('');
+    setResetConfirm('');
   };
 
   const filtered = users.filter((u) => {
@@ -171,7 +261,7 @@ const PortalUsers = ({ user }) => {
                   <th className="px-6 py-4">Role &amp; Title</th>
                   <th className="px-6 py-4">Access Status</th>
                   <th className="px-6 py-4">Last Login / Joined</th>
-                  <th className="px-6 py-4 text-right">Access Control</th>
+                  <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
@@ -236,13 +326,22 @@ const PortalUsers = ({ user }) => {
                         </span>
                       ) : (
                         !isReadOnly && (
-                          <button
-                            type="button"
-                            onClick={() => openAccessModal(u)}
-                            className="px-3.5 py-1.5 rounded-xl bg-bg-soft hover:bg-emerald-50 border border-border hover:border-primary text-secondary hover:text-primary font-black text-[11px] inline-flex items-center gap-1.5"
-                          >
-                            <Shield size={13} /> Manage Access
-                          </button>
+                          <div className="inline-flex items-center justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => openResetModal(u)}
+                              className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-black text-[11px] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              <KeyRound size={13} /> Reset Password
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openAccessModal(u)}
+                              className="px-3 py-1.5 rounded-xl bg-bg-soft hover:bg-emerald-50 border border-border hover:border-primary text-secondary hover:text-primary font-black text-[11px] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              <Shield size={13} /> Manage Access
+                            </button>
+                          </div>
                         )
                       )}
                     </td>
@@ -362,6 +461,131 @@ const PortalUsers = ({ user }) => {
                 >
                   {creating && <Loader2 size={14} className="animate-spin" />}
                   Create Account
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Admin Reset User Password Modal */}
+      {resetTarget && (
+        <div className="fixed inset-0 z-[120] bg-secondary/45 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-[2rem] shadow-2xl border border-border overflow-hidden">
+            <div className="p-6 border-b border-border/50 flex items-center justify-between bg-amber-50/40">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2.5 rounded-2xl bg-amber-500 text-white shrink-0">
+                  <KeyRound size={18} />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-black text-secondary">Reset User Password</h3>
+                  <p className="text-xs font-semibold text-text-muted truncate">
+                    {resetTarget.fullName} &bull; {resetTarget.portalCode || resetTarget.email}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setResetTarget(null)}
+                className="p-2 rounded-xl hover:bg-bg-soft text-text-muted shrink-0"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleResetPassword} className="p-6 space-y-4">
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-[10px] font-black uppercase text-text-muted">
+                    New Password (min. 8 chars)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleGeneratePassword}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-primary-dark hover:underline"
+                  >
+                    <RefreshCw size={11} /> Generate Strong
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <input
+                      type={showResetPw ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      value={resetPassword}
+                      onChange={(e) => setResetPassword(e.target.value)}
+                      placeholder="Enter temporary or new password"
+                      className="w-full bg-bg-soft border border-border rounded-xl pl-3.5 pr-9 py-2.5 text-xs font-bold outline-none focus:border-primary"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowResetPw((prev) => !prev)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-primary"
+                      aria-label="Toggle password visibility"
+                    >
+                      {showResetPw ? <EyeOff size={14} /> : <Eye size={14} />}
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyResetPassword}
+                    disabled={!resetPassword}
+                    title="Copy new password"
+                    className="p-2.5 rounded-xl bg-bg-soft hover:bg-emerald-50 border border-border text-secondary hover:text-primary disabled:opacity-40 transition-colors"
+                  >
+                    {copiedResetPw ? <Check size={15} className="text-primary" /> : <Copy size={15} />}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-black uppercase text-text-muted mb-1">
+                  Confirm New Password
+                </label>
+                <input
+                  type={showResetPw ? 'text' : 'password'}
+                  required
+                  minLength={8}
+                  value={resetConfirm}
+                  onChange={(e) => setResetConfirm(e.target.value)}
+                  placeholder="Re-enter new password"
+                  className="w-full bg-bg-soft border border-border rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none focus:border-primary"
+                />
+              </div>
+
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-bg-soft border border-border/70 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={resetForceLogout}
+                  onChange={(e) => setResetForceLogout(e.target.checked)}
+                  className="mt-0.5 accent-[#00A859]"
+                />
+                <span className="text-[11.5px] text-secondary font-semibold leading-snug">
+                  Sign {resetTarget.fullName} out of all active devices immediately
+                </span>
+              </label>
+
+              <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-[11px] text-amber-900 flex items-center gap-2">
+                <AlertTriangle size={14} className="text-amber-600 shrink-0" />
+                Copy the new password before saving to share it securely with the user. This reset is logged in System Logs.
+              </div>
+
+              <div className="flex justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setResetTarget(null)}
+                  className="tx-btn tx-btn-outline px-5 py-2.5 text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={resettingPw}
+                  className="tx-btn tx-btn-primary px-6 py-2.5 text-xs"
+                >
+                  {resettingPw ? <Loader2 size={14} className="animate-spin" /> : <KeyRound size={14} />}
+                  Reset Password
                 </button>
               </div>
             </form>

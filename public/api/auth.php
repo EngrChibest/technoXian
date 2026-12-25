@@ -14,7 +14,8 @@ declare(strict_types=1);
  * POST /api/auth.php?action=update_user_access (admin only — role switch & restrictions)
  * POST /api/auth.php?action=update_profile     (authenticated user)
  * POST /api/auth.php?action=change_password    (authenticated user)
- * POST /api/auth.php?action=accept_terms       (authenticated user)
+ * POST /api/auth.php?action=accept_terms         (authenticated user)
+ * POST /api/auth.php?action=admin_reset_password (admin only)
  */
 
 require_once __DIR__ . '/portal_bootstrap.php';
@@ -553,6 +554,77 @@ try {
             'success' => true,
             'message' => 'Terms and Policies accepted.',
             'user'    => $updated,
+        ]);
+    }
+
+    if ($action === 'admin_reset_password') {
+        $actor = tx_require_admin($pdo);
+        tx_require_write_access($actor);
+
+        $targetId = (int)($payload['userId'] ?? 0);
+        $newPassword = (string)($payload['newPassword'] ?? '');
+        $forceLogout = array_key_exists('forceLogout', $payload) ? (bool)$payload['forceLogout'] : true;
+
+        if ($targetId <= 0) {
+            tx_json_response(422, [
+                'success' => false,
+                'message' => 'Please select a valid user account.',
+            ]);
+        }
+
+        if (strlen($newPassword) < 8) {
+            tx_json_response(422, [
+                'success' => false,
+                'message' => 'New password must be at least 8 characters long.',
+            ]);
+        }
+
+        $targetStmt = $pdo->prepare(
+            'SELECT `id`, `full_name`, `email`, `role` FROM `portal_users` WHERE `id` = ? LIMIT 1'
+        );
+        $targetStmt->execute([$targetId]);
+        $target = $targetStmt->fetch();
+        if (!$target) {
+            tx_json_response(404, [
+                'success' => false,
+                'message' => 'User account not found.',
+            ]);
+        }
+
+        $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
+        $pdo->prepare('UPDATE `portal_users` SET `password_hash` = ? WHERE `id` = ?')
+            ->execute([$newHash, $targetId]);
+
+        $sessionsCleared = false;
+        if ($forceLogout && $targetId !== $actor['id']) {
+            $pdo->prepare('DELETE FROM `portal_sessions` WHERE `user_id` = ?')->execute([$targetId]);
+            $sessionsCleared = true;
+        }
+
+        $logDetails = sprintf(
+            '%s reset the password for %s (%s, %s).%s',
+            $actor['fullName'],
+            $target['full_name'],
+            $target['email'],
+            $target['role'],
+            $sessionsCleared ? ' Active sessions invalidated.' : ''
+        );
+
+        tx_log_activity(
+            $pdo,
+            $actor,
+            'Access Control',
+            'Admin Password Reset',
+            $logDetails,
+            'critical',
+            'user',
+            $targetId,
+            $target['full_name']
+        );
+
+        tx_json_response(200, [
+            'success' => true,
+            'message' => "Password reset successfully for {$target['full_name']}.",
         ]);
     }
 

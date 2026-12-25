@@ -107,6 +107,8 @@ export const authApi = {
     requestJson('/api/auth.php?action=change_password', { method: 'POST', body: payload }),
   acceptTerms: (version) =>
     requestJson('/api/auth.php?action=accept_terms', { method: 'POST', body: { version } }),
+  adminResetPassword: (payload) =>
+    requestJson('/api/auth.php?action=admin_reset_password', { method: 'POST', body: payload }),
 };
 
 // ---------- Full Portal LMS & Operations API ----------
