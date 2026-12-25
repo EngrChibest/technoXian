@@ -21,7 +21,7 @@ import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import { useNavigate } from 'react-router-dom';
-import LayoutDefault from '../layouts/LayoutDefault';
+import Header from '../components/layout/Header';
 import { useAuth } from '../context/AuthContext';
 import { EMAIL_REGEX } from '../utils/formApi';
 
@@ -172,132 +172,156 @@ export default function Login() {
     }
   };
 
+  const currentYear = new Date().getFullYear();
+
   return (
-    <LayoutDefault>
+    <Box
+      sx={{
+        backgroundColor: '#F8FAFC',
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      <Header navPosition="right" />
+
       <Box
+        component="main"
         sx={{
-          backgroundColor: '#F8FAFC',
-          minHeight: 'calc(100vh - 120px)',
-          pt: { xs: '115px', md: '135px' },
-          pb: 10,
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          pt: { xs: '78px', md: '80px' },
+          pb: 1.25,
           px: { xs: 2, sm: 3 },
+          boxSizing: 'border-box',
         }}
       >
-        <Box sx={{ maxWidth: 1080, mx: 'auto' }}>
-          <Grid container spacing={4} alignItems="stretch">
+        <Paper
+          elevation={3}
+          sx={{
+            width: '100%',
+            maxWidth: 960,
+            borderRadius: '16px',
+            overflow: 'hidden',
+            backgroundColor: '#FFFFFF',
+          }}
+        >
+          <Grid container alignItems="stretch">
             {/* Left overview column */}
             <Grid item xs={12} md={5}>
-              <Paper
-                elevation={0}
+              <Box
                 sx={{
                   height: '100%',
-                  p: { xs: 3, sm: 4 },
-                  borderRadius: '18px',
+                  p: { xs: 2.25, sm: 2.75 },
                   backgroundColor: '#064E3B',
                   color: '#FFFFFF',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
+                  gap: 1.5,
                 }}
               >
                 <Box>
                   <Typography
                     variant="overline"
-                    sx={{ color: '#6EE7B7', fontWeight: 700, letterSpacing: '0.1em' }}
+                    sx={{ color: '#6EE7B7', fontWeight: 700, fontSize: '0.68rem', letterSpacing: '0.09em', lineHeight: 1.2, display: 'block' }}
                   >
                     TechnoXian Nigeria Portal
                   </Typography>
                   <Typography
-                    variant="h4"
+                    variant="h5"
                     component="h1"
-                    sx={{ fontWeight: 700, mt: 1, mb: 2, color: '#FFFFFF', fontSize: { xs: '1.6rem', sm: '2rem' }, lineHeight: 1.25 }}
+                    sx={{
+                      fontWeight: 700,
+                      mt: 0.5,
+                      mb: 0.75,
+                      color: '#FFFFFF',
+                      fontSize: { xs: '1.2rem', sm: '1.35rem' },
+                      lineHeight: 1.25,
+                    }}
                   >
-                    Student &amp; Staff Course Management
+                    Student &amp; Staff Course Portal
                   </Typography>
-                  <Typography variant="body2" sx={{ color: '#D1FAE5', lineHeight: 1.7, mb: 3.5 }}>
-                    Sign in to access your learning dashboard, apply and pay for TechnoXian robotics
-                    and emerging tech courses, or manage curriculum and verify student enrollments.
+                  <Typography variant="caption" sx={{ color: '#D1FAE5', fontSize: '0.78rem', display: 'block', lineHeight: 1.45, mb: 1.5 }}>
+                    Apply and pay for robotics &amp; tech courses, or manage curriculum and student approvals.
                   </Typography>
 
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.25 }}>
-                    <Box sx={{ display: 'flex', gap: 1.75, alignItems: 'flex-start' }}>
-                      <SchoolOutlinedIcon sx={{ color: '#34D399', mt: 0.25 }} />
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.1 }}>
+                    <Box sx={{ display: 'flex', gap: 1.1, alignItems: 'flex-start' }}>
+                      <SchoolOutlinedIcon sx={{ color: '#34D399', fontSize: 18, mt: 0.15 }} />
                       <Box>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.84rem', color: '#FFFFFF', lineHeight: 1.2 }}>
                           Student Dashboard
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#A7F3D0', display: 'block', lineHeight: 1.5 }}>
-                          Browse published courses, apply &amp; submit payment details, and track lesson progress once approved.
+                        <Typography variant="caption" sx={{ color: '#A7F3D0', fontSize: '0.74rem', display: 'block', lineHeight: 1.35 }}>
+                          Browse courses, submit payment, and access lessons once approved.
                         </Typography>
                       </Box>
                     </Box>
 
-                    <Box sx={{ display: 'flex', gap: 1.75, alignItems: 'flex-start' }}>
-                      <AdminPanelSettingsOutlinedIcon sx={{ color: '#34D399', mt: 0.25 }} />
+                    <Box sx={{ display: 'flex', gap: 1.1, alignItems: 'flex-start' }}>
+                      <AdminPanelSettingsOutlinedIcon sx={{ color: '#34D399', fontSize: 18, mt: 0.15 }} />
                       <Box>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.84rem', color: '#FFFFFF', lineHeight: 1.2 }}>
                           Staff &amp; Admin Dashboard
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#A7F3D0', display: 'block', lineHeight: 1.5 }}>
-                          Create courses, publish lessons &amp; announcements, verify student payments, and approve course access.
+                        <Typography variant="caption" sx={{ color: '#A7F3D0', fontSize: '0.74rem', display: 'block', lineHeight: 1.35 }}>
+                          Manage courses, lessons &amp; updates, and verify student payments.
                         </Typography>
                       </Box>
                     </Box>
                   </Box>
                 </Box>
 
-                <Box
-                  sx={{
-                    mt: 4,
-                    pt: 3,
-                    borderTop: '1px solid rgba(167, 243, 208, 0.22)',
-                  }}
-                >
+                <Box sx={{ pt: 1.25, borderTop: '1px solid rgba(167, 243, 208, 0.22)' }}>
                   <Typography
                     variant="caption"
-                    sx={{ color: '#6EE7B7', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}
+                    sx={{ color: '#6EE7B7', fontWeight: 700, fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block', mb: 0.75 }}
                   >
-                    How Course Enrollment Works
+                    How Enrollment Works
                   </Typography>
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, mt: 1.5 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                      <ReceiptLongOutlinedIcon sx={{ fontSize: 18, color: '#34D399' }} />
-                      <Typography variant="caption" sx={{ color: '#ECFDF5' }}>
-                        1. Apply for a course and submit your payment reference
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.85 }}>
+                      <ReceiptLongOutlinedIcon sx={{ fontSize: 15, color: '#34D399' }} />
+                      <Typography variant="caption" sx={{ color: '#ECFDF5', fontSize: '0.75rem', lineHeight: 1.3 }}>
+                        1. Apply and submit your payment reference
                       </Typography>
                     </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                      <VerifiedUserOutlinedIcon sx={{ fontSize: 18, color: '#34D399' }} />
-                      <Typography variant="caption" sx={{ color: '#ECFDF5' }}>
-                        2. Admin verifies your payment and approves enrollment
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.85 }}>
+                      <VerifiedUserOutlinedIcon sx={{ fontSize: 15, color: '#34D399' }} />
+                      <Typography variant="caption" sx={{ color: '#ECFDF5', fontSize: '0.75rem', lineHeight: 1.3 }}>
+                        2. Admin verifies payment and approves access
                       </Typography>
                     </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                      <MenuBookOutlinedIcon sx={{ fontSize: 18, color: '#34D399' }} />
-                      <Typography variant="caption" sx={{ color: '#ECFDF5' }}>
-                        3. Full lessons, study materials &amp; announcements unlock
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.85 }}>
+                      <MenuBookOutlinedIcon sx={{ fontSize: 15, color: '#34D399' }} />
+                      <Typography variant="caption" sx={{ color: '#ECFDF5', fontSize: '0.75rem', lineHeight: 1.3 }}>
+                        3. Full lessons, materials &amp; updates unlock
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
-              </Paper>
+              </Box>
             </Grid>
 
-            {/* Right auth card column */}
+            {/* Right auth form column */}
             <Grid item xs={12} md={7}>
-              <Paper
-                elevation={2}
+              <Box
                 sx={{
-                  p: { xs: 3, sm: 4 },
-                  borderRadius: '18px',
-                  backgroundColor: '#FFFFFF',
+                  p: { xs: 2.25, sm: 2.75 },
                   height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
                 }}
               >
                 {needsAdminSetup && (
                   <Alert
                     severity="info"
-                    sx={{ mb: 2.5, borderRadius: '10px', alignItems: 'center' }}
+                    sx={{ mb: 1.75, py: 0.25, borderRadius: '10px', alignItems: 'center' }}
                     action={
                       tab !== 'admin_setup' && (
                         <Button
@@ -311,7 +335,7 @@ export default function Login() {
                       )
                     }
                   >
-                    No staff or admin account exists yet. Complete one-time Admin Setup to initialize your portal.
+                    No admin exists yet. Complete one-time Admin Setup to initialize the portal.
                   </Alert>
                 )}
 
@@ -320,14 +344,17 @@ export default function Login() {
                   onChange={handleTabChange}
                   variant="fullWidth"
                   sx={{
-                    mb: 3,
+                    mb: 2,
+                    minHeight: 40,
                     borderBottom: '1px solid #E2E8F0',
                     '& .MuiTab-root': {
                       textTransform: 'none',
                       fontWeight: 600,
                       fontSize: '0.9rem',
                       whiteSpace: 'nowrap',
+                      minHeight: 40,
                       minWidth: 0,
+                      py: 0.75,
                       px: 1.5,
                     },
                   }}
@@ -338,24 +365,25 @@ export default function Login() {
                 </Tabs>
 
                 {errorMsg && (
-                  <Alert severity="error" sx={{ mb: 2.5, borderRadius: '10px' }}>
+                  <Alert severity="error" sx={{ mb: 1.75, py: 0.25, borderRadius: '10px' }}>
                     {errorMsg}
                   </Alert>
                 )}
 
                 {tab === 'signin' && (
                   <Box component="form" noValidate onSubmit={handleSignIn}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.5 }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.25 }}>
                       Sign in to your account
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
-                      Students and staff/admins sign in here — you will be routed automatically to your dashboard.
+                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mb: 2 }}>
+                      Students and staff/admins sign in here and are routed automatically to their dashboard.
                     </Typography>
 
-                    <Grid container spacing={2.5}>
+                    <Grid container spacing={1.75}>
                       <Grid item xs={12}>
                         <TextField
                           id="login-email"
+                          size="small"
                           required
                           fullWidth
                           label="Email Address"
@@ -370,6 +398,7 @@ export default function Login() {
                       <Grid item xs={12}>
                         <TextField
                           id="login-password"
+                          size="small"
                           required
                           fullWidth
                           label="Password"
@@ -383,11 +412,12 @@ export default function Login() {
                             endAdornment: (
                               <InputAdornment position="end">
                                 <IconButton
+                                  size="small"
                                   aria-label="Toggle password visibility"
                                   onClick={() => setShowPassword((s) => !s)}
                                   edge="end"
                                 >
-                                  {showPassword ? <VisibilityOff /> : <Visibility />}
+                                  {showPassword ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
                                 </IconButton>
                               </InputAdornment>
                             ),
@@ -403,23 +433,23 @@ export default function Login() {
                       fullWidth
                       disabled={submitting}
                       sx={{
-                        mt: 3.5,
-                        py: 1.5,
-                        fontSize: '1rem',
+                        mt: 2.25,
+                        py: 1.1,
+                        fontSize: '0.95rem',
                         fontWeight: 600,
                         borderRadius: '10px',
                         textTransform: 'none',
                       }}
                     >
-                      {submitting ? <CircularProgress size={22} color="inherit" /> : 'Sign In'}
+                      {submitting ? <CircularProgress size={20} color="inherit" /> : 'Sign In'}
                     </Button>
 
-                    <Typography variant="body2" sx={{ color: '#64748B', textAlign: 'center', mt: 2.5 }}>
+                    <Typography variant="caption" sx={{ color: '#64748B', textAlign: 'center', display: 'block', mt: 1.75 }}>
                       New student?{' '}
                       <Button
                         variant="text"
                         size="small"
-                        sx={{ textTransform: 'none', fontWeight: 600, p: 0, minWidth: 0 }}
+                        sx={{ textTransform: 'none', fontWeight: 600, p: 0, minWidth: 0, fontSize: 'inherit' }}
                         onClick={() => handleTabChange(null, 'register')}
                       >
                         Create a student account
@@ -430,17 +460,18 @@ export default function Login() {
 
                 {tab === 'register' && (
                   <Box component="form" noValidate onSubmit={handleStudentRegister}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.5 }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.25 }}>
                       Create a Student Account
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
+                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mb: 1.75 }}>
                       Sign up to browse TechnoXian courses, apply, and submit your payment for admin approval.
                     </Typography>
 
-                    <Grid container spacing={2.25}>
+                    <Grid container spacing={1.5}>
                       <Grid item xs={12}>
                         <TextField
                           id="student-reg-name"
+                          size="small"
                           required
                           fullWidth
                           label="Full Name"
@@ -453,6 +484,7 @@ export default function Login() {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="student-reg-email"
+                          size="small"
                           required
                           fullWidth
                           label="Email Address"
@@ -466,6 +498,7 @@ export default function Login() {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="student-reg-phone"
+                          size="small"
                           fullWidth
                           label="Phone Number"
                           type="tel"
@@ -477,19 +510,22 @@ export default function Login() {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="student-reg-password"
+                          size="small"
                           required
                           fullWidth
                           label="Password"
+                          placeholder="Min. 8 characters"
                           type={showPassword ? 'text' : 'password'}
                           value={registerForm.password}
                           onChange={(e) => setRegisterForm((p) => ({ ...p, password: e.target.value }))}
                           error={Boolean(fieldErrors.password)}
-                          helperText={fieldErrors.password || 'At least 8 characters'}
+                          helperText={fieldErrors.password}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="student-reg-confirm"
+                          size="small"
                           required
                           fullWidth
                           label="Confirm Password"
@@ -509,32 +545,33 @@ export default function Login() {
                       fullWidth
                       disabled={submitting}
                       sx={{
-                        mt: 3,
-                        py: 1.5,
-                        fontSize: '1rem',
+                        mt: 2,
+                        py: 1.1,
+                        fontSize: '0.95rem',
                         fontWeight: 600,
                         borderRadius: '10px',
                         textTransform: 'none',
                       }}
                     >
-                      {submitting ? <CircularProgress size={22} color="inherit" /> : 'Create Student Account'}
+                      {submitting ? <CircularProgress size={20} color="inherit" /> : 'Create Student Account'}
                     </Button>
                   </Box>
                 )}
 
                 {tab === 'admin_setup' && needsAdminSetup && (
                   <Box component="form" noValidate onSubmit={handleAdminSetup}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.5 }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.25 }}>
                       First-Time Administrator Setup
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
-                      Create the primary administrator account for TechnoXian Nigeria. Once created, additional staff and admin accounts are managed inside the Staff Dashboard.
+                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mb: 1.75 }}>
+                      Create the primary administrator account. Additional staff accounts are managed in the Staff Dashboard.
                     </Typography>
 
-                    <Grid container spacing={2.25}>
+                    <Grid container spacing={1.5}>
                       <Grid item xs={12}>
                         <TextField
                           id="admin-setup-name"
+                          size="small"
                           required
                           fullWidth
                           label="Admin Full Name"
@@ -547,6 +584,7 @@ export default function Login() {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="admin-setup-email"
+                          size="small"
                           required
                           fullWidth
                           label="Admin Email Address"
@@ -560,6 +598,7 @@ export default function Login() {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="admin-setup-phone"
+                          size="small"
                           fullWidth
                           label="Phone Number"
                           type="tel"
@@ -571,19 +610,22 @@ export default function Login() {
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="admin-setup-password"
+                          size="small"
                           required
                           fullWidth
                           label="Password"
+                          placeholder="Min. 8 characters"
                           type={showPassword ? 'text' : 'password'}
                           value={adminForm.password}
                           onChange={(e) => setAdminForm((p) => ({ ...p, password: e.target.value }))}
                           error={Boolean(fieldErrors.password)}
-                          helperText={fieldErrors.password || 'At least 8 characters'}
+                          helperText={fieldErrors.password}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6}>
                         <TextField
                           id="admin-setup-confirm"
+                          size="small"
                           required
                           fullWidth
                           label="Confirm Password"
@@ -603,23 +645,27 @@ export default function Login() {
                       fullWidth
                       disabled={submitting}
                       sx={{
-                        mt: 3,
-                        py: 1.5,
-                        fontSize: '1rem',
+                        mt: 2,
+                        py: 1.1,
+                        fontSize: '0.95rem',
                         fontWeight: 600,
                         borderRadius: '10px',
                         textTransform: 'none',
                       }}
                     >
-                      {submitting ? <CircularProgress size={22} color="inherit" /> : 'Create Primary Admin Account'}
+                      {submitting ? <CircularProgress size={20} color="inherit" /> : 'Create Primary Admin Account'}
                     </Button>
                   </Box>
                 )}
-              </Paper>
+              </Box>
             </Grid>
           </Grid>
-        </Box>
+        </Paper>
+
+        <Typography variant="caption" sx={{ color: '#94A3B8', fontSize: '0.75rem', mt: 1, textAlign: 'center' }}>
+          &copy; {currentYear} TechnoXian Nigeria. All rights reserved.
+        </Typography>
       </Box>
-    </LayoutDefault>
+    </Box>
   );
 }
