@@ -714,7 +714,9 @@ function tx_handle_extra_post_routes(PDO $pdo, string $action, array $payload): 
         $cleanQuestions = [];
         foreach ($questions as $idx => $q) {
             $qText = tx_clean_str($q['question'] ?? '', 1000);
-            $opts = is_array($q['options'] ?? null) ? array_values(array_map(static fn($o) => tx_clean_str($o, 400), $q['options'])) : [];
+            $opts = is_array($q['options'] ?? null)
+                ? array_values(array_map(static function ($o) { return tx_clean_str($o, 400); }, $q['options']))
+                : [];
             $correctIdx = (int)($q['correctIndex'] ?? 0);
             $points = max(1, (float)($q['points'] ?? 1));
             if ($qText === '' || count($opts) < 2) continue;

@@ -43,7 +43,7 @@ const Input = ({
   children,
   label,
   labelHidden,
-  type,
+  type = 'text',
   name,
   status,
   disabled,
@@ -52,7 +52,7 @@ const Input = ({
   hasIcon,
   size,
   placeholder,
-  rows,
+  rows = 3,
   hint,
   ...props
 }) => {

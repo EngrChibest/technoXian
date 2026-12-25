@@ -352,16 +352,6 @@ function tx_clean_str($value, int $maxLen = 255): string
     return substr($str, 0, $maxLen);
 }
 
-function tx_client_ip(): string
-{
-    $forwarded = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
-    if (is_string($forwarded) && trim($forwarded) !== '') {
-        $parts = explode(',', $forwarded);
-        return tx_clean_str($parts[0], 45);
-    }
-    return tx_clean_str($_SERVER['REMOTE_ADDR'] ?? '', 45);
-}
-
 function tx_generate_portal_code(string $role, int $id): string
 {
     $prefix = $role === 'admin' ? 'TX-ADM' : ($role === 'staff' ? 'TX-STF' : 'TX-STU');

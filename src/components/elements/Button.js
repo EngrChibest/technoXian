@@ -44,7 +44,7 @@ const Button = ({
     className
   );
 
-  const Component = tag;
+  const Component = tag || 'button';
   return (
     <Component
       {...props}

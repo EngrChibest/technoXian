@@ -26,7 +26,7 @@ const Modal = ({
   show,
   closeHidden,
   video,
-  videoTag,
+  videoTag = 'iframe',
   ...props
 }) => {
 

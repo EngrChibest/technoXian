@@ -29,7 +29,7 @@ const SectionHeader = ({
     className
   );
 
-  const Component = tag;
+  const Component = tag || 'h2';
 
   return (
     <>
