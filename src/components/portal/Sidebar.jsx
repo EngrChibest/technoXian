@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -10,13 +10,14 @@ import {
   Bell,
   Users,
   Shield,
-  FileText,
   Settings,
   LogOut,
   X,
   Inbox,
   CheckSquare,
   Globe,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import logo from '../../assets/images/nav-logo.png';
@@ -25,6 +26,16 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const [copiedId, setCopiedId] = useState(false);
+
+  const handleCopyPortalId = () => {
+    if (!user?.portalCode) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(user.portalCode).catch(() => {});
+    }
+    setCopiedId(true);
+    setTimeout(() => setCopiedId(false), 1800);
+  };
 
   const handleLogout = async () => {
     try {
@@ -90,6 +101,7 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
   };
 
   const currentItems = menuByRole[role] || menuByRole.student;
+  const idLabel = role === 'student' ? 'Reg ID' : 'Portal ID';
 
   return (
     <aside
@@ -123,15 +135,31 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 px-4 py-5 space-y-1 overflow-y-auto custom-scrollbar">
-        <div className="px-4 mb-3 flex items-center justify-between">
-          <p className="text-[10px] font-black text-text-muted uppercase tracking-[0.18em]">
+      <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <div className="px-2 mb-3 space-y-1.5">
+          <p className="px-1.5 text-[10px] font-black text-text-muted uppercase tracking-[0.18em]">
             {role} Portal
           </p>
           {user?.portalCode && (
-            <span className="text-[9px] font-black text-primary bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              {user.portalCode}
-            </span>
+            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider shrink-0">
+                {idLabel}
+              </span>
+              <div className="flex items-center gap-1 min-w-0">
+                <span className="text-[11px] font-black text-primary-dark tracking-tight truncate">
+                  {user.portalCode}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyPortalId}
+                  title={copiedId ? 'Copied!' : `Copy ${idLabel}`}
+                  className="p-0.5 rounded hover:bg-emerald-100 text-primary-dark transition-colors shrink-0"
+                  aria-label={`Copy ${idLabel}`}
+                >
+                  {copiedId ? <Check size={12} /> : <Copy size={12} />}
+                </button>
+              </div>
+            </div>
           )}
         </div>
 

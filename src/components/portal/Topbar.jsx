@@ -36,6 +36,8 @@ const Topbar = ({ title, user, role, onMenuClick }) => {
     .map((p) => p[0].toUpperCase())
     .join('');
 
+  const idLabel = role === 'student' ? 'Reg ID' : 'Portal ID';
+
   return (
     <header className="h-16 bg-white/90 backdrop-blur-md border-b border-border px-4 md:px-6 flex items-center justify-between sticky top-0 z-40 no-print">
       <div className="flex items-center gap-3 md:gap-4 min-w-0">
@@ -110,8 +112,8 @@ const Topbar = ({ title, user, role, onMenuClick }) => {
                 className="absolute right-0 mt-3 w-64 bg-white rounded-3xl shadow-2xl border border-border/60 overflow-hidden z-[100]"
               >
                 <div className="p-5 bg-emerald-50/50 border-b border-border/40">
-                  <p className="text-[10px] font-black text-primary-dark uppercase tracking-[0.2em] mb-1">
-                    {user?.portalCode || role}
+                  <p className="text-[10px] font-black text-primary-dark uppercase tracking-[0.16em] mb-1">
+                    {user?.portalCode ? `${idLabel}: ${user.portalCode}` : role}
                   </p>
                   <p className="font-black text-secondary truncate text-sm">{user?.fullName}</p>
                   <p className="text-[11px] text-text-muted font-medium truncate">{user?.email}</p>

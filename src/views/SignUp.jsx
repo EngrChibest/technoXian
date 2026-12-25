@@ -1,36 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  Eye,
-  EyeOff,
-  ArrowLeft,
-  Loader2,
-  AlertCircle,
-  Cpu,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import AuthSidePanel from '../components/portal/AuthSidePanel';
 import logo from '../assets/images/nav-logo.png';
-
-const TESTIMONIALS = [
-  {
-    quote:
-      'Joining TechnoXian RoboClub helped my son build his first autonomous line-following robot and compete nationally.',
-    author: 'Mrs. Adebayo — Lagos Parent',
-  },
-  {
-    quote:
-      'The hands-on NXR Lab mentorship and CBT assessments prepared our school team for the World Robotics Championship.',
-    author: 'Engr. Ibrahim — STEM Coordinator, Abuja',
-  },
-  {
-    quote:
-      'From zero coding experience to building IoT robotics projects in 8 weeks — the instructors are truly world-class.',
-    author: 'Chidinma O. — RoboClub Alumni',
-  },
-];
 
 const LOCATIONS = [
   'Nigeria',
@@ -59,7 +33,6 @@ const SignUp = () => {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
-  const [slideIdx, setSlideIdx] = useState(0);
 
   useEffect(() => {
     document.documentElement.classList.add('tx-login-page');
@@ -73,13 +46,6 @@ const SignUp = () => {
       navigate(dashboardPath, { replace: true });
     }
   }, [user, loading, dashboardPath, navigate]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -102,7 +68,9 @@ const SignUp = () => {
 
     setSubmitting(true);
     try {
-      const formattedPhone = phone.trim() ? `${location === 'Nigeria' && !phone.trim().startsWith('+') ? '+234 ' : ''}${phone.trim()}` : '';
+      const formattedPhone = phone.trim()
+        ? `${location === 'Nigeria' && !phone.trim().startsWith('+') ? '+234 ' : ''}${phone.trim()}`
+        : '';
       const res = await registerStudent({
         fullName,
         email: email.trim(),
@@ -131,77 +99,10 @@ const SignUp = () => {
     );
   }
 
-  const currentTestimonial = TESTIMONIALS[slideIdx];
-
   return (
     <div className="tx-portal h-[100dvh] w-full overflow-hidden bg-[#f4f7f6] flex flex-col lg:flex-row">
-      {/* Left Brand Panel — strictly hidden on small/mobile screens (< lg) */}
-      <aside className="hidden lg:flex lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-gradient-to-b from-[#064E3B] via-[#065F46] to-[#047857] text-white p-6 flex-col justify-between relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-4">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 bg-white/95 px-3 py-1.5 rounded-xl shadow-md"
-          >
-            <img src={logo} alt="TechnoXian Nigeria" className="h-5 object-contain" />
-          </Link>
-
-          <div className="space-y-1.5">
-            <h1 className="text-[17px] font-bold text-white leading-snug">
-              Start Your Robotics &amp; STEM Journey
-            </h1>
-            <p className="text-[12px] text-emerald-100/90 leading-relaxed">
-              Create your TechnoXian learner account to enroll in robotics courses, attend live lab sessions, and earn verified certificates.
-            </p>
-          </div>
-
-          <div className="space-y-2 pt-1">
-            {[
-              { icon: Cpu, text: 'Hands-on Robotics, AI & IoT Tracks' },
-              { icon: ShieldCheck, text: 'Live CBT Assessments & Progress Tracking' },
-              { icon: Sparkles, text: 'Verified Certificates of Completion' },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-[11.5px] font-medium text-emerald-50"
-              >
-                <item.icon size={14} className="text-emerald-300 shrink-0" />
-                <span className="truncate">{item.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Amdari-inspired Testimonial Card */}
-        <div className="relative z-10 p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2.5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-            Trusted Across Nigeria
-          </p>
-          <p className="text-[11.5px] text-white/95 leading-relaxed">
-            &ldquo;{currentTestimonial.quote}&rdquo;
-          </p>
-          <div className="flex items-center justify-between pt-1">
-            <div className="flex items-center gap-1.5">
-              {TESTIMONIALS.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setSlideIdx(i)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === slideIdx ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/35'
-                  }`}
-                  aria-label={`Testimonial ${i + 1}`}
-                />
-              ))}
-            </div>
-            <span className="text-[10.5px] font-semibold text-emerald-100">
-              {currentTestimonial.author}
-            </span>
-          </div>
-        </div>
-      </aside>
+      {/* Left Video Ad + Testimonials Panel (hidden on small/mobile screens) */}
+      <AuthSidePanel />
 
       {/* Right Centered Sign-Up Card (Amdari-style compact 2-col layout) */}
       <main className="flex-1 h-full overflow-y-auto lg:overflow-hidden flex items-center justify-center p-4">

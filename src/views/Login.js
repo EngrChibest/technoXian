@@ -8,15 +8,13 @@ import {
   User,
   Phone,
   ArrowLeft,
-  ShieldCheck,
-  Sparkles,
   Loader2,
   AlertCircle,
   CheckCircle2,
-  Cpu,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import AuthSidePanel from '../components/portal/AuthSidePanel';
 import logo from '../assets/images/nav-logo.png';
 
 const Login = () => {
@@ -101,54 +99,8 @@ const Login = () => {
 
   return (
     <div className="tx-portal h-[100dvh] w-full overflow-hidden bg-[#f4f7f6] flex flex-col lg:flex-row">
-      {/* Left Brand Panel — strictly hidden on small/mobile screens (< lg) */}
-      <aside className="hidden lg:flex lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-gradient-to-b from-[#064E3B] via-[#065F46] to-[#047857] text-white p-6 flex-col justify-between relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-4">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 bg-white/95 px-3 py-1.5 rounded-xl shadow-md"
-          >
-            <img src={logo} alt="TechnoXian Nigeria" className="h-5 object-contain" />
-          </Link>
-
-          <div className="space-y-1.5">
-            <h1 className="text-[17px] font-bold text-white leading-snug">
-              Robotics, Innovation &amp; Learning Portal
-            </h1>
-            <p className="text-[12px] text-emerald-100/90 leading-relaxed">
-              Courses, attendance, timetables, live CBT quizzes, verified certificates, and registration leads in one workspace.
-            </p>
-          </div>
-
-          <div className="space-y-2 pt-1">
-            {[
-              { icon: Cpu, text: 'Robotics Courses & Study Modules' },
-              { icon: ShieldCheck, text: 'Payments, Attendance & CBT Exams' },
-              { icon: Sparkles, text: 'Digital Certificates & Audit Logs' },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-[11.5px] font-medium text-emerald-50"
-              >
-                <item.icon size={14} className="text-emerald-300 shrink-0" />
-                <span className="truncate">{item.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative z-10 p-3.5 rounded-xl bg-white/10 border border-white/15 space-y-1">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-            TechnoXian Nigeria Hub
-          </p>
-          <p className="text-[11.5px] text-white/90 leading-snug">
-            &ldquo;Empowering young innovators across Nigeria with hands-on robotics, AI, and engineering mentorship.&rdquo;
-          </p>
-        </div>
-      </aside>
+      {/* Left Video Ad + Testimonials Panel (hidden on small/mobile screens) */}
+      <AuthSidePanel />
 
       {/* Right Centered Sign-In Form — tight spacing, zero scroll */}
       <main className="flex-1 h-full overflow-hidden flex items-center justify-center p-4">
