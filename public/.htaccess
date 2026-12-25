@@ -5,6 +5,11 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
+  # Redirect www to canonical HTTPS apex domain (preserve /.well-known/ for cPanel AutoSSL)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
   # Force HTTPS (preserve /.well-known/ for cPanel AutoSSL renewals)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
