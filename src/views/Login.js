@@ -20,8 +20,8 @@ import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettin
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
-import { useNavigate } from 'react-router-dom';
-import Header from '../components/layout/Header';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { EMAIL_REGEX } from '../utils/formApi';
 
@@ -172,33 +172,21 @@ export default function Login() {
     }
   };
 
-  const currentYear = new Date().getFullYear();
-
   return (
     <Box
+      component="main"
       sx={{
         backgroundColor: '#F8FAFC',
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        py: 2,
+        px: { xs: 2, sm: 3 },
+        boxSizing: 'border-box',
       }}
     >
-      <Header navPosition="right" />
-
-      <Box
-        component="main"
-        sx={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          pt: { xs: '78px', md: '80px' },
-          pb: 1.25,
-          px: { xs: 2, sm: 3 },
-          boxSizing: 'border-box',
-        }}
-      >
         <Paper
           elevation={3}
           sx={{
@@ -225,6 +213,24 @@ export default function Login() {
                 }}
               >
                 <Box>
+                  <Box
+                    component={Link}
+                    to="/"
+                    sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 0.5,
+                      color: '#A7F3D0',
+                      textDecoration: 'none',
+                      fontSize: '0.75rem',
+                      fontWeight: 600,
+                      mb: 1.25,
+                      '&:hover': { color: '#FFFFFF' },
+                    }}
+                  >
+                    <ArrowBackIcon sx={{ fontSize: 15 }} />
+                    Back to Home
+                  </Box>
                   <Typography
                     variant="overline"
                     sx={{ color: '#6EE7B7', fontWeight: 700, fontSize: '0.68rem', letterSpacing: '0.09em', lineHeight: 1.2, display: 'block' }}
@@ -661,11 +667,6 @@ export default function Login() {
             </Grid>
           </Grid>
         </Paper>
-
-        <Typography variant="caption" sx={{ color: '#94A3B8', fontSize: '0.75rem', mt: 1, textAlign: 'center' }}>
-          &copy; {currentYear} TechnoXian Nigeria. All rights reserved.
-        </Typography>
-      </Box>
     </Box>
   );
 }
