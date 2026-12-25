@@ -136,14 +136,14 @@ const PortalDashboard = ({ role, user }) => {
     ];
 
     return (
-      <div className="space-y-8">
+      <div className="space-y-5">
         {/* Welcome Banner */}
-        <div className="bg-gradient-to-r from-[#064E3B] via-[#007A41] to-[#00A859] rounded-[2rem] p-6 md:p-8 text-white shadow-xl shadow-primary/15 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-gradient-to-r from-[#064E3B] via-[#007A41] to-[#00A859] rounded-2xl p-5 md:p-6 text-white shadow-xl shadow-primary/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] bg-white/15 px-3 py-1 rounded-full mb-3">
               TechnoXian Nigeria &bull; {role === 'admin' ? 'Executive Control' : 'Instructor Hub'}
             </span>
-            <h1 className="text-2xl md:text-3xl font-black text-white">
+            <h1 className="text-xl md:text-2xl font-black text-white">
               Welcome back, {user?.fullName}
             </h1>
             <p className="text-xs md:text-sm text-emerald-100 mt-1.5 max-w-xl">
@@ -169,7 +169,7 @@ const PortalDashboard = ({ role, user }) => {
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {kpis.map((card) => {
             const Icon = card.icon;
             return (
@@ -177,7 +177,7 @@ const PortalDashboard = ({ role, user }) => {
                 key={card.label}
                 type="button"
                 onClick={() => navigate(card.path)}
-                className="text-left bg-white p-6 rounded-[2rem] border border-border/60 shadow-sm hover:shadow-lg hover:border-primary/40 transition-all group"
+                className="text-left bg-white p-4 md:p-5 rounded-2xl border border-border/60 shadow-sm hover:shadow-lg hover:border-primary/40 transition-all group"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className={`h-12 w-12 rounded-2xl flex items-center justify-center ${card.color}`}>
@@ -191,7 +191,7 @@ const PortalDashboard = ({ role, user }) => {
                 <p className="text-[11px] font-black uppercase tracking-wider text-text-muted">
                   {card.label}
                 </p>
-                <p className="text-2xl font-black text-secondary mt-1 truncate">{card.value}</p>
+                <p className="text-xl font-black text-secondary mt-1 truncate">{card.value}</p>
                 <p className="text-[11px] font-semibold text-text-muted mt-1">{card.sub}</p>
               </button>
             );
@@ -199,8 +199,8 @@ const PortalDashboard = ({ role, user }) => {
         </div>
 
         {/* Charts + Pending Verifications */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white rounded-[2rem] border border-border/60 p-6 md:p-7 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-border/60 p-5 shadow-sm">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-base font-black text-secondary">Course Enrollment Overview</h3>
@@ -243,7 +243,7 @@ const PortalDashboard = ({ role, user }) => {
             )}
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-[2rem] border border-border/60 p-6 md:p-7 shadow-sm flex flex-col">
+          <div className="lg:col-span-5 bg-white rounded-2xl border border-border/60 p-5 shadow-sm flex flex-col">
             <div className="flex items-center justify-between mb-5">
               <div>
                 <h3 className="text-base font-black text-secondary">Payment Verification Queue</h3>
@@ -299,8 +299,8 @@ const PortalDashboard = ({ role, user }) => {
         </div>
 
         {/* Quick Module Access + Recent Announcements */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 bg-white rounded-[2rem] border border-border/60 p-6 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-border/60 p-4 md:p-5 shadow-sm">
             <h3 className="text-base font-black text-secondary mb-4">Quick Actions</h3>
             <div className="grid grid-cols-2 gap-3">
               {[
@@ -322,7 +322,7 @@ const PortalDashboard = ({ role, user }) => {
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-white rounded-[2rem] border border-border/60 p-6 shadow-sm">
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-border/60 p-4 md:p-5 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-black text-secondary">Recent Announcements</h3>
               <button
@@ -365,14 +365,14 @@ const PortalDashboard = ({ role, user }) => {
   const pendingEnrollments = enrollments.filter((e) => e.status !== 'approved');
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {/* Student Welcome Hero */}
-      <div className="bg-gradient-to-r from-[#064E3B] via-[#007A41] to-[#00A859] rounded-[2rem] p-6 md:p-8 text-white shadow-xl shadow-primary/15 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-[#064E3B] via-[#007A41] to-[#00A859] rounded-2xl p-5 md:p-6 text-white shadow-xl shadow-primary/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] bg-white/15 px-3 py-1 rounded-full mb-3">
             Student Learning Hub &bull; {user?.portalCode}
           </span>
-          <h1 className="text-2xl md:text-3xl font-black text-white">
+          <h1 className="text-xl md:text-2xl font-black text-white">
             Hello, {user?.fullName}!
           </h1>
           <p className="text-xs md:text-sm text-emerald-100 mt-1.5 max-w-xl">
@@ -389,42 +389,42 @@ const PortalDashboard = ({ role, user }) => {
       </div>
 
       {/* Student KPI Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <div className="bg-white p-6 rounded-[2rem] border border-border/60 shadow-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="bg-white p-4 md:p-5 rounded-2xl border border-border/60 shadow-sm">
           <div className="h-11 w-11 rounded-2xl bg-emerald-50 text-primary flex items-center justify-center mb-3">
             <BookOpen size={20} />
           </div>
           <p className="text-[11px] font-black uppercase tracking-wider text-text-muted">Active Courses</p>
-          <p className="text-2xl font-black text-secondary mt-1">{approvedCourses.length}</p>
+          <p className="text-xl font-black text-secondary mt-1">{approvedCourses.length}</p>
         </div>
-        <div className="bg-white p-6 rounded-[2rem] border border-border/60 shadow-sm">
+        <div className="bg-white p-4 md:p-5 rounded-2xl border border-border/60 shadow-sm">
           <div className="h-11 w-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
             <CreditCard size={20} />
           </div>
           <p className="text-[11px] font-black uppercase tracking-wider text-text-muted">Pending Applications</p>
-          <p className="text-2xl font-black text-secondary mt-1">{pendingEnrollments.length}</p>
+          <p className="text-xl font-black text-secondary mt-1">{pendingEnrollments.length}</p>
         </div>
-        <div className="bg-white p-6 rounded-[2rem] border border-border/60 shadow-sm">
+        <div className="bg-white p-4 md:p-5 rounded-2xl border border-border/60 shadow-sm">
           <div className="h-11 w-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-3">
             <CheckCircle2 size={20} />
           </div>
           <p className="text-[11px] font-black uppercase tracking-wider text-text-muted">Attendance Rate</p>
-          <p className="text-2xl font-black text-secondary mt-1">
+          <p className="text-xl font-black text-secondary mt-1">
             {attendanceSummary ? `${attendanceSummary.percentage}%` : '100%'}
           </p>
         </div>
-        <div className="bg-white p-6 rounded-[2rem] border border-border/60 shadow-sm">
+        <div className="bg-white p-4 md:p-5 rounded-2xl border border-border/60 shadow-sm">
           <div className="h-11 w-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
             <Bell size={20} />
           </div>
           <p className="text-[11px] font-black uppercase tracking-wider text-text-muted">Notices</p>
-          <p className="text-2xl font-black text-secondary mt-1">{announcements.length}</p>
+          <p className="text-xl font-black text-secondary mt-1">{announcements.length}</p>
         </div>
       </div>
 
       {/* Approved Courses Progress + Announcements */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white rounded-[2rem] border border-border/60 p-6 md:p-7 shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-border/60 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <h3 className="text-base font-black text-secondary">My Enrollments &amp; Progress</h3>
             <button
@@ -493,7 +493,7 @@ const PortalDashboard = ({ role, user }) => {
           )}
         </div>
 
-        <div className="lg:col-span-5 bg-white rounded-[2rem] border border-border/60 p-6 md:p-7 shadow-sm">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-border/60 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <h3 className="text-base font-black text-secondary">Latest Announcements</h3>
             <button

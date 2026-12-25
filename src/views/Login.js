@@ -102,7 +102,7 @@ const Login = () => {
   return (
     <div className="tx-portal h-[100dvh] w-full overflow-hidden bg-[#f4f7f6] flex flex-col lg:flex-row">
       {/* Left Brand Panel — strictly hidden on small/mobile screens (< lg) */}
-      <aside className="hidden lg:flex lg:w-[360px] xl:w-[390px] h-full shrink-0 bg-gradient-to-b from-[#064E3B] via-[#065F46] to-[#047857] text-white p-6 flex-col justify-between relative overflow-hidden">
+      <aside className="hidden lg:flex lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-gradient-to-b from-[#064E3B] via-[#065F46] to-[#047857] text-white p-6 flex-col justify-between relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl pointer-events-none" />
 
@@ -115,7 +115,7 @@ const Login = () => {
           </Link>
 
           <div className="space-y-1.5">
-            <h1 className="text-[18px] font-bold text-white leading-snug">
+            <h1 className="text-[17px] font-bold text-white leading-snug">
               Robotics, Innovation &amp; Learning Portal
             </h1>
             <p className="text-[12px] text-emerald-100/90 leading-relaxed">
@@ -150,10 +150,9 @@ const Login = () => {
         </div>
       </aside>
 
-      {/* Right Centered Sign-In Form — fits 100% in viewport with no scroll */}
+      {/* Right Centered Sign-In Form — tight spacing, zero scroll */}
       <main className="flex-1 h-full overflow-hidden flex items-center justify-center p-4">
         <div className="w-full max-w-[375px] bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200/80 p-5 sm:p-6">
-          {/* Compact Logo on mobile/tablet where left panel is hidden */}
           <div className="lg:hidden mb-4 flex justify-center">
             <Link to="/">
               <img src={logo} alt="TechnoXian Nigeria" className="h-6 object-contain" />
@@ -161,10 +160,10 @@ const Login = () => {
           </div>
 
           <div className="mb-4">
-            <h2 className="text-[19px] font-bold text-slate-900 leading-tight">
+            <h2 className="text-[18px] font-bold text-slate-900">
               {isAdminSetup ? 'Initialize Admin Account' : 'Welcome back!'}
             </h2>
-            <p className="text-[12px] text-slate-500 mt-0.5">
+            <p className="text-[12px] text-slate-500 mt-1">
               {isAdminSetup
                 ? 'First-time setup: create the primary Administrator account.'
                 : 'Fill in your appropriate details below'}
@@ -310,13 +309,19 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 text-center">
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 hover:text-primary transition-colors"
+              className="inline-flex items-center gap-1 font-medium text-slate-500 hover:text-primary transition-colors"
             >
-              <ArrowLeft size={12} /> Back to TechnoXian Website
+              <ArrowLeft size={12} /> Website
             </Link>
+            <span className="text-slate-500">
+              New here?{' '}
+              <Link to="/sign-up" className="font-semibold text-primary-dark hover:underline">
+                Sign up
+              </Link>
+            </span>
           </div>
         </div>
       </main>

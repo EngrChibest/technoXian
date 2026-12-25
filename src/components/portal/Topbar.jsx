@@ -37,7 +37,7 @@ const Topbar = ({ title, user, role, onMenuClick }) => {
     .join('');
 
   return (
-    <header className="h-20 bg-white/85 backdrop-blur-md border-b border-border px-4 md:px-8 flex items-center justify-between sticky top-0 z-40 no-print">
+    <header className="h-16 bg-white/90 backdrop-blur-md border-b border-border px-4 md:px-6 flex items-center justify-between sticky top-0 z-40 no-print">
       <div className="flex items-center gap-3 md:gap-4 min-w-0">
         <button
           type="button"
@@ -48,7 +48,7 @@ const Topbar = ({ title, user, role, onMenuClick }) => {
           <Menu size={22} />
         </button>
         <div className="min-w-0">
-          <h2 className="text-base md:text-xl font-black text-secondary truncate leading-tight">
+          <h2 className="text-sm md:text-base font-black text-secondary truncate leading-tight">
             {title}
           </h2>
           <p className="text-[11px] text-text-muted font-semibold truncate hidden sm:block mt-0.5">

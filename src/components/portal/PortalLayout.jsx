@@ -48,7 +48,7 @@ const PortalLayout = ({ children, role, title, user, pendingVerifications = 0 })
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="flex-1 p-4 md:p-8 overflow-y-auto custom-scrollbar"
+          className="flex-1 p-4 md:p-6 overflow-y-auto custom-scrollbar"
         >
           <div className="max-w-7xl mx-auto">{children}</div>
         </motion.main>

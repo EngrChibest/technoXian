@@ -93,12 +93,12 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
 
   return (
     <aside
-      className={`fixed lg:sticky top-0 left-0 z-[60] w-72 bg-white h-screen border-r border-border flex flex-col shrink-0 shadow-2xl lg:shadow-xl shadow-primary/5 transition-transform duration-300 lg:translate-x-0 no-print ${
+      className={`fixed lg:sticky top-0 left-0 z-[60] w-64 bg-white h-screen border-r border-border flex flex-col shrink-0 shadow-2xl lg:shadow-xl shadow-primary/5 transition-transform duration-300 lg:translate-x-0 no-print ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
       {/* Brand Header */}
-      <div className="px-6 py-6 shrink-0 flex items-center justify-between border-b border-border/50">
+      <div className="px-5 py-4 shrink-0 flex items-center justify-between border-b border-border/50">
         <Link to="/" className="flex items-center gap-3 min-w-0">
           <div className="h-10 w-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 shrink-0">
             <img src={logo} alt="TechnoXian" className="h-full w-full object-contain" />
@@ -123,7 +123,7 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 px-4 py-5 space-y-1 overflow-y-auto custom-scrollbar">
         <div className="px-4 mb-3 flex items-center justify-between">
           <p className="text-[10px] font-black text-text-muted uppercase tracking-[0.18em]">
             {role} Portal
@@ -143,14 +143,14 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
               key={item.path}
               to={item.path}
               onClick={handleNavClick}
-              className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-bold transition-all relative ${
+              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition-all relative ${
                 isActive
                   ? 'bg-primary text-white shadow-lg shadow-primary/25'
                   : 'text-text-muted hover:bg-emerald-50/70 hover:text-primary-dark'
               }`}
             >
               <Icon size={19} className="shrink-0" />
-              <span className="text-[13px] truncate">{item.name}</span>
+              <span className="text-xs truncate">{item.name}</span>
               {item.badge > 0 && (
                 <span
                   className={`ml-auto text-[10px] font-black px-2 py-0.5 rounded-full ${

@@ -17,6 +17,7 @@ import VolunteerForm from '../views/VolunteerForm';
 import NXRLabForm from '../views/NXRLabFom';
 import PopUp from '../views/PopUp';
 import Login from '../views/Login';
+import SignUp from '../views/SignUp';
 import StudentDashboard from '../views/StudentDashboard';
 import StaffDashboard from '../views/StaffDashboard';
 import PortalWrapper from '../pages/portal/PortalWrapper';
@@ -28,6 +29,9 @@ const RouteChromeManager = () => {
   const isPortalOrAuth =
     pathname.startsWith('/portal') ||
     pathname.startsWith('/login') ||
+    pathname.startsWith('/signup') ||
+    pathname.startsWith('/sign-up') ||
+    pathname.startsWith('/auth') ||
     pathname.startsWith('/dashboard');
 
   useEffect(() => {
@@ -65,6 +69,10 @@ const AppRoute = () => {
         <Route path="/popup" element={<PopUp />} />
         <Route path="/volunteer-form" element={<VolunteerForm />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/auth/sign-in" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/auth/sign-up" element={<SignUp />} />
         <Route path="/dashboard/student" element={<StudentDashboard />} />
         <Route path="/dashboard/staff" element={<StaffDashboard />} />
         <Route path="/portal/:role" element={<PortalWrapper />} />
