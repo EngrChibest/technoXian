@@ -110,24 +110,18 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
       }`}
     >
       {/* Brand Header */}
-      <div className="px-5 py-4 shrink-0 flex items-center justify-between border-b border-border/50">
-        <Link to="/" className="flex items-center gap-3 min-w-0">
-          <div className="h-10 w-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 shrink-0">
-            <img src={logo} alt="TechnoXian" className="h-full w-full object-contain" />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-base font-black text-secondary leading-none tracking-tight truncate">
-              TECHNO<span className="text-primary">XIAN</span>
-            </h1>
-            <p className="text-[10px] text-text-muted font-bold tracking-widest uppercase mt-1 truncate">
-              Nigeria Portal
-            </p>
-          </div>
+      <div className="h-16 px-5 shrink-0 flex items-center justify-between border-b border-border/50">
+        <Link to="/" className="flex items-center min-w-0">
+          <img
+            src={logo}
+            alt="TechnoXian Nigeria"
+            className="h-9 w-auto max-w-[175px] object-contain"
+          />
         </Link>
         <button
           type="button"
           onClick={onClose}
-          className="lg:hidden p-2 hover:bg-bg-soft rounded-xl text-text-muted"
+          className="lg:hidden p-2 hover:bg-bg-soft rounded-xl text-text-muted shrink-0"
           aria-label="Close sidebar"
         >
           <X size={20} />
