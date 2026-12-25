@@ -177,57 +177,9 @@ try {
     }
 
     if ($action === 'register_student') {
-        $fullName = tx_clean_str($payload['fullName'] ?? '', 150);
-        $email = strtolower(tx_clean_str($payload['email'] ?? '', 191));
-        $phone = tx_clean_str($payload['phone'] ?? '', 40);
-        $password = (string)($payload['password'] ?? '');
-
-        $errors = [];
-        if ($fullName === '') {
-            $errors['fullName'] = 'Full Name is required.';
-        }
-        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'Please enter a valid email address.';
-        }
-        if (strlen($password) < 8) {
-            $errors['password'] = 'Password must be at least 8 characters.';
-        }
-        if (!empty($errors)) {
-            tx_json_response(422, [
-                'success' => false,
-                'message' => 'Please correct the highlighted fields.',
-                'errors'  => $errors,
-            ]);
-        }
-
-        $dupStmt = $pdo->prepare('SELECT `id` FROM `portal_users` WHERE `email` = ? LIMIT 1');
-        $dupStmt->execute([$email]);
-        if ($dupStmt->fetch()) {
-            tx_json_response(409, [
-                'success' => false,
-                'message' => 'An account with this email already exists. Please sign in instead.',
-                'errors'  => ['email' => 'This email is already registered.'],
-            ]);
-        }
-
-        $hash = password_hash($password, PASSWORD_DEFAULT);
-        $ins = $pdo->prepare(
-            "INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `password_hash`, `role`, `is_active`)
-             VALUES (?, ?, ?, ?, 'student', 1)"
-        );
-        $ins->execute([$fullName, $email, $phone !== '' ? $phone : null, $hash]);
-        $newId = (int)$pdo->lastInsertId();
-
-        tx_create_session($pdo, $newId);
-        $userStmt = $pdo->prepare(
-            'SELECT `id`, `full_name`, `email`, `phone`, `role`, `is_active`, `created_at` FROM `portal_users` WHERE `id` = ?'
-        );
-        $userStmt->execute([$newId]);
-
-        tx_json_response(201, [
-            'success' => true,
-            'message' => 'Student account created! You can now browse courses, apply, and submit payment details.',
-            'user'    => tx_format_user($userStmt->fetch()),
+        tx_json_response(403, [
+            'success' => false,
+            'message' => 'Public student sign-up is disabled. Please contact TechnoXian Nigeria staff for your account credentials.',
         ]);
     }
 
@@ -238,10 +190,10 @@ try {
         $email = strtolower(tx_clean_str($payload['email'] ?? '', 191));
         $phone = tx_clean_str($payload['phone'] ?? '', 40);
         $password = (string)($payload['password'] ?? '');
-        $role = tx_clean_str($payload['role'] ?? 'staff', 20);
+        $role = tx_clean_str($payload['role'] ?? 'student', 20);
 
-        if (!in_array($role, ['staff', 'admin'], true)) {
-            $role = 'staff';
+        if (!in_array($role, ['student', 'staff', 'admin'], true)) {
+            $role = 'student';
         }
         if ($role === 'admin' && $actor['role'] !== 'admin') {
             tx_json_response(403, [

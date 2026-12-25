@@ -1120,14 +1120,14 @@ export default function StaffDashboard() {
                       onClick={() =>
                         setStaffDialog({
                           open: true,
-                          form: { fullName: '', email: '', phone: '', password: '', role: 'staff' },
+                          form: { fullName: '', email: '', phone: '', password: '', role: 'student' },
                           errors: {},
                           submitting: false,
                         })
                       }
                       sx={{ textTransform: 'none', fontWeight: 600, borderRadius: '10px' }}
                     >
-                      Add Staff / Admin
+                      Add User Account
                     </Button>
                   </Box>
 
@@ -1472,7 +1472,7 @@ export default function StaffDashboard() {
         fullWidth
       >
         <Box component="form" noValidate onSubmit={handleCreateStaff}>
-          <DialogTitle sx={{ fontWeight: 700 }}>Add Staff / Admin Account</DialogTitle>
+          <DialogTitle sx={{ fontWeight: 700 }}>Add Student / Staff Account</DialogTitle>
           <DialogContent dividers>
             {staffDialog.errors.general && (
               <Alert severity="error" sx={{ mb: 2 }}>
@@ -1527,6 +1527,7 @@ export default function StaffDashboard() {
                     setStaffDialog((p) => ({ ...p, form: { ...p.form, role: e.target.value } }))
                   }
                 >
+                  <MenuItem value="student">Student (Apply, Pay &amp; Access Approved Courses)</MenuItem>
                   <MenuItem value="staff">Staff (Manage Courses &amp; Verify Payments)</MenuItem>
                   {user.role === 'admin' && (
                     <MenuItem value="admin">Administrator (Full Access + User Management)</MenuItem>
