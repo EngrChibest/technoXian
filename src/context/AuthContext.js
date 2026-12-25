@@ -3,12 +3,20 @@ import { authApi } from '../utils/portalApi';
 
 const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [needsAdminSetup, setNeedsAdminSetup] = useState(false);
-  const [loading, setLoading] = useState(true);
+export function getPortalHomeForUser(user) {
+  if (!user) return '/login';
+  const effective = user.effectiveRole || user.role;
+  if (effective === 'admin') return '/portal/admin';
+  if (effective === 'staff') return '/portal/staff';
+  return '/portal/student';
+}
 
-  const refreshAuth = useCallback(async () => {
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [needsAdminSetup, setNeedsAdminSetup] = useState(false);
+
+  const refreshStatus = useCallback(async () => {
     const res = await authApi.getStatus();
     if (res.ok) {
       setUser(res.authenticated ? res.user : null);
@@ -21,44 +29,57 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    refreshAuth();
-  }, [refreshAuth]);
+    refreshStatus();
+  }, [refreshStatus]);
 
-  const login = useCallback(async (email, password) => {
+  const login = async (email, password) => {
     const res = await authApi.login({ email, password });
     if (res.ok && res.user) {
       setUser(res.user);
       setNeedsAdminSetup(false);
     }
     return res;
-  }, []);
+  };
 
-  const registerStudent = useCallback(async (payload) => {
+  const registerStudent = async (payload) => {
     const res = await authApi.registerStudent(payload);
     if (res.ok && res.user) {
       setUser(res.user);
     }
     return res;
-  }, []);
+  };
 
-  const setupAdmin = useCallback(async (payload) => {
+  const setupAdmin = async (payload) => {
     const res = await authApi.setupAdmin(payload);
     if (res.ok && res.user) {
       setUser(res.user);
       setNeedsAdminSetup(false);
     }
     return res;
-  }, []);
+  };
 
-  const logout = useCallback(async () => {
+  const logout = async () => {
     await authApi.logout();
     setUser(null);
-  }, []);
+  };
 
-  const dashboardPath =
-    user && (user.role === 'admin' || user.role === 'staff')
-      ? '/dashboard/staff'
-      : '/dashboard/student';
+  const updateProfile = async (payload) => {
+    const res = await authApi.updateProfile(payload);
+    if (res.ok && res.user) {
+      setUser(res.user);
+    }
+    return res;
+  };
+
+  const changePassword = async (payload) => {
+    return authApi.changePassword(payload);
+  };
+
+  const effectiveRole = user ? user.effectiveRole || user.role : null;
+  const isStaff = Boolean(effectiveRole === 'staff' || effectiveRole === 'admin');
+  const isAdmin = Boolean(effectiveRole === 'admin');
+  const isReadOnly = Boolean(user?.readOnlyRestricted);
+  const dashboardPath = getPortalHomeForUser(user);
 
   return (
     <AuthContext.Provider
@@ -66,23 +87,29 @@ export function AuthProvider({ children }) {
         user,
         loading,
         needsAdminSetup,
+        effectiveRole,
+        isStaff,
+        isAdmin,
+        isReadOnly,
         dashboardPath,
-        refreshAuth,
+        refreshStatus,
         login,
         registerStudent,
         setupAdmin,
         logout,
+        updateProfile,
+        changePassword,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-}
+};
 
-export function useAuth() {
+export const useAuth = () => {
   const ctx = useContext(AuthContext);
   if (!ctx) {
     throw new Error('useAuth must be used inside an AuthProvider');
   }
   return ctx;
-}
+};

@@ -1,3 +1,6 @@
+import __txAsset1 from "./../../../assets/images/section/nxrlab/nxr-lab-class.mp4";
+import __txAsset2 from "./../../../assets/images/section/nxrlab/nxr-lab-opening.mp4";
+import __txAsset3 from "./../../../assets/images/section/nxrlab/competition.mp4";
 import { Card, Grid, Typography } from "@mui/material";
 import React from "react";
 
@@ -9,7 +12,7 @@ export default function Videos (){
             <Grid container spacing={5} sx={{my:'4%'}} >
                     <Grid item xs={12} sm={6} md={4} data-aos="fade-up">
                         <Card className="benefict-card nxr-height nxr-video">
-                            <video src={require('./../../../assets/images/section/nxrlab/nxr-lab-class.mp4')} controls></video>
+                            <video src={__txAsset1} controls></video>
                             <Typography variant="subtitle2" sx={{mt: '5%'}}>
                                 NxR & AI Robotics Laboratory Features
                             </Typography>
@@ -17,7 +20,7 @@ export default function Videos (){
                     </Grid>               
                     <Grid item xs={12} sm={6} md={4} data-aos="fade-up">
                         <Card className="benefict-card nxr-height nxr-video">
-                            <video src={require('./../../../assets/images/section/nxrlab/nxr-lab-opening.mp4')} controls></video>
+                            <video src={__txAsset2} controls></video>
                             <Typography variant="subtitle2" sx={{mt: '5%'}}>
                                 NxR & AI Robotics Laboratory Opening Ceremony
                             </Typography>
@@ -25,7 +28,7 @@ export default function Videos (){
                     </Grid>               
                     <Grid item xs={12} sm={6} md={4} data-aos="fade-up">
                         <Card className="benefict-card nxr-height nxr-video">
-                            <video src={require('./../../../assets/images/section/nxrlab/competition.mp4')} controls></video>
+                            <video src={__txAsset3} controls></video>
                             <Typography variant="subtitle2" sx={{mt: '5%'}}>
                                 NxR & AI Robotics Laboratory Project Hackathon
                             </Typography>

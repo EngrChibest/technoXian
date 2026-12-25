@@ -80,6 +80,7 @@ jobs:
           test -f build/api/portal_bootstrap.php
           test -f build/api/auth.php
           test -f build/api/portal.php
+          test -f build/api/portal_extra_routes.php
           test -f build/api/.htaccess
 
       - name: Check required cPanel FTP secrets

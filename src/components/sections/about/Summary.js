@@ -1,3 +1,4 @@
+import __txAsset1 from "./../../../assets/images/section/about/summary.jpg";
 import React from "react";
 import { Link } from "react-router-dom";
 import Image from '../../elements/Image';
@@ -30,7 +31,7 @@ export default function Summary(){
                 </Grid>
                 <Grid item xs={12} sm={6} md={6} sx={{position: 'relative'}} data-aos="fade-up">
                     <Image
-                        src={require('./../../../assets/images/section/about/summary.jpg')}
+                        src={__txAsset1}
                         alt="Hero" 
                         className='services-img'
                     />

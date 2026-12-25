@@ -2,18 +2,23 @@
 declare(strict_types=1);
 
 /**
- * Authentication & user account endpoints for the TechnoXian Learning Portal.
+ * Authentication, Profile & Access Control endpoints for the TechnoXian Learning Portal.
  *
  * GET  /api/auth.php?action=status
- * POST /api/auth.php?action=setup_admin      (one-time only when 0 staff/admin exist)
- * POST /api/auth.php?action=register_student (public student self-registration)
+ * POST /api/auth.php?action=setup_admin        (one-time only when 0 staff/admin exist)
+ * POST /api/auth.php?action=register_student   (public student self-registration)
  * POST /api/auth.php?action=login
  * POST /api/auth.php?action=logout
- * POST /api/auth.php?action=create_staff     (staff/admin only)
- * POST /api/auth.php?action=toggle_user      (admin only)
+ * POST /api/auth.php?action=create_staff       (staff/admin only)
+ * POST /api/auth.php?action=toggle_user        (admin only)
+ * POST /api/auth.php?action=update_user_access (admin only — role switch & restrictions)
+ * POST /api/auth.php?action=update_profile     (authenticated user)
+ * POST /api/auth.php?action=change_password    (authenticated user)
  */
 
 require_once __DIR__ . '/portal_bootstrap.php';
+
+const TX_USER_SELECT_COLS = '`id`, `portal_code`, `full_name`, `email`, `phone`, `title`, `role`, `is_active`, `access_restricted`, `read_only_restricted`, `admin_dashboard_restricted`, `restriction_reason`, `last_login_at`, `created_at`';
 
 try {
     $config = tx_load_config();
@@ -50,7 +55,11 @@ try {
     $payload = tx_read_json_body();
 
     if ($action === 'logout') {
+        $actor = tx_current_user($pdo);
         tx_destroy_current_session($pdo);
+        if ($actor) {
+            tx_log_activity($pdo, $actor, 'Authentication', 'User Signed Out', "{$actor['fullName']} signed out of the portal.", 'info');
+        }
         tx_json_response(200, [
             'success' => true,
             'message' => 'Signed out successfully.',
@@ -69,7 +78,7 @@ try {
         }
 
         $stmt = $pdo->prepare(
-            'SELECT `id`, `full_name`, `email`, `phone`, `password_hash`, `role`, `is_active`, `created_at`
+            'SELECT ' . TX_USER_SELECT_COLS . ', `password_hash`
              FROM `portal_users`
              WHERE `email` = ?
              LIMIT 1'
@@ -78,25 +87,33 @@ try {
         $row = $stmt->fetch();
 
         if (!$row || !password_verify($password, (string)$row['password_hash'])) {
+            tx_log_activity($pdo, null, 'Authentication', 'Failed Login Attempt', "Invalid credentials for email: {$email}", 'warning');
             tx_json_response(401, [
                 'success' => false,
                 'message' => 'Invalid email address or password.',
             ]);
         }
 
-        if (!(bool)$row['is_active']) {
+        if (!(bool)$row['is_active'] || !empty($row['access_restricted'])) {
+            $reason = trim((string)($row['restriction_reason'] ?? ''));
+            $msg = $reason !== ''
+                ? "Account access restricted: {$reason}"
+                : 'This account has been restricted or deactivated. Please contact TechnoXian Nigeria administration.';
+            tx_log_activity($pdo, tx_format_user($row), 'Authentication', 'Blocked Restricted Login', $msg, 'warning', 'user', $row['id'], $row['full_name']);
             tx_json_response(403, [
                 'success' => false,
-                'message' => 'This account has been deactivated. Please contact TechnoXian Nigeria staff.',
+                'message' => $msg,
             ]);
         }
 
         tx_create_session($pdo, (int)$row['id']);
+        $formatted = tx_format_user($row);
+        tx_log_activity($pdo, $formatted, 'Authentication', 'User Signed In', "{$formatted['fullName']} ({$formatted['role']}) signed in.", 'info');
 
         tx_json_response(200, [
             'success' => true,
             'message' => 'Welcome back!',
-            'user'    => tx_format_user($row),
+            'user'    => $formatted,
         ]);
     }
 
@@ -150,11 +167,13 @@ try {
 
             $hash = password_hash($password, PASSWORD_DEFAULT);
             $ins = $pdo->prepare(
-                "INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `password_hash`, `role`, `is_active`)
-                 VALUES (?, ?, ?, ?, 'admin', 1)"
+                "INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `title`, `password_hash`, `role`, `is_active`)
+                 VALUES (?, ?, ?, 'Portal Administrator', ?, 'admin', 1)"
             );
             $ins->execute([$fullName, $email, $phone !== '' ? $phone : null, $hash]);
             $newId = (int)$pdo->lastInsertId();
+            $code = tx_generate_portal_code('admin', $newId);
+            $pdo->prepare('UPDATE `portal_users` SET `portal_code` = ? WHERE `id` = ?')->execute([$code, $newId]);
             $pdo->commit();
         } catch (Throwable $txErr) {
             if ($pdo->inTransaction()) {
@@ -164,15 +183,15 @@ try {
         }
 
         tx_create_session($pdo, $newId);
-        $userStmt = $pdo->prepare(
-            'SELECT `id`, `full_name`, `email`, `phone`, `role`, `is_active`, `created_at` FROM `portal_users` WHERE `id` = ?'
-        );
+        $userStmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ?');
         $userStmt->execute([$newId]);
+        $formatted = tx_format_user($userStmt->fetch());
+        tx_log_activity($pdo, $formatted, 'Authentication', 'Primary Admin Initialized', "Created initial admin account {$email}", 'critical', 'user', $newId, $fullName);
 
         tx_json_response(201, [
             'success' => true,
             'message' => 'Primary administrator account created. You are now signed in.',
-            'user'    => tx_format_user($userStmt->fetch()),
+            'user'    => $formatted,
         ]);
     }
 
@@ -212,38 +231,42 @@ try {
 
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $ins = $pdo->prepare(
-            "INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `password_hash`, `role`, `is_active`)
-             VALUES (?, ?, ?, ?, 'student', 1)"
+            "INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `title`, `password_hash`, `role`, `is_active`)
+             VALUES (?, ?, ?, 'Student', ?, 'student', 1)"
         );
         $ins->execute([$fullName, $email, $phone !== '' ? $phone : null, $hash]);
         $newId = (int)$pdo->lastInsertId();
+        $code = tx_generate_portal_code('student', $newId);
+        $pdo->prepare('UPDATE `portal_users` SET `portal_code` = ? WHERE `id` = ?')->execute([$code, $newId]);
 
         tx_create_session($pdo, $newId);
-        $userStmt = $pdo->prepare(
-            'SELECT `id`, `full_name`, `email`, `phone`, `role`, `is_active`, `created_at` FROM `portal_users` WHERE `id` = ?'
-        );
+        $userStmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ?');
         $userStmt->execute([$newId]);
+        $formatted = tx_format_user($userStmt->fetch());
+        tx_log_activity($pdo, $formatted, 'Users', 'Student Self-Registered', "New student registered: {$fullName} ({$email})", 'info', 'user', $newId, $fullName);
 
         tx_json_response(201, [
             'success' => true,
             'message' => 'Student account created! You can now browse courses, apply, and submit payment details.',
-            'user'    => tx_format_user($userStmt->fetch()),
+            'user'    => $formatted,
         ]);
     }
 
     if ($action === 'create_staff') {
         $actor = tx_require_staff($pdo);
+        tx_require_write_access($actor);
 
         $fullName = tx_clean_str($payload['fullName'] ?? '', 150);
         $email = strtolower(tx_clean_str($payload['email'] ?? '', 191));
         $phone = tx_clean_str($payload['phone'] ?? '', 40);
+        $title = tx_clean_str($payload['title'] ?? '', 120);
         $password = (string)($payload['password'] ?? '');
         $role = tx_clean_str($payload['role'] ?? 'staff', 20);
 
-        if (!in_array($role, ['staff', 'admin'], true)) {
+        if (!in_array($role, ['student', 'staff', 'admin'], true)) {
             $role = 'staff';
         }
-        if ($role === 'admin' && $actor['role'] !== 'admin') {
+        if ($role === 'admin' && $actor['effectiveRole'] !== 'admin') {
             tx_json_response(403, [
                 'success' => false,
                 'message' => 'Only administrators can create another administrator account.',
@@ -278,34 +301,33 @@ try {
             ]);
         }
 
+        $defaultTitle = $title !== '' ? $title : ($role === 'admin' ? 'Administrator' : ($role === 'staff' ? 'Instructor / Staff' : 'Student'));
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $ins = $pdo->prepare(
-            'INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `password_hash`, `role`, `is_active`)
-             VALUES (?, ?, ?, ?, ?, 1)'
+            'INSERT INTO `portal_users` (`full_name`, `email`, `phone`, `title`, `password_hash`, `role`, `is_active`)
+             VALUES (?, ?, ?, ?, ?, ?, 1)'
         );
-        $ins->execute([$fullName, $email, $phone !== '' ? $phone : null, $hash, $role]);
+        $ins->execute([$fullName, $email, $phone !== '' ? $phone : null, $defaultTitle, $hash, $role]);
         $newId = (int)$pdo->lastInsertId();
+        $code = tx_generate_portal_code($role, $newId);
+        $pdo->prepare('UPDATE `portal_users` SET `portal_code` = ? WHERE `id` = ?')->execute([$code, $newId]);
 
-        $userStmt = $pdo->prepare(
-            'SELECT `id`, `full_name`, `email`, `phone`, `role`, `is_active`, `created_at` FROM `portal_users` WHERE `id` = ?'
-        );
+        $userStmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ?');
         $userStmt->execute([$newId]);
+        $createdUser = tx_format_user($userStmt->fetch());
+
+        tx_log_activity($pdo, $actor, 'Users', 'Account Created', "Created {$role} account for {$fullName} ({$email})", 'warning', 'user', $newId, $fullName);
 
         tx_json_response(201, [
             'success' => true,
             'message' => ucfirst($role) . ' account created successfully.',
-            'user'    => tx_format_user($userStmt->fetch()),
+            'user'    => $createdUser,
         ]);
     }
 
     if ($action === 'toggle_user') {
-        $actor = tx_require_staff($pdo);
-        if ($actor['role'] !== 'admin') {
-            tx_json_response(403, [
-                'success' => false,
-                'message' => 'Only administrators can activate or deactivate accounts.',
-            ]);
-        }
+        $actor = tx_require_admin($pdo);
+        tx_require_write_access($actor);
 
         $targetId = (int)($payload['userId'] ?? 0);
         if ($targetId <= 0) {
@@ -315,7 +337,7 @@ try {
             tx_json_response(422, ['success' => false, 'message' => 'You cannot deactivate your own account.']);
         }
 
-        $stmt = $pdo->prepare('SELECT `id`, `is_active` FROM `portal_users` WHERE `id` = ? LIMIT 1');
+        $stmt = $pdo->prepare('SELECT `id`, `full_name`, `is_active` FROM `portal_users` WHERE `id` = ? LIMIT 1');
         $stmt->execute([$targetId]);
         $target = $stmt->fetch();
         if (!$target) {
@@ -323,18 +345,178 @@ try {
         }
 
         $nextActive = ((bool)$target['is_active']) ? 0 : 1;
-        $upd = $pdo->prepare('UPDATE `portal_users` SET `is_active` = ? WHERE `id` = ?');
-        $upd->execute([$nextActive, $targetId]);
+        $upd = $pdo->prepare('UPDATE `portal_users` SET `is_active` = ?, `access_restricted` = ? WHERE `id` = ?');
+        $upd->execute([$nextActive, $nextActive === 0 ? 1 : 0, $targetId]);
 
         if ($nextActive === 0) {
-            $delSess = $pdo->prepare('DELETE FROM `portal_sessions` WHERE `user_id` = ?');
-            $delSess->execute([$targetId]);
+            $pdo->prepare('DELETE FROM `portal_sessions` WHERE `user_id` = ?')->execute([$targetId]);
         }
+
+        tx_log_activity(
+            $pdo,
+            $actor,
+            'Access Control',
+            $nextActive ? 'User Reactivated' : 'User Deactivated',
+            ($nextActive ? 'Reactivated' : 'Deactivated') . " account: {$target['full_name']}",
+            $nextActive ? 'info' : 'critical',
+            'user',
+            $targetId,
+            $target['full_name']
+        );
 
         tx_json_response(200, [
             'success'  => true,
             'isActive' => (bool)$nextActive,
             'message'  => $nextActive ? 'User account reactivated.' : 'User account deactivated.',
+        ]);
+    }
+
+    if ($action === 'update_user_access') {
+        $actor = tx_require_admin($pdo);
+        tx_require_write_access($actor);
+
+        $targetId = (int)($payload['userId'] ?? 0);
+        if ($targetId <= 0) {
+            tx_json_response(422, ['success' => false, 'message' => 'Invalid user ID.']);
+        }
+        if ($targetId === $actor['id']) {
+            tx_json_response(422, ['success' => false, 'message' => 'You cannot restrict or demote your own administrator account.']);
+        }
+
+        $stmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ? LIMIT 1');
+        $stmt->execute([$targetId]);
+        $before = $stmt->fetch();
+        if (!$before) {
+            tx_json_response(404, ['success' => false, 'message' => 'User not found.']);
+        }
+
+        $nextRole = tx_clean_str($payload['role'] ?? $before['role'], 20);
+        if (!in_array($nextRole, ['student', 'staff', 'admin'], true)) {
+            $nextRole = (string)$before['role'];
+        }
+        $nextTitle = tx_clean_str($payload['title'] ?? ($before['title'] ?? ''), 120);
+        $accessRestricted = !empty($payload['accessRestricted']) ? 1 : 0;
+        $readOnlyRestricted = !empty($payload['readOnlyRestricted']) ? 1 : 0;
+        $adminDashRestricted = !empty($payload['adminDashboardRestricted']) ? 1 : 0;
+        $isActive = $accessRestricted === 1 ? 0 : (isset($payload['isActive']) ? (!empty($payload['isActive']) ? 1 : 0) : 1);
+        $reason = tx_clean_str($payload['restrictionReason'] ?? '', 255);
+
+        $upd = $pdo->prepare(
+            'UPDATE `portal_users`
+             SET `role` = ?,
+                 `title` = ?,
+                 `is_active` = ?,
+                 `access_restricted` = ?,
+                 `read_only_restricted` = ?,
+                 `admin_dashboard_restricted` = ?,
+                 `restriction_reason` = ?
+             WHERE `id` = ?'
+        );
+        $upd->execute([
+            $nextRole,
+            $nextTitle !== '' ? $nextTitle : null,
+            $isActive,
+            $accessRestricted,
+            $readOnlyRestricted,
+            $adminDashRestricted,
+            $reason !== '' ? $reason : null,
+            $targetId,
+        ]);
+
+        if ($accessRestricted === 1 || $isActive === 0) {
+            $pdo->prepare('DELETE FROM `portal_sessions` WHERE `user_id` = ?')->execute([$targetId]);
+        }
+
+        $afterStmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ? LIMIT 1');
+        $afterStmt->execute([$targetId]);
+        $updatedUser = tx_format_user($afterStmt->fetch());
+
+        $summary = sprintf(
+            'Role: %s -> %s | Active: %s | Lockout: %s | Read-Only: %s | Admin Paused: %s%s',
+            $before['role'],
+            $nextRole,
+            $isActive ? 'Yes' : 'No',
+            $accessRestricted ? 'Yes' : 'No',
+            $readOnlyRestricted ? 'Yes' : 'No',
+            $adminDashRestricted ? 'Yes' : 'No',
+            $reason !== '' ? " | Reason: {$reason}" : ''
+        );
+        tx_log_activity(
+            $pdo,
+            $actor,
+            'Access Control',
+            'User Access & Role Updated',
+            $summary,
+            ($accessRestricted || $readOnlyRestricted || $adminDashRestricted) ? 'critical' : 'warning',
+            'user',
+            $targetId,
+            $updatedUser['fullName']
+        );
+
+        tx_json_response(200, [
+            'success' => true,
+            'message' => 'User access & role settings updated.',
+            'user'    => $updatedUser,
+        ]);
+    }
+
+    if ($action === 'update_profile') {
+        $actor = tx_require_auth($pdo);
+        tx_require_write_access($actor);
+
+        $fullName = tx_clean_str($payload['fullName'] ?? '', 150);
+        $phone = tx_clean_str($payload['phone'] ?? '', 40);
+        $title = tx_clean_str($payload['title'] ?? $actor['title'], 120);
+
+        if ($fullName === '') {
+            tx_json_response(422, ['success' => false, 'message' => 'Full Name cannot be empty.']);
+        }
+
+        $upd = $pdo->prepare('UPDATE `portal_users` SET `full_name` = ?, `phone` = ?, `title` = ? WHERE `id` = ?');
+        $upd->execute([$fullName, $phone !== '' ? $phone : null, $title !== '' ? $title : null, $actor['id']]);
+
+        $stmt = $pdo->prepare('SELECT ' . TX_USER_SELECT_COLS . ' FROM `portal_users` WHERE `id` = ?');
+        $stmt->execute([$actor['id']]);
+        $updated = tx_format_user($stmt->fetch());
+
+        tx_log_activity($pdo, $updated, 'Profile', 'Profile Updated', "Updated profile details for {$updated['fullName']}", 'info', 'user', $actor['id'], $updated['fullName']);
+
+        tx_json_response(200, [
+            'success' => true,
+            'message' => 'Profile updated successfully.',
+            'user'    => $updated,
+        ]);
+    }
+
+    if ($action === 'change_password') {
+        $actor = tx_require_auth($pdo);
+        tx_require_write_access($actor);
+
+        $currentPassword = (string)($payload['currentPassword'] ?? '');
+        $newPassword = (string)($payload['newPassword'] ?? '');
+
+        if ($currentPassword === '' || strlen($newPassword) < 8) {
+            tx_json_response(422, [
+                'success' => false,
+                'message' => 'Enter your current password and a new password of at least 8 characters.',
+            ]);
+        }
+
+        $stmt = $pdo->prepare('SELECT `password_hash` FROM `portal_users` WHERE `id` = ? LIMIT 1');
+        $stmt->execute([$actor['id']]);
+        $row = $stmt->fetch();
+        if (!$row || !password_verify($currentPassword, (string)$row['password_hash'])) {
+            tx_json_response(401, ['success' => false, 'message' => 'Current password is incorrect.']);
+        }
+
+        $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
+        $pdo->prepare('UPDATE `portal_users` SET `password_hash` = ? WHERE `id` = ?')->execute([$newHash, $actor['id']]);
+
+        tx_log_activity($pdo, $actor, 'Authentication', 'Password Changed', "{$actor['fullName']} updated their account password.", 'warning', 'user', $actor['id'], $actor['fullName']);
+
+        tx_json_response(200, [
+            'success' => true,
+            'message' => 'Password changed successfully.',
         ]);
     }
 

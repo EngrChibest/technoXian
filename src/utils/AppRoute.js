@@ -1,7 +1,7 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
-import Home from '../views/Home'
+import Home from '../views/Home';
 import About from '../views/About';
 import RoboClub from '../views/RoboClub';
 import RoboCup from '../views/RobotCompetition';
@@ -19,16 +19,25 @@ import PopUp from '../views/PopUp';
 import Login from '../views/Login';
 import StudentDashboard from '../views/StudentDashboard';
 import StaffDashboard from '../views/StaffDashboard';
+import PortalWrapper from '../pages/portal/PortalWrapper';
 import PopUpModal from '../components/sections/popup/PopUpModal';
 import ScrollToTop from './ScrollToTop';
 
+const ConditionalPopUp = () => {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/portal') || pathname.startsWith('/login') || pathname.startsWith('/dashboard')) {
+    return null;
+  }
+  return <PopUpModal />;
+};
+
 const AppRoute = () => {
   return (
-    <Router basename={process.env.PUBLIC_URL}>
-      <ScrollToTop/>
-      <PopUpModal/>
+    <Router>
+      <ScrollToTop />
+      <ConditionalPopUp />
       <Routes>
-        <Route exact path="/" element={<Home/>} />
+        <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/robotics-club" element={<RoboClub />} />
         <Route path="/robotics-competition" element={<RoboCup />} />
@@ -46,9 +55,11 @@ const AppRoute = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard/student" element={<StudentDashboard />} />
         <Route path="/dashboard/staff" element={<StaffDashboard />} />
+        <Route path="/portal/:role" element={<PortalWrapper />} />
+        <Route path="/portal/:role/:tab" element={<PortalWrapper />} />
       </Routes>
     </Router>
   );
-}
+};
 
 export default AppRoute;

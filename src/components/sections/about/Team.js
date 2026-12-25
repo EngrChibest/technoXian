@@ -14,7 +14,7 @@ export default function Team(){
                 <Grid item xs={12} sm={6} md={6}>
                     <Box>
                         {/* <Image
-                            src={require('./../../../assets/images/Ameh-Augustine.png')}
+                            src={__txAsset1}
                             alt="Hero" 
                             className='profile-image'
                         /> */}
@@ -36,7 +36,7 @@ export default function Team(){
                 <Grid item xs={12} sm={6} md={6}>
                     <Box>
                         {/* <Image
-                            src={require('./../../../assets/images/Ameh-Augustine.png')}
+                            src={__txAsset1}
                             alt="Hero" 
                             className='profile-image'
                         /> */}

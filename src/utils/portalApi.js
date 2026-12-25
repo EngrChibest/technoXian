@@ -1,4 +1,4 @@
-const API_BASE = (process.env.REACT_APP_API_BASE_URL || '').replace(/\/+$/, '');
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 async function requestJson(path, options = {}) {
   const { method = 'GET', body } = options;
@@ -59,7 +59,8 @@ export function formatNaira(amount) {
 
 export function formatDateTime(value) {
   if (!value) return '—';
-  const normalized = typeof value === 'string' && !value.includes('T') ? `${value.replace(' ', 'T')}Z` : value;
+  const normalized =
+    typeof value === 'string' && !value.includes('T') ? `${value.replace(' ', 'T')}Z` : value;
   const date = new Date(normalized);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleString(undefined, {
@@ -71,7 +72,20 @@ export function formatDateTime(value) {
   });
 }
 
-// ---------- Auth API ----------
+export function formatShortDate(value) {
+  if (!value) return '—';
+  const normalized =
+    typeof value === 'string' && value.length === 10 ? `${value}T00:00:00` : value;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
+// ---------- Auth, Profile & Access Control API ----------
 
 export const authApi = {
   getStatus: () => requestJson('/api/auth.php?action=status'),
@@ -85,11 +99,18 @@ export const authApi = {
     requestJson('/api/auth.php?action=create_staff', { method: 'POST', body: payload }),
   toggleUser: (userId) =>
     requestJson('/api/auth.php?action=toggle_user', { method: 'POST', body: { userId } }),
+  updateUserAccess: (payload) =>
+    requestJson('/api/auth.php?action=update_user_access', { method: 'POST', body: payload }),
+  updateProfile: (payload) =>
+    requestJson('/api/auth.php?action=update_profile', { method: 'POST', body: payload }),
+  changePassword: (payload) =>
+    requestJson('/api/auth.php?action=change_password', { method: 'POST', body: payload }),
 };
 
-// ---------- Portal Course Management API ----------
+// ---------- Full Portal LMS & Operations API ----------
 
 export const portalApi = {
+  // Core Overview & Courses
   getStudentOverview: () => requestJson('/api/portal.php?action=student_overview'),
   getStaffOverview: () => requestJson('/api/portal.php?action=staff_overview'),
   getCourseDetail: (courseId) =>
@@ -100,9 +121,15 @@ export const portalApi = {
   submitPayment: (payload) =>
     requestJson('/api/portal.php?action=submit_payment', { method: 'POST', body: payload }),
   withdrawApplication: (enrollmentId) =>
-    requestJson('/api/portal.php?action=withdraw_application', { method: 'POST', body: { enrollmentId } }),
+    requestJson('/api/portal.php?action=withdraw_application', {
+      method: 'POST',
+      body: { enrollmentId },
+    }),
   toggleLessonProgress: (lessonId) =>
-    requestJson('/api/portal.php?action=toggle_lesson_progress', { method: 'POST', body: { lessonId } }),
+    requestJson('/api/portal.php?action=toggle_lesson_progress', {
+      method: 'POST',
+      body: { lessonId },
+    }),
 
   saveCourse: (payload) =>
     requestJson('/api/portal.php?action=save_course', { method: 'POST', body: payload }),
@@ -114,11 +141,89 @@ export const portalApi = {
   deleteLesson: (lessonId) =>
     requestJson('/api/portal.php?action=delete_lesson', { method: 'POST', body: { lessonId } }),
 
+  // Announcements (Global & Course)
+  getAnnouncements: () => requestJson('/api/portal.php?action=get_announcements'),
   createAnnouncement: (payload) =>
     requestJson('/api/portal.php?action=create_announcement', { method: 'POST', body: payload }),
   deleteAnnouncement: (announcementId) =>
-    requestJson('/api/portal.php?action=delete_announcement', { method: 'POST', body: { announcementId } }),
+    requestJson('/api/portal.php?action=delete_announcement', {
+      method: 'POST',
+      body: { announcementId },
+    }),
 
+  // Enrollment Verification
   reviewEnrollment: (payload) =>
     requestJson('/api/portal.php?action=review_enrollment', { method: 'POST', body: payload }),
+
+  // Website Form Leads (All 7 phpMyAdmin tables)
+  getLeads: (category = 'all') =>
+    requestJson(`/api/portal.php?action=get_leads&category=${encodeURIComponent(category)}`),
+  deleteLead: (category, id) =>
+    requestJson('/api/portal.php?action=delete_lead', { method: 'POST', body: { category, id } }),
+
+  // Attendance
+  getAttendance: (courseId = 0, sessionDate = '') => {
+    const qs = new URLSearchParams({ action: 'get_attendance' });
+    if (courseId) qs.set('courseId', String(courseId));
+    if (sessionDate) qs.set('sessionDate', sessionDate);
+    return requestJson(`/api/portal.php?${qs.toString()}`);
+  },
+  saveAttendanceBatch: (payload) =>
+    requestJson('/api/portal.php?action=save_attendance_batch', { method: 'POST', body: payload }),
+
+  // Weekly Timetable
+  getTimetable: () => requestJson('/api/portal.php?action=get_timetable'),
+  saveTimetableSlot: (payload) =>
+    requestJson('/api/portal.php?action=save_timetable_slot', { method: 'POST', body: payload }),
+  deleteTimetableSlot: (slotId) =>
+    requestJson('/api/portal.php?action=delete_timetable_slot', {
+      method: 'POST',
+      body: { slotId },
+    }),
+
+  // CBT Quizzes & Timed Assessments
+  getQuizzes: () => requestJson('/api/portal.php?action=get_quizzes'),
+  getQuizAttempts: (quizId) =>
+    requestJson(`/api/portal.php?action=get_quiz_attempts&quizId=${encodeURIComponent(quizId)}`),
+  saveQuiz: (payload) =>
+    requestJson('/api/portal.php?action=save_quiz', { method: 'POST', body: payload }),
+  deleteQuiz: (quizId) =>
+    requestJson('/api/portal.php?action=delete_quiz', { method: 'POST', body: { quizId } }),
+  startQuizAttempt: (quizId) =>
+    requestJson('/api/portal.php?action=start_quiz_attempt', { method: 'POST', body: { quizId } }),
+  saveQuizProgress: (attemptId, answers) =>
+    requestJson('/api/portal.php?action=save_quiz_progress', {
+      method: 'POST',
+      body: { attemptId, answers },
+    }),
+  submitQuizAttempt: (attemptId, answers) =>
+    requestJson('/api/portal.php?action=submit_quiz_attempt', {
+      method: 'POST',
+      body: { attemptId, answers },
+    }),
+
+  // Grades & Certificates
+  getGrades: (courseId = 0) => {
+    const qs = new URLSearchParams({ action: 'get_grades' });
+    if (courseId) qs.set('courseId', String(courseId));
+    return requestJson(`/api/portal.php?${qs.toString()}`);
+  },
+  saveGrade: (payload) =>
+    requestJson('/api/portal.php?action=save_grade', { method: 'POST', body: payload }),
+  issueCertificate: (payload) =>
+    requestJson('/api/portal.php?action=issue_certificate', { method: 'POST', body: payload }),
+  revokeCertificate: (certificateId) =>
+    requestJson('/api/portal.php?action=revoke_certificate', {
+      method: 'POST',
+      body: { certificateId },
+    }),
+
+  // Forensic System Activity Logs
+  getActivityLogs: (params = {}) => {
+    const qs = new URLSearchParams({ action: 'get_activity_logs' });
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== '') qs.set(k, String(v));
+    });
+    return requestJson(`/api/portal.php?${qs.toString()}`);
+  },
 };

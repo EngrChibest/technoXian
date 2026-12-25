@@ -1,3 +1,5 @@
+import __txAsset1 from "./../../../assets/images/section/robo-club/robo-club-1.png";
+import __txAsset2 from "./../../../assets/images/section/robo-club/robo-club-2.png";
 import { Button, Card, Container, Grid, Typography } from "@mui/material";
 import React from "react";
 import Image from '../../elements/Image';
@@ -16,7 +18,7 @@ export default function Services (){
             <Grid container spacing={5} sx={{my:'10%'}} data-aos="fade-up">
                 <Grid item xs={12} sm={6} md={6} sx={{position: 'relative'}}>
                     <Image
-                        src={require('./../../../assets/images/section/robo-club/robo-club-1.png')}
+                        src={__txAsset1}
                         className='services-img'
                     />
                     <div className="bodered"></div>
@@ -67,7 +69,7 @@ export default function Services (){
                 </Grid>
                 <Grid item xs={12} sm={6} md={6} sx={{position: 'relative'}} data-aos="fade-up">
                     <Image
-                        src={require('./../../../assets/images/section/robo-club/robo-club-2.png')}
+                        src={__txAsset2}
                         alt="Hero" 
                         className='services-img'
                     />

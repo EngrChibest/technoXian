@@ -1,3 +1,4 @@
+import __txAsset1 from "./../../../assets/images/section/about/problem.png";
 import { Button, Card, Container, Grid, Typography } from "@mui/material";
 import React from "react";
 import Groups2Icon from '@mui/icons-material/Groups2';
@@ -18,7 +19,7 @@ export default function Services (){
             <Grid container spacing={5} sx={{mt:'16%', mb: '10%'}}>
                 <Grid item xs={12} sm={6} md={6} sx={{position: 'relative'}} data-aos="fade-up">
                     <Image
-                        src={require('./../../../assets/images/section/about/problem.png')}
+                        src={__txAsset1}
                         alt="Hero" 
                         className='services-img'
                     />

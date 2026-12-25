@@ -1,3 +1,4 @@
+import __txAsset1 from "../../src/assets/images/section/form/nxr-lab.jpg";
 import { Grid } from "@mui/material";
 import React from "react";
 import Image from "../components/elements/Image";
@@ -17,7 +18,7 @@ export default function NXRLabForm() {
         <Grid container spacing={4} sx={{ mt: { xs: '110px', md: '130px' }, mx: 'auto', alignItems: 'flex-start' }} data-aos="fade-up">
           <Grid item xs={12} md={5}>
             <Image
-              src={require('../../src/assets/images/section/form/nxr-lab.jpg')}
+              src={__txAsset1}
               alt="TechnoXian NXR Lab"
               style={{ width: '100%', maxHeight: '760px', objectFit: 'cover', borderRadius: '16px' }}
             />

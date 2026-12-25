@@ -1,3 +1,4 @@
+import __txAsset1 from "./../../../assets/images/section/home/Join-us.jpg";
 import { Button, Container, Grid } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
@@ -41,7 +42,7 @@ export default function Partners (){
                     </Grid>
                     <Grid item xs={12} sm={6} md={6} data-aos="fade-up">
                         <Image
-                            src={require('./../../../assets/images/section/home/Join-us.jpg')}
+                            src={__txAsset1}
                             alt="Hero" 
                         />
                     </Grid>

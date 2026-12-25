@@ -1,5 +1,5 @@
 # Protect database configuration and internal helper files from direct web access
-<FilesMatch "^(config(\.example)?|db|portal_bootstrap)\.php$|\.sql$">
+<FilesMatch "^(config(\.example)?|db|portal_bootstrap|portal_extra_routes)\.php$|\.sql$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

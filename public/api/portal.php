@@ -13,6 +13,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/portal_bootstrap.php';
+require_once __DIR__ . '/portal_extra_routes.php';
 
 function tx_format_course(array $row): array
 {
@@ -198,11 +199,27 @@ try {
             $enrollments = array_map('tx_format_enrollment', $enrollStmt->fetchAll());
 
             $usersStmt = $pdo->query(
-                'SELECT `id`, `full_name`, `email`, `phone`, `role`, `is_active`, `created_at`
+                'SELECT `id`, `portal_code`, `full_name`, `email`, `phone`, `title`, `role`, `is_active`,
+                        `access_restricted`, `read_only_restricted`, `admin_dashboard_restricted`,
+                        `restriction_reason`, `last_login_at`, `created_at`
                  FROM `portal_users`
                  ORDER BY FIELD(`role`, \'admin\', \'staff\', \'student\'), `created_at` DESC'
             );
             $users = array_map('tx_format_user', $usersStmt->fetchAll());
+
+            $verifiedRevenue = 0.0;
+            foreach ($enrollments as $enr) {
+                if ($enr['status'] === 'approved') {
+                    $verifiedRevenue += (float)($enr['paymentAmount'] !== null ? $enr['paymentAmount'] : $enr['courseFeeNgn']);
+                }
+            }
+
+            $totalLeads = 0;
+            foreach (['roboclub_registrations', 'nxr_lab_inquiries', 'corporate_registrations', 'volunteer_registrations', 'wrc_registrations', 'contact_messages', 'newsletter_subscribers'] as $tbl) {
+                try {
+                    $totalLeads += (int)$pdo->query("SELECT COUNT(*) FROM `{$tbl}`")->fetchColumn();
+                } catch (Throwable $ignored) {}
+            }
 
             $stats = [
                 'totalCourses'             => count($courses),
@@ -211,6 +228,8 @@ try {
                 'approvedEnrollments'      => count(array_filter($enrollments, function ($e) { return $e['status'] === 'approved'; })),
                 'totalStudents'            => count(array_filter($users, function ($u) { return $u['role'] === 'student'; })),
                 'totalStaff'               => count(array_filter($users, function ($u) { return $u['role'] === 'staff' || $u['role'] === 'admin'; })),
+                'verifiedRevenueNgn'       => $verifiedRevenue,
+                'totalWebsiteLeads'        => $totalLeads,
             ];
 
             tx_json_response(200, [
@@ -316,6 +335,10 @@ try {
             ]);
         }
 
+        if (tx_handle_extra_get_routes($pdo, $action)) {
+            exit;
+        }
+
         tx_json_response(400, ['success' => false, 'message' => 'Unsupported GET action.']);
     }
 
@@ -331,6 +354,7 @@ try {
     // --- Student: Apply for a course (with optional immediate payment submission) ---
     if ($action === 'apply_course') {
         $user = tx_require_auth($pdo);
+        tx_require_write_access($user);
         if ($user['role'] !== 'student') {
             tx_json_response(403, ['success' => false, 'message' => 'Only student accounts can apply for courses.']);
         }
@@ -423,6 +447,7 @@ try {
     // --- Student: Submit or resubmit payment details for an application ---
     if ($action === 'submit_payment') {
         $user = tx_require_auth($pdo);
+        tx_require_write_access($user);
         if ($user['role'] !== 'student') {
             tx_json_response(403, ['success' => false, 'message' => 'Only student accounts can submit course payments.']);
         }
@@ -548,6 +573,7 @@ try {
     // --- Staff/Admin: Create or update course ---
     if ($action === 'save_course') {
         $actor = tx_require_staff($pdo);
+        tx_require_write_access($actor);
 
         $id = (int)($payload['id'] ?? 0);
         $code = strtoupper(tx_clean_str($payload['code'] ?? '', 32));
@@ -672,6 +698,7 @@ try {
     // --- Staff/Admin: Create or update lesson ---
     if ($action === 'save_lesson') {
         $actor = tx_require_staff($pdo);
+        tx_require_write_access($actor);
         $id = (int)($payload['id'] ?? 0);
         $courseId = (int)($payload['courseId'] ?? 0);
         $moduleOrder = max(1, (int)($payload['moduleOrder'] ?? 1));
@@ -744,49 +771,64 @@ try {
 
     // --- Staff/Admin: Delete lesson ---
     if ($action === 'delete_lesson') {
-        tx_require_staff($pdo);
+        $actor = tx_require_staff($pdo);
+        tx_require_write_access($actor);
         $lessonId = (int)($payload['lessonId'] ?? 0);
         if ($lessonId <= 0) {
             tx_json_response(422, ['success' => false, 'message' => 'Invalid lesson ID.']);
         }
         $del = $pdo->prepare('DELETE FROM `portal_lessons` WHERE `id` = ?');
         $del->execute([$lessonId]);
+        tx_log_activity($pdo, $actor, 'Courses & Lessons', 'Lesson Deleted', "Deleted lesson #{$lessonId}", 'warning', 'lesson', $lessonId);
         tx_json_response(200, ['success' => true, 'message' => 'Lesson removed.']);
     }
 
-    // --- Staff/Admin: Create announcement ---
+    // --- Staff/Admin: Create announcement (Course-specific OR Global) ---
     if ($action === 'create_announcement') {
         $actor = tx_require_staff($pdo);
-        $courseId = (int)($payload['courseId'] ?? 0);
+        tx_require_write_access($actor);
+        $courseId = isset($payload['courseId']) && (int)$payload['courseId'] > 0 ? (int)$payload['courseId'] : null;
+        $audience = tx_clean_str($payload['audience'] ?? ($courseId ? 'course' : 'all'), 20);
+        if (!in_array($audience, ['all', 'students', 'staff', 'course'], true)) {
+            $audience = $courseId ? 'course' : 'all';
+        }
+        if ($courseId === null && $audience === 'course') {
+            $audience = 'all';
+        }
         $title = tx_clean_str($payload['title'] ?? '', 200);
         $body = tx_clean_str($payload['body'] ?? '', 4000);
 
-        if ($courseId <= 0 || $title === '' || $body === '') {
+        if ($title === '' || $body === '') {
             tx_json_response(422, ['success' => false, 'message' => 'Announcement title and message are required.']);
         }
 
         $ins = $pdo->prepare(
-            'INSERT INTO `portal_announcements` (`course_id`, `title`, `body`, `author_id`) VALUES (?, ?, ?, ?)'
+            'INSERT INTO `portal_announcements` (`course_id`, `audience`, `title`, `body`, `author_id`) VALUES (?, ?, ?, ?, ?)'
         );
-        $ins->execute([$courseId, $title, $body, $actor['id']]);
-        tx_json_response(201, ['success' => true, 'id' => (int)$pdo->lastInsertId(), 'message' => 'Announcement posted.']);
+        $ins->execute([$courseId, $audience, $title, $body, $actor['id']]);
+        $newId = (int)$pdo->lastInsertId();
+        tx_log_activity($pdo, $actor, 'Announcements', 'Announcement Posted', "Posted '{$title}' (audience: {$audience})", 'info', 'announcement', $newId, $title);
+        tx_json_response(201, ['success' => true, 'id' => $newId, 'message' => 'Announcement posted.']);
     }
 
     // --- Staff/Admin: Delete announcement ---
     if ($action === 'delete_announcement') {
-        tx_require_staff($pdo);
+        $actor = tx_require_staff($pdo);
+        tx_require_write_access($actor);
         $announcementId = (int)($payload['announcementId'] ?? 0);
         if ($announcementId <= 0) {
             tx_json_response(422, ['success' => false, 'message' => 'Invalid announcement ID.']);
         }
         $del = $pdo->prepare('DELETE FROM `portal_announcements` WHERE `id` = ?');
         $del->execute([$announcementId]);
+        tx_log_activity($pdo, $actor, 'Announcements', 'Announcement Deleted', "Deleted announcement #{$announcementId}", 'warning', 'announcement', $announcementId);
         tx_json_response(200, ['success' => true, 'message' => 'Announcement deleted.']);
     }
 
     // --- Admin/Staff: Verify payment & approve or reject student course enrollment ---
     if ($action === 'review_enrollment') {
         $actor = tx_require_staff($pdo);
+        tx_require_write_access($actor);
         $enrollmentId = (int)($payload['enrollmentId'] ?? 0);
         $decision = tx_clean_str($payload['decision'] ?? '', 20);
         $remarks = tx_clean_str($payload['adminRemarks'] ?? '', 1000);
@@ -802,7 +844,7 @@ try {
             ]);
         }
 
-        $stmt = $pdo->prepare('SELECT `id`, `course_id`, `status` FROM `portal_enrollments` WHERE `id` = ? LIMIT 1');
+        $stmt = $pdo->prepare('SELECT `id`, `course_id`, `student_id`, `status` FROM `portal_enrollments` WHERE `id` = ? LIMIT 1');
         $stmt->execute([$enrollmentId]);
         $row = $stmt->fetch();
         if (!$row) {
@@ -824,6 +866,17 @@ try {
             $enrollmentId,
         ]);
 
+        tx_log_activity(
+            $pdo,
+            $actor,
+            'Enrollments & Payments',
+            $decision === 'approved' ? 'Payment Verified & Approved' : 'Enrollment Payment Rejected',
+            "Enrollment #{$enrollmentId} (Student #{$row['student_id']}, Course #{$row['course_id']}) -> {$decision}" . ($remarks !== '' ? " | Note: {$remarks}" : ''),
+            $decision === 'approved' ? 'info' : 'warning',
+            'enrollment',
+            $enrollmentId
+        );
+
         tx_json_response(200, [
             'success' => true,
             'status'  => $decision,
@@ -831,6 +884,10 @@ try {
                 ? 'Payment verified and course enrollment approved! The student now has access to the course.'
                 : 'Enrollment payment rejected. The student will see your note and can resubmit payment details.',
         ]);
+    }
+
+    if (tx_handle_extra_post_routes($pdo, $action, $payload)) {
+        exit;
     }
 
     tx_json_response(400, ['success' => false, 'message' => 'Unsupported POST action.']);

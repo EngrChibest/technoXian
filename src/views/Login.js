@@ -1,625 +1,355 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Grid,
-  IconButton,
-  InputAdornment,
-  Paper,
-  Tab,
-  Tabs,
-  TextField,
-  Typography,
-} from '@mui/material';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
-import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
-import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
-import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
-import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
-import { useNavigate } from 'react-router-dom';
-import LayoutDefault from '../layouts/LayoutDefault';
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  User,
+  Phone,
+  ArrowLeft,
+  ShieldCheck,
+  Sparkles,
+  Loader2,
+  AlertCircle,
+  CheckCircle2,
+  Cpu,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { EMAIL_REGEX } from '../utils/formApi';
+import { useToast } from '../context/ToastContext';
+import logo from '../assets/images/nav-logo.png';
 
-export default function Login() {
+const Login = () => {
+  const { user, loading, needsAdminSetup, dashboardPath, login, registerStudent, setupAdmin } =
+    useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
-  const { user, loading, needsAdminSetup, dashboardPath, login, registerStudent, setupAdmin } = useAuth();
 
-  const [tab, setTab] = useState('signin');
+  const [mode, setMode] = useState('login'); // 'login' | 'register' | 'setup_admin'
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
 
-  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
-  const [registerForm, setRegisterForm] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-  });
-  const [adminForm, setAdminForm] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-  });
-
-  useEffect(() => {
-    document.title = 'Sign In | TechnoXian Nigeria Portal';
-  }, []);
-
   useEffect(() => {
     if (!loading && user) {
       navigate(dashboardPath, { replace: true });
     }
-  }, [loading, user, dashboardPath, navigate]);
+  }, [user, loading, dashboardPath, navigate]);
 
-  const handleTabChange = (_, nextTab) => {
-    setTab(nextTab);
-    setErrorMsg('');
-    setFieldErrors({});
-  };
+  useEffect(() => {
+    if (!loading && needsAdminSetup) {
+      setMode('setup_admin');
+    }
+  }, [loading, needsAdminSetup]);
 
-  const handleSignIn = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
     setFieldErrors({});
-
-    const nextErrors = {};
-    if (!loginForm.email.trim()) nextErrors.email = 'Email address is required.';
-    if (!loginForm.password) nextErrors.password = 'Password is required.';
-    if (Object.keys(nextErrors).length > 0) {
-      setFieldErrors(nextErrors);
-      return;
-    }
-
     setSubmitting(true);
-    const res = await login(loginForm.email.trim(), loginForm.password);
-    setSubmitting(false);
 
-    if (res.ok && res.user) {
-      const dest =
-        res.user.role === 'admin' || res.user.role === 'staff'
-          ? '/dashboard/staff'
-          : '/dashboard/student';
-      navigate(dest, { replace: true });
-    } else {
-      setErrorMsg(res.message || 'Unable to sign in. Please check your credentials.');
-      if (res.errors) setFieldErrors(res.errors);
+    try {
+      let res;
+      if (mode === 'login') {
+        res = await login(email.trim(), password);
+      } else if (mode === 'register') {
+        res = await registerStudent({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          password,
+        });
+      } else {
+        res = await setupAdmin({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          password,
+        });
+      }
+
+      if (!res.ok) {
+        setErrorMsg(res.message || 'Unable to complete request.');
+        setFieldErrors(res.errors || {});
+        return;
+      }
+
+      showToast(res.message || 'Welcome to TechnoXian Nigeria Portal!', 'success');
+      const nextRole = res.user?.effectiveRole || res.user?.role || 'student';
+      navigate(
+        nextRole === 'admin'
+          ? '/portal/admin'
+          : nextRole === 'staff'
+          ? '/portal/staff'
+          : '/portal/student',
+        { replace: true }
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const handleStudentRegister = async (e) => {
-    e.preventDefault();
-    setErrorMsg('');
-    setFieldErrors({});
-
-    const nextErrors = {};
-    if (!registerForm.fullName.trim()) nextErrors.fullName = 'Full Name is required.';
-    if (!registerForm.email.trim() || !EMAIL_REGEX.test(registerForm.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (registerForm.password.length < 8) {
-      nextErrors.password = 'Password must be at least 8 characters.';
-    }
-    if (registerForm.password !== registerForm.confirmPassword) {
-      nextErrors.confirmPassword = 'Passwords do not match.';
-    }
-    if (Object.keys(nextErrors).length > 0) {
-      setFieldErrors(nextErrors);
-      return;
-    }
-
-    setSubmitting(true);
-    const res = await registerStudent({
-      fullName: registerForm.fullName.trim(),
-      email: registerForm.email.trim(),
-      phone: registerForm.phone.trim(),
-      password: registerForm.password,
-    });
-    setSubmitting(false);
-
-    if (res.ok && res.user) {
-      navigate('/dashboard/student', { replace: true });
-    } else {
-      setErrorMsg(res.message || 'Unable to create student account.');
-      if (res.errors) setFieldErrors(res.errors);
-    }
-  };
-
-  const handleAdminSetup = async (e) => {
-    e.preventDefault();
-    setErrorMsg('');
-    setFieldErrors({});
-
-    const nextErrors = {};
-    if (!adminForm.fullName.trim()) nextErrors.fullName = 'Full Name is required.';
-    if (!adminForm.email.trim() || !EMAIL_REGEX.test(adminForm.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (adminForm.password.length < 8) {
-      nextErrors.password = 'Password must be at least 8 characters.';
-    }
-    if (adminForm.password !== adminForm.confirmPassword) {
-      nextErrors.confirmPassword = 'Passwords do not match.';
-    }
-    if (Object.keys(nextErrors).length > 0) {
-      setFieldErrors(nextErrors);
-      return;
-    }
-
-    setSubmitting(true);
-    const res = await setupAdmin({
-      fullName: adminForm.fullName.trim(),
-      email: adminForm.email.trim(),
-      phone: adminForm.phone.trim(),
-      password: adminForm.password,
-    });
-    setSubmitting(false);
-
-    if (res.ok && res.user) {
-      navigate('/dashboard/staff', { replace: true });
-    } else {
-      setErrorMsg(res.message || 'Unable to complete initial admin setup.');
-      if (res.errors) setFieldErrors(res.errors);
-    }
-  };
+  if (loading) {
+    return (
+      <div className="tx-portal min-h-screen flex items-center justify-center bg-bg-soft">
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 size={32} className="animate-spin text-primary" />
+          <p className="text-xs font-bold text-text-muted uppercase tracking-widest">
+            Loading TechnoXian Portal...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <LayoutDefault>
-      <Box
-        sx={{
-          backgroundColor: '#F8FAFC',
-          minHeight: 'calc(100vh - 120px)',
-          pt: { xs: '115px', md: '135px' },
-          pb: 10,
-          px: { xs: 2, sm: 3 },
-        }}
-      >
-        <Box sx={{ maxWidth: 1080, mx: 'auto' }}>
-          <Grid container spacing={4} alignItems="stretch">
-            {/* Left overview column */}
-            <Grid item xs={12} md={5}>
-              <Paper
-                elevation={0}
-                sx={{
-                  height: '100%',
-                  p: { xs: 3, sm: 4 },
-                  borderRadius: '18px',
-                  backgroundColor: '#064E3B',
-                  color: '#FFFFFF',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                }}
+    <div className="tx-portal min-h-screen bg-gradient-to-br from-emerald-50 via-white to-slate-100 flex items-center justify-center p-4 md:p-8">
+      <div className="w-full max-w-5xl bg-white rounded-[2.5rem] shadow-2xl shadow-emerald-900/10 border border-border/60 overflow-hidden grid lg:grid-cols-12">
+        {/* Left Brand Showcase Panel */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-[#064E3B] via-[#007A41] to-[#00A859] text-white p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-300/15 blur-2xl pointer-events-none" />
+
+          <div className="relative z-10">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-xs font-bold text-emerald-100 hover:text-white transition-colors mb-8"
+            >
+              <ArrowLeft size={15} /> Back to TechnoXian Website
+            </Link>
+
+            <div className="inline-flex items-center gap-3 bg-white/95 px-4 py-2.5 rounded-2xl shadow-lg mb-6">
+              <img src={logo} alt="TechnoXian Nigeria" className="h-8 object-contain" />
+            </div>
+
+            <h1 className="text-2xl md:text-3xl font-black text-white leading-tight mb-3">
+              Robotics, Innovation &amp; Learning Portal
+            </h1>
+            <p className="text-sm text-emerald-100/90 leading-relaxed">
+              Unified workspace for students, instructors, and administrators — courses, live CBT quizzes, attendance, schedules, verified certificates, and registration leads.
+            </p>
+          </div>
+
+          <div className="relative z-10 mt-8 space-y-3">
+            {[
+              { icon: Cpu, text: 'Interactive Robotics Courses & Study Modules' },
+              { icon: ShieldCheck, text: 'Payment Verification, Attendance & CBT Exams' },
+              { icon: Sparkles, text: 'Verified Digital Certificates & Audit Trail' },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white"
               >
-                <Box>
-                  <Typography
-                    variant="overline"
-                    sx={{ color: '#6EE7B7', fontWeight: 700, letterSpacing: '0.1em' }}
-                  >
-                    TechnoXian Nigeria Portal
-                  </Typography>
-                  <Typography
-                    variant="h4"
-                    component="h1"
-                    sx={{ fontWeight: 700, mt: 1, mb: 2, color: '#FFFFFF', fontSize: { xs: '1.6rem', sm: '2rem' }, lineHeight: 1.25 }}
-                  >
-                    Student &amp; Staff Course Management
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: '#D1FAE5', lineHeight: 1.7, mb: 3.5 }}>
-                    Sign in to access your learning dashboard, apply and pay for TechnoXian robotics
-                    and emerging tech courses, or manage curriculum and verify student enrollments.
-                  </Typography>
+                <item.icon size={16} className="text-emerald-200 shrink-0" />
+                <span>{item.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.25 }}>
-                    <Box sx={{ display: 'flex', gap: 1.75, alignItems: 'flex-start' }}>
-                      <SchoolOutlinedIcon sx={{ color: '#34D399', mt: 0.25 }} />
-                      <Box>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
-                          Student Dashboard
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: '#A7F3D0', display: 'block', lineHeight: 1.5 }}>
-                          Browse published courses, apply &amp; submit payment details, and track lesson progress once approved.
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    <Box sx={{ display: 'flex', gap: 1.75, alignItems: 'flex-start' }}>
-                      <AdminPanelSettingsOutlinedIcon sx={{ color: '#34D399', mt: 0.25 }} />
-                      <Box>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
-                          Staff &amp; Admin Dashboard
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: '#A7F3D0', display: 'block', lineHeight: 1.5 }}>
-                          Create courses, publish lessons &amp; announcements, verify student payments, and approve course access.
-                        </Typography>
-                      </Box>
-                    </Box>
-                  </Box>
-                </Box>
-
-                <Box
-                  sx={{
-                    mt: 4,
-                    pt: 3,
-                    borderTop: '1px solid rgba(167, 243, 208, 0.22)',
-                  }}
-                >
-                  <Typography
-                    variant="caption"
-                    sx={{ color: '#6EE7B7', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}
-                  >
-                    How Course Enrollment Works
-                  </Typography>
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, mt: 1.5 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                      <ReceiptLongOutlinedIcon sx={{ fontSize: 18, color: '#34D399' }} />
-                      <Typography variant="caption" sx={{ color: '#ECFDF5' }}>
-                        1. Apply for a course and submit your payment reference
-                      </Typography>
-                    </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                      <VerifiedUserOutlinedIcon sx={{ fontSize: 18, color: '#34D399' }} />
-                      <Typography variant="caption" sx={{ color: '#ECFDF5' }}>
-                        2. Admin verifies your payment and approves enrollment
-                      </Typography>
-                    </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                      <MenuBookOutlinedIcon sx={{ fontSize: 18, color: '#34D399' }} />
-                      <Typography variant="caption" sx={{ color: '#ECFDF5' }}>
-                        3. Full lessons, study materials &amp; announcements unlock
-                      </Typography>
-                    </Box>
-                  </Box>
-                </Box>
-              </Paper>
-            </Grid>
-
-            {/* Right auth card column */}
-            <Grid item xs={12} md={7}>
-              <Paper
-                elevation={2}
-                sx={{
-                  p: { xs: 3, sm: 4 },
-                  borderRadius: '18px',
-                  backgroundColor: '#FFFFFF',
-                  height: '100%',
+        {/* Right Form Panel */}
+        <div className="lg:col-span-7 p-8 md:p-12 flex flex-col justify-center">
+          {/* Mode Switcher */}
+          <div className="flex flex-wrap gap-2 bg-bg-soft p-1.5 rounded-2xl border border-border/60 mb-7">
+            <button
+              type="button"
+              onClick={() => {
+                setMode('login');
+                setErrorMsg('');
+                setFieldErrors({});
+              }}
+              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                mode === 'login'
+                  ? 'bg-primary text-white shadow-md shadow-primary/25'
+                  : 'text-text-muted hover:text-secondary'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('register');
+                setErrorMsg('');
+                setFieldErrors({});
+              }}
+              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                mode === 'register'
+                  ? 'bg-primary text-white shadow-md shadow-primary/25'
+                  : 'text-text-muted hover:text-secondary'
+              }`}
+            >
+              Student Sign Up
+            </button>
+            {needsAdminSetup && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('setup_admin');
+                  setErrorMsg('');
+                  setFieldErrors({});
                 }}
+                className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                  mode === 'setup_admin'
+                    ? 'bg-secondary text-white shadow-md'
+                    : 'text-amber-700 bg-amber-50'
+                }`}
               >
-                {needsAdminSetup && (
-                  <Alert
-                    severity="info"
-                    sx={{ mb: 2.5, borderRadius: '10px', alignItems: 'center' }}
-                    action={
-                      tab !== 'admin_setup' && (
-                        <Button
-                          color="inherit"
-                          size="small"
-                          sx={{ fontWeight: 600, textTransform: 'none', whiteSpace: 'nowrap' }}
-                          onClick={() => handleTabChange(null, 'admin_setup')}
-                        >
-                          Set Up Now
-                        </Button>
-                      )
-                    }
-                  >
-                    No staff or admin account exists yet. Complete one-time Admin Setup to initialize your portal.
-                  </Alert>
-                )}
+                Setup Admin
+              </button>
+            )}
+          </div>
 
-                <Tabs
-                  value={tab}
-                  onChange={handleTabChange}
-                  variant="fullWidth"
-                  sx={{
-                    mb: 3,
-                    borderBottom: '1px solid #E2E8F0',
-                    '& .MuiTab-root': {
-                      textTransform: 'none',
-                      fontWeight: 600,
-                      fontSize: '0.9rem',
-                      whiteSpace: 'nowrap',
-                      minWidth: 0,
-                      px: 1.5,
-                    },
-                  }}
+          <div className="mb-6">
+            <h2 className="text-2xl font-black text-secondary">
+              {mode === 'login'
+                ? 'Welcome Back'
+                : mode === 'register'
+                ? 'Create Student Account'
+                : 'Initialize Primary Admin'}
+            </h2>
+            <p className="text-xs font-medium text-text-muted mt-1">
+              {mode === 'login'
+                ? 'Sign in with your TechnoXian portal email and password.'
+                : mode === 'register'
+                ? 'Register to enroll in Robotics, AI & Innovation courses and track progress.'
+                : 'First-time portal setup: create the primary Administrator account.'}
+            </p>
+          </div>
+
+          {errorMsg && (
+            <div className="mb-5 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold flex items-start gap-2.5">
+              <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {mode === 'setup_admin' && (
+            <div className="mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-start gap-2.5">
+              <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-primary" />
+              <span>
+                No administrator exists yet in the database. Complete this form once to create the master Admin account.
+              </span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {mode !== 'login' && (
+              <div>
+                <label className="block text-[11px] font-black text-secondary uppercase tracking-wider mb-1.5">
+                  Full Name
+                </label>
+                <div className="relative">
+                  <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
+                  <input
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="e.g. Chibest Engineering"
+                    className="w-full bg-bg-soft border border-border rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-secondary outline-none focus:border-primary focus:bg-white transition-all"
+                  />
+                </div>
+                {fieldErrors.fullName && (
+                  <p className="text-[11px] text-red-600 font-bold mt-1">{fieldErrors.fullName}</p>
+                )}
+              </div>
+            )}
+
+            <div>
+              <label className="block text-[11px] font-black text-secondary uppercase tracking-wider mb-1.5">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@technoxiannigeria.com"
+                  className="w-full bg-bg-soft border border-border rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-secondary outline-none focus:border-primary focus:bg-white transition-all"
+                />
+              </div>
+              {fieldErrors.email && (
+                <p className="text-[11px] text-red-600 font-bold mt-1">{fieldErrors.email}</p>
+              )}
+            </div>
+
+            {mode !== 'login' && (
+              <div>
+                <label className="block text-[11px] font-black text-secondary uppercase tracking-wider mb-1.5">
+                  Phone Number (Optional)
+                </label>
+                <div className="relative">
+                  <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+234 800 000 0000"
+                    className="w-full bg-bg-soft border border-border rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-secondary outline-none focus:border-primary focus:bg-white transition-all"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div>
+              <label className="block text-[11px] font-black text-secondary uppercase tracking-wider mb-1.5">
+                Password
+              </label>
+              <div className="relative">
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  minLength={mode === 'login' ? 1 : 8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={mode === 'login' ? 'Enter your password' : 'Minimum 8 characters'}
+                  className="w-full bg-bg-soft border border-border rounded-2xl pl-11 pr-12 py-3 text-sm font-semibold text-secondary outline-none focus:border-primary focus:bg-white transition-all"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-text-muted hover:text-primary"
+                  aria-label="Toggle password visibility"
                 >
-                  <Tab value="signin" label="Sign In" id="portal-tab-signin" />
-                  <Tab value="register" label="Student Sign Up" id="portal-tab-register" />
-                  {needsAdminSetup && <Tab value="admin_setup" label="Admin Setup" id="portal-tab-admin-setup" />}
-                </Tabs>
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+              {fieldErrors.password && (
+                <p className="text-[11px] text-red-600 font-bold mt-1">{fieldErrors.password}</p>
+              )}
+            </div>
 
-                {errorMsg && (
-                  <Alert severity="error" sx={{ mb: 2.5, borderRadius: '10px' }}>
-                    {errorMsg}
-                  </Alert>
-                )}
-
-                {tab === 'signin' && (
-                  <Box component="form" noValidate onSubmit={handleSignIn}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.5 }}>
-                      Sign in to your account
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
-                      Students and staff/admins sign in here — you will be routed automatically to your dashboard.
-                    </Typography>
-
-                    <Grid container spacing={2.5}>
-                      <Grid item xs={12}>
-                        <TextField
-                          id="login-email"
-                          required
-                          fullWidth
-                          label="Email Address"
-                          type="email"
-                          autoComplete="email"
-                          value={loginForm.email}
-                          onChange={(e) => setLoginForm((p) => ({ ...p, email: e.target.value }))}
-                          error={Boolean(fieldErrors.email)}
-                          helperText={fieldErrors.email}
-                        />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <TextField
-                          id="login-password"
-                          required
-                          fullWidth
-                          label="Password"
-                          type={showPassword ? 'text' : 'password'}
-                          autoComplete="current-password"
-                          value={loginForm.password}
-                          onChange={(e) => setLoginForm((p) => ({ ...p, password: e.target.value }))}
-                          error={Boolean(fieldErrors.password)}
-                          helperText={fieldErrors.password}
-                          InputProps={{
-                            endAdornment: (
-                              <InputAdornment position="end">
-                                <IconButton
-                                  aria-label="Toggle password visibility"
-                                  onClick={() => setShowPassword((s) => !s)}
-                                  edge="end"
-                                >
-                                  {showPassword ? <VisibilityOff /> : <Visibility />}
-                                </IconButton>
-                              </InputAdornment>
-                            ),
-                          }}
-                        />
-                      </Grid>
-                    </Grid>
-
-                    <Button
-                      id="login-submit-btn"
-                      type="submit"
-                      variant="contained"
-                      fullWidth
-                      disabled={submitting}
-                      sx={{
-                        mt: 3.5,
-                        py: 1.5,
-                        fontSize: '1rem',
-                        fontWeight: 600,
-                        borderRadius: '10px',
-                        textTransform: 'none',
-                      }}
-                    >
-                      {submitting ? <CircularProgress size={22} color="inherit" /> : 'Sign In'}
-                    </Button>
-
-                    <Typography variant="body2" sx={{ color: '#64748B', textAlign: 'center', mt: 2.5 }}>
-                      New student?{' '}
-                      <Button
-                        variant="text"
-                        size="small"
-                        sx={{ textTransform: 'none', fontWeight: 600, p: 0, minWidth: 0 }}
-                        onClick={() => handleTabChange(null, 'register')}
-                      >
-                        Create a student account
-                      </Button>
-                    </Typography>
-                  </Box>
-                )}
-
-                {tab === 'register' && (
-                  <Box component="form" noValidate onSubmit={handleStudentRegister}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.5 }}>
-                      Create a Student Account
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
-                      Sign up to browse TechnoXian courses, apply, and submit your payment for admin approval.
-                    </Typography>
-
-                    <Grid container spacing={2.25}>
-                      <Grid item xs={12}>
-                        <TextField
-                          id="student-reg-name"
-                          required
-                          fullWidth
-                          label="Full Name"
-                          value={registerForm.fullName}
-                          onChange={(e) => setRegisterForm((p) => ({ ...p, fullName: e.target.value }))}
-                          error={Boolean(fieldErrors.fullName)}
-                          helperText={fieldErrors.fullName}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="student-reg-email"
-                          required
-                          fullWidth
-                          label="Email Address"
-                          type="email"
-                          value={registerForm.email}
-                          onChange={(e) => setRegisterForm((p) => ({ ...p, email: e.target.value }))}
-                          error={Boolean(fieldErrors.email)}
-                          helperText={fieldErrors.email}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="student-reg-phone"
-                          fullWidth
-                          label="Phone Number"
-                          type="tel"
-                          placeholder="+234 915 644 4478"
-                          value={registerForm.phone}
-                          onChange={(e) => setRegisterForm((p) => ({ ...p, phone: e.target.value }))}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="student-reg-password"
-                          required
-                          fullWidth
-                          label="Password"
-                          type={showPassword ? 'text' : 'password'}
-                          value={registerForm.password}
-                          onChange={(e) => setRegisterForm((p) => ({ ...p, password: e.target.value }))}
-                          error={Boolean(fieldErrors.password)}
-                          helperText={fieldErrors.password || 'At least 8 characters'}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="student-reg-confirm"
-                          required
-                          fullWidth
-                          label="Confirm Password"
-                          type={showPassword ? 'text' : 'password'}
-                          value={registerForm.confirmPassword}
-                          onChange={(e) => setRegisterForm((p) => ({ ...p, confirmPassword: e.target.value }))}
-                          error={Boolean(fieldErrors.confirmPassword)}
-                          helperText={fieldErrors.confirmPassword}
-                        />
-                      </Grid>
-                    </Grid>
-
-                    <Button
-                      id="student-reg-submit-btn"
-                      type="submit"
-                      variant="contained"
-                      fullWidth
-                      disabled={submitting}
-                      sx={{
-                        mt: 3,
-                        py: 1.5,
-                        fontSize: '1rem',
-                        fontWeight: 600,
-                        borderRadius: '10px',
-                        textTransform: 'none',
-                      }}
-                    >
-                      {submitting ? <CircularProgress size={22} color="inherit" /> : 'Create Student Account'}
-                    </Button>
-                  </Box>
-                )}
-
-                {tab === 'admin_setup' && needsAdminSetup && (
-                  <Box component="form" noValidate onSubmit={handleAdminSetup}>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#0F172A', mb: 0.5 }}>
-                      First-Time Administrator Setup
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', mb: 3 }}>
-                      Create the primary administrator account for TechnoXian Nigeria. Once created, additional staff and admin accounts are managed inside the Staff Dashboard.
-                    </Typography>
-
-                    <Grid container spacing={2.25}>
-                      <Grid item xs={12}>
-                        <TextField
-                          id="admin-setup-name"
-                          required
-                          fullWidth
-                          label="Admin Full Name"
-                          value={adminForm.fullName}
-                          onChange={(e) => setAdminForm((p) => ({ ...p, fullName: e.target.value }))}
-                          error={Boolean(fieldErrors.fullName)}
-                          helperText={fieldErrors.fullName}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="admin-setup-email"
-                          required
-                          fullWidth
-                          label="Admin Email Address"
-                          type="email"
-                          value={adminForm.email}
-                          onChange={(e) => setAdminForm((p) => ({ ...p, email: e.target.value }))}
-                          error={Boolean(fieldErrors.email)}
-                          helperText={fieldErrors.email}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="admin-setup-phone"
-                          fullWidth
-                          label="Phone Number"
-                          type="tel"
-                          placeholder="+234 916 060 5054"
-                          value={adminForm.phone}
-                          onChange={(e) => setAdminForm((p) => ({ ...p, phone: e.target.value }))}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="admin-setup-password"
-                          required
-                          fullWidth
-                          label="Password"
-                          type={showPassword ? 'text' : 'password'}
-                          value={adminForm.password}
-                          onChange={(e) => setAdminForm((p) => ({ ...p, password: e.target.value }))}
-                          error={Boolean(fieldErrors.password)}
-                          helperText={fieldErrors.password || 'At least 8 characters'}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField
-                          id="admin-setup-confirm"
-                          required
-                          fullWidth
-                          label="Confirm Password"
-                          type={showPassword ? 'text' : 'password'}
-                          value={adminForm.confirmPassword}
-                          onChange={(e) => setAdminForm((p) => ({ ...p, confirmPassword: e.target.value }))}
-                          error={Boolean(fieldErrors.confirmPassword)}
-                          helperText={fieldErrors.confirmPassword}
-                        />
-                      </Grid>
-                    </Grid>
-
-                    <Button
-                      id="admin-setup-submit-btn"
-                      type="submit"
-                      variant="contained"
-                      fullWidth
-                      disabled={submitting}
-                      sx={{
-                        mt: 3,
-                        py: 1.5,
-                        fontSize: '1rem',
-                        fontWeight: 600,
-                        borderRadius: '10px',
-                        textTransform: 'none',
-                      }}
-                    >
-                      {submitting ? <CircularProgress size={22} color="inherit" /> : 'Create Primary Admin Account'}
-                    </Button>
-                  </Box>
-                )}
-              </Paper>
-            </Grid>
-          </Grid>
-        </Box>
-      </Box>
-    </LayoutDefault>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="tx-btn tx-btn-primary w-full py-3.5 text-sm uppercase tracking-wider mt-2"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 size={17} className="animate-spin" /> Processing...
+                </>
+              ) : mode === 'login' ? (
+                'Sign In to Portal'
+              ) : mode === 'register' ? (
+                'Create Student Account'
+              ) : (
+                'Create Administrator Account'
+              )}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
   );
-}
+};
+
+export default Login;

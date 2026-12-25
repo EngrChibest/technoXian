@@ -1,3 +1,4 @@
+import __txAsset1 from "./../../../assets/images/section/coporate/corporate-hero.png";
 import React from 'react';
 import { Button, Grid } from '@mui/material';
 
@@ -86,7 +87,7 @@ const Hero = ({
 
               <div className="hero-figure reveal-from-bottom illustration-element-01 hero-box" data-reveal-value="20px" data-reveal-delay="800">
                 <Image
-                    src={require('./../../../assets/images/section/coporate/corporate-hero.png')}
+                    src={__txAsset1}
                     alt="Hero" 
                     className='hero-img'
                   />

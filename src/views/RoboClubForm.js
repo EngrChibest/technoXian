@@ -1,3 +1,4 @@
+import __txAsset1 from "../../src/assets/images/section/form/roboclub.jpg";
 import { Grid } from "@mui/material";
 import React from "react";
 import Image from "../components/elements/Image";
@@ -17,7 +18,7 @@ export default function RoboClubForm() {
         <Grid container spacing={4} sx={{ mt: { xs: '110px', md: '130px' }, mx: 'auto', alignItems: 'flex-start' }}>
           <Grid item xs={12} md={5}>
             <Image
-              src={require('../../src/assets/images/section/form/roboclub.jpg')}
+              src={__txAsset1}
               alt="TechnoXian RoboClub"
               style={{ width: '100%', maxHeight: '760px', objectFit: 'cover', borderRadius: '16px' }}
             />

@@ -1,3 +1,4 @@
+import __txAsset1 from "./../../../assets/images/section/coporate/service.png";
 import { Button, Card, Container, Grid, Typography } from "@mui/material";
 import React from "react";
 import Image from '../../elements/Image';
@@ -17,7 +18,7 @@ export default function Services (){
             <Grid container spacing={5} sx={{my:'20%'}} data-aos="fade-up">
                 <Grid item xs={12} sm={6} md={6} sx={{position: 'relative'}}>
                     <Image
-                        src={require('./../../../assets/images/section/coporate/service.png')}
+                        src={__txAsset1}
                         alt="Hero" 
                         className='services-img'
                         id='height'
