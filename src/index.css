@@ -41,6 +41,14 @@ html:has(.tx-portal) {
   font-size: 16px !important;
 }
 
+html.tx-login-page,
+html.tx-login-page body {
+  height: 100%;
+  overflow: hidden !important;
+  margin: 0;
+  padding: 0;
+}
+
 .tx-portal {
   font-size: 14px;
   font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
