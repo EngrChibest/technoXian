@@ -5,6 +5,7 @@ import { portalApi, formatDateTime } from '../../utils/portalApi';
 import { useToast } from '../../context/ToastContext';
 
 const LEAD_TABS = [
+  { key: 'tech_centre', label: 'School Tech Centres' },
   { key: 'roboclub', label: 'RoboClub' },
   { key: 'nxr_lab', label: 'NXR Lab' },
   { key: 'corporate', label: 'Corporate Club' },
@@ -19,7 +20,7 @@ const PortalLeads = ({ role, user }) => {
   const isReadOnly = Boolean(user?.readOnlyRestricted);
   const { showToast } = useToast();
 
-  const [activeTab, setActiveTab] = useState('roboclub');
+  const [activeTab, setActiveTab] = useState('tech_centre');
   const [counts, setCounts] = useState({});
   const [rows, setRows] = useState([]);
   const [search, setSearch] = useState('');
@@ -72,6 +73,7 @@ const PortalLeads = ({ role, user }) => {
   };
 
   const getPrimaryName = (r) =>
+    r.school_name ||
     r.full_name ||
     (r.first_name ? `${r.first_name} ${r.last_name || ''}`.trim() : '') ||
     r.entity_name ||
@@ -81,6 +83,7 @@ const PortalLeads = ({ role, user }) => {
   const getPrimaryEmail = (r) => r.email || r.rep_email || r.liaison_email || '—';
   const getPrimaryPhone = (r) => r.mobile_number || r.rep_phone || r.liaison_mobile || '—';
   const getSummaryField = (r) =>
+    r.partnership_model ||
     r.learning_focus ||
     r.membership_plan ||
     r.interest_category ||

@@ -2,10 +2,10 @@
 declare(strict_types=1);
 
 /**
- * Unified form submission endpoint for all 7 TechnoXian Nigeria forms.
+ * Unified form submission endpoint for all 8 TechnoXian Nigeria forms.
  *
  * Accepts POST JSON:
- *   { "formType": "roboclub|nxr_lab|corporate|volunteer|wrc|contact|newsletter", "data": { ... }, "website": "" }
+ *   { "formType": "tech_centre|roboclub|nxr_lab|corporate|volunteer|wrc|contact|newsletter", "data": { ... }, "website": "" }
  */
 
 require_once __DIR__ . '/db.php';
@@ -364,6 +364,85 @@ try {
                 'success' => true,
                 'id' => (int)$pdo->lastInsertId(),
                 'message' => 'Thank you for subscribing to our newsletter!',
+            ]);
+            break;
+        }
+
+        case 'tech_centre': {
+            $schoolName = tx_str($data, 'schoolName', 200);
+            $address = tx_str($data, 'address', 255);
+            $cityState = tx_str($data, 'cityState', 200);
+            $repName = tx_str($data, 'repName', 150);
+            $jobDesignation = tx_str($data, 'jobDesignation', 150);
+            $repEmail = tx_str($data, 'repEmail', 191);
+            $repPhone = tx_str($data, 'repPhone', 40);
+            $partnershipModel = tx_str($data, 'partnershipModel', 150);
+            $studentCapacity = tx_str($data, 'studentCapacity', 120);
+            $preferredWalkthrough = tx_str($data, 'preferredWalkthrough', 200);
+            $notes = tx_str($data, 'notes', 5000);
+
+            tx_require($errors, 'schoolName', $schoolName, 'School / Institution Name');
+            tx_require($errors, 'address', $address, 'Campus Address');
+            tx_require($errors, 'cityState', $cityState, 'Area, City & State');
+            tx_require($errors, 'repName', $repName, 'School Representative Full Name');
+            tx_require($errors, 'jobDesignation', $jobDesignation, 'Role / Job Designation');
+            tx_require_email($errors, 'repEmail', $repEmail, 'Representative Email Address');
+            tx_require($errors, 'repPhone', $repPhone, 'Representative Phone Number');
+            tx_require($errors, 'partnershipModel', $partnershipModel, 'Preferred Partnership Model');
+            tx_require($errors, 'studentCapacity', $studentCapacity, 'Estimated Cohort Capacity');
+
+            if ($errors) {
+                tx_json_response(422, ['success' => false, 'message' => 'Please fix the highlighted fields.', 'errors' => $errors]);
+            }
+
+            // Ensure table exists even if schema.sql has not been manually re-imported yet
+            $pdo->exec(
+                "CREATE TABLE IF NOT EXISTS `tech_centre_partnerships` (
+                  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                  `school_name` VARCHAR(200) NOT NULL,
+                  `address` VARCHAR(255) NOT NULL,
+                  `city_state` VARCHAR(200) NOT NULL,
+                  `rep_name` VARCHAR(150) NOT NULL,
+                  `job_designation` VARCHAR(150) NOT NULL,
+                  `rep_email` VARCHAR(191) NOT NULL,
+                  `rep_phone` VARCHAR(40) NOT NULL,
+                  `partnership_model` VARCHAR(150) NOT NULL,
+                  `student_capacity` VARCHAR(120) NOT NULL,
+                  `preferred_walkthrough` VARCHAR(200) NULL,
+                  `notes` TEXT NULL,
+                  `ip_address` VARCHAR(45) NULL,
+                  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                  PRIMARY KEY (`id`),
+                  INDEX `idx_tech_centre_email` (`rep_email`),
+                  INDEX `idx_tech_centre_created_at` (`created_at`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+            );
+
+            $stmt = $pdo->prepare(
+                'INSERT INTO tech_centre_partnerships
+                 (school_name, address, city_state, rep_name, job_designation, rep_email, rep_phone,
+                  partnership_model, student_capacity, preferred_walkthrough, notes, ip_address)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            );
+            $stmt->execute([
+                $schoolName,
+                $address,
+                $cityState,
+                $repName,
+                $jobDesignation,
+                $repEmail,
+                $repPhone,
+                $partnershipModel,
+                $studentCapacity,
+                $preferredWalkthrough !== '' ? $preferredWalkthrough : null,
+                $notes !== '' ? $notes : null,
+                $ip,
+            ]);
+
+            tx_json_response(201, [
+                'success' => true,
+                'id' => (int)$pdo->lastInsertId(),
+                'message' => 'Thank you! Your School Tech Centre partnership & walkthrough request has been received. Our team will reach out within 24 hours.',
             ]);
             break;
         }

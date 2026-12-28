@@ -127,6 +127,27 @@ CREATE TABLE IF NOT EXISTS `newsletter_subscribers` (
   INDEX `idx_newsletter_created_at` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 7b. School Tech Centre Partnership & Walkthrough Requests (/tech-centre-form)
+CREATE TABLE IF NOT EXISTS `tech_centre_partnerships` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `school_name` VARCHAR(200) NOT NULL,
+  `address` VARCHAR(255) NOT NULL,
+  `city_state` VARCHAR(200) NOT NULL,
+  `rep_name` VARCHAR(150) NOT NULL,
+  `job_designation` VARCHAR(150) NOT NULL,
+  `rep_email` VARCHAR(191) NOT NULL,
+  `rep_phone` VARCHAR(40) NOT NULL,
+  `partnership_model` VARCHAR(150) NOT NULL,
+  `student_capacity` VARCHAR(120) NOT NULL,
+  `preferred_walkthrough` VARCHAR(200) NULL,
+  `notes` TEXT NULL,
+  `ip_address` VARCHAR(45) NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `idx_tech_centre_email` (`rep_email`),
+  INDEX `idx_tech_centre_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- =====================================================================
 -- TechnoXian Learning Portal (Students, Staff/Admin & Full LMS Suite)
 -- =====================================================================

@@ -102,4 +102,33 @@ export default [
             around you as you understand the science behind creating and programming a robot.
         </Typography>
     },
+    {
+        id: 11,
+        panelNo: 'panel11',
+        title: 'How does the Co-Branded School Tech Centre Hub Model work?',
+        description: <Typography>Under our recommended <strong>Hub Model (Zero Upfront Cost)</strong>, your school provides 1–3 classrooms or a hall (min. 25-student capacity), base power, furniture, lockable storage, and campus security, while TechnoXian Nigeria brings the robotics kits, backup laptops, vetted instructors, curriculum (Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for ages 7–17), marketing, portal, and cashless Paystack billing.
+            <br/><br/>
+            Net collectible gross revenue is shared transparently: <strong>75% TechnoXian Nigeria</strong> (covering all operating costs) and <strong>25% Host School</strong> as pure recurring passive income.{' '}
+            <Link to='/tech-centre'><span style={{color: '#00A859', fontWeight: 600}}>Explore School Tech Centres</span></Link>.
+        </Typography>
+    },
+    {
+        id: 12,
+        panelNo: 'panel12',
+        title: 'What is the difference between the Hub Model and the Franchise Model for schools?',
+        description: <Typography>The <strong>Hub Model</strong> requires ₦0 upfront capital—TechnoXian runs end-to-end operations and shares 25% of net collectible gross revenue with your school.
+            <br/><br/>
+            The <strong>Franchise Model</strong> is built for schools that prefer full ownership and direct fee collection using their own trained teachers. It carries a <strong>₦1,000,000 one-time franchise fee</strong> (setup, curriculum licensing, onboarding, and teacher training), after which the school collects 100% of student fees and remits a <strong>20% royalty</strong> plus <strong>₦3,000 per student/term</strong> for Learning Portal access, examinations, and certification.{' '}
+            <Link to='/tech-centre#partnership-models'><span style={{color: '#00A859', fontWeight: 600}}>Compare both models</span></Link>.
+        </Typography>
+    },
+    {
+        id: 13,
+        panelNo: 'panel13',
+        title: 'How does TechnoXian ensure financial transparency and child safety at partner school Tech Centres?',
+        description: <Typography>Every TechnoXian Tech Centre operates a strict <strong>Zero-Cash Policy</strong>—all registrations and renewals are processed through a dedicated Paystack link tagged with your school&apos;s unique centre code (for example, <code>TECH-JAYPECSTAR-01</code>), with automated month-end summaries and settlements.
+            <br/><br/>
+            For child safeguarding, all TechnoXian instructors undergo background and reference checks prior to deployment, and weekend/holiday bootcamps enforce strict check-in/check-out registers with parent/guardian ID verification at pickup.
+        </Typography>
+    },
 ]

@@ -1,3 +1,4 @@
+import TechCentreImg from './../../../assets/images/section/tech-centre/tech-centre-hero.jpg'
 import HomeRobo from './../../../assets/images/section/home/home-roboclub.jpg'
 import RoboClub from './../../../assets/images/section/home/robo-club.jpg'
 import NxRLab from './../../../assets/images/section/home/nxr-lab.jpg'
@@ -5,8 +6,21 @@ import Corporate from './../../../assets/images/section/home/corporate.jpg'
 
 export default [
     {
-        id: 1,
+        id: 0,
         face: true,
+        tag: 'SCHOOL TECH CENTRES',
+        title: 'Co-Branded School Tech Centres',
+        body: `Your school brings the SPACE; TechnoXian brings the BUSINESS. We partner
+            with forward-thinking schools to establish co-branded Tech Centres inside
+            existing campuses—delivering hands-on Coding, Robotics, UI/UX Product Design,
+            Web Development, Data Analysis, and AI for ages 7–17. Choose our zero-CapEx
+            Hub Model (75/25 revenue share) or Full School Ownership Franchise Model.`,
+        img: TechCentreImg,
+        link: '/tech-centre'
+    },
+    {
+        id: 1,
+        face: false,
         tag: 'TX WRC',
         title: 'TX World Robotics Championship',
         body: `Be the part of the community of like-minded robotics enthusiasts 
@@ -20,7 +34,7 @@ export default [
     },
     {
         id: 2,
-        face: false,
+        face: true,
         tag: 'ROBOCLUB',
         title: 'TechnoXian RoboClub',
         body: `TX RoboClub offers you to engage students within your 
@@ -34,7 +48,7 @@ export default [
     },
     {
         id: 3,
-        face: true,
+        face: false,
         tag: 'NXR LAB',
         title: 'Next Generation Robotics Lab (NXR)',
         body: `We design the "Robotics & Artificial intelligence Lab 
@@ -47,7 +61,7 @@ export default [
     },
     {
         id: 4,
-        face: false,
+        face: true,
         tag: 'CORPORATE',
         title: 'Corporate RoboClub',
         body: `TechnoXian is the World’s Largest Robotics Championship 

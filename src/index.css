@@ -102,6 +102,44 @@ html.tx-login-page body {
   .tx-portal a {
     text-decoration: none;
   }
+
+  /* Scoped clean typography & layout reset for modern public marketing pages (e.g. /tech-centre) */
+  .tx-tc-page {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tx-tc-page h1,
+  .tx-tc-page h2,
+  .tx-tc-page h3,
+  .tx-tc-page h4,
+  .tx-tc-page h5,
+  .tx-tc-page h6 {
+    font-family: 'Outfit', 'Inter', 'Poppins', sans-serif;
+    letter-spacing: -0.02em;
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+    color: var(--secondary);
+  }
+
+  .tx-tc-page p,
+  .tx-tc-page ul,
+  .tx-tc-page ol,
+  .tx-tc-page li,
+  .tx-tc-page figure,
+  .tx-tc-page blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  .tx-tc-page a {
+    text-decoration: none;
+  }
 }
 
 .flex-center {

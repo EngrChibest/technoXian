@@ -19,15 +19,22 @@ export default function Beneficts (){
             <Grid container spacing={2}>
                 <Grid item xs={12} sm={12} md={12} data-aos="fade-up">
                     <p style={{textAlign: 'center'}}> Send us a message, and our team will reach out to you shortly. </p>
-                    <center>
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
                         <Link to='/nxr-lab-form'>
                             <HeroButton
                             variant="contained"
                             >
-                            Get Started
+                            Request NXR Lab Setup
                             </HeroButton>
                         </Link>
-                    </center>
+                        <Link to='/tech-centre'>
+                            <HeroButton
+                            variant="outlined"
+                            >
+                            Explore Zero-CapEx School Tech Centres
+                            </HeroButton>
+                        </Link>
+                    </div>
                 </Grid>
             </Grid>
         </div>

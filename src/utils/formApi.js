@@ -5,7 +5,7 @@ export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /**
  * Submits any TechnoXian form payload to the domain's PHP + MySQL API.
  *
- * @param {string} formType - One of: roboclub, nxr_lab, corporate, volunteer, wrc, contact, newsletter
+ * @param {string} formType - One of: tech_centre, roboclub, nxr_lab, corporate, volunteer, wrc, contact, newsletter
  * @param {Record<string, any>} data - Form fields
  * @param {string} [honeypot] - Optional hidden spam trap value
  * @returns {Promise<{ok: boolean, message: string, id?: number, errors?: Record<string, string>}>}

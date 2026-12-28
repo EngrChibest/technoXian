@@ -75,13 +75,14 @@ function tx_handle_extra_get_routes(PDO $pdo, string $action): bool
     if ($action === 'get_leads') {
         tx_require_staff($pdo);
         $tables = [
-            'roboclub'   => 'roboclub_registrations',
-            'nxr_lab'    => 'nxr_lab_inquiries',
-            'corporate'  => 'corporate_registrations',
-            'volunteer'  => 'volunteer_registrations',
-            'wrc'        => 'wrc_registrations',
-            'contact'    => 'contact_messages',
-            'newsletter' => 'newsletter_subscribers',
+            'tech_centre' => 'tech_centre_partnerships',
+            'roboclub'    => 'roboclub_registrations',
+            'nxr_lab'     => 'nxr_lab_inquiries',
+            'corporate'   => 'corporate_registrations',
+            'volunteer'   => 'volunteer_registrations',
+            'wrc'         => 'wrc_registrations',
+            'contact'     => 'contact_messages',
+            'newsletter'  => 'newsletter_subscribers',
         ];
 
         $category = trim((string)($_GET['category'] ?? 'all'));
@@ -580,13 +581,14 @@ function tx_handle_extra_post_routes(PDO $pdo, string $action, array $payload): 
         tx_require_write_access($actor);
 
         $tables = [
-            'roboclub'   => 'roboclub_registrations',
-            'nxr_lab'    => 'nxr_lab_inquiries',
-            'corporate'  => 'corporate_registrations',
-            'volunteer'  => 'volunteer_registrations',
-            'wrc'        => 'wrc_registrations',
-            'contact'    => 'contact_messages',
-            'newsletter' => 'newsletter_subscribers',
+            'tech_centre' => 'tech_centre_partnerships',
+            'roboclub'    => 'roboclub_registrations',
+            'nxr_lab'     => 'nxr_lab_inquiries',
+            'corporate'   => 'corporate_registrations',
+            'volunteer'   => 'volunteer_registrations',
+            'wrc'         => 'wrc_registrations',
+            'contact'     => 'contact_messages',
+            'newsletter'  => 'newsletter_subscribers',
         ];
         $category = tx_clean_str($payload['category'] ?? '', 30);
         $leadId = (int)($payload['id'] ?? 0);

@@ -103,6 +103,9 @@ const Footer = ({ className, topOuterDivider, topDivider, ...props }) => {
                     </Grid>
                     <Grid item md={4} sm={4} xs={12}>
                       <h5>Community</h5>
+                      <Link to="/tech-centre">
+                        <p>School Tech Centres</p>
+                      </Link>
                       <Link to="/robotics-competition">
                         <p>Technoxian WRC</p>
                       </Link>

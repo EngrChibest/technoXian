@@ -16,6 +16,8 @@ import Volunteer from '../views/Volunteer';
 import VolunteerForm from '../views/VolunteerForm';
 import NXRLabForm from '../views/NXRLabFom';
 import PopUp from '../views/PopUp';
+import TechCentre from '../views/TechCentre';
+import TechCentreForm from '../views/TechCentreForm';
 import Login from '../views/Login';
 import SignUp from '../views/SignUp';
 import StudentDashboard from '../views/StudentDashboard';
@@ -55,6 +57,9 @@ const AppRoute = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/tech-centre" element={<TechCentre />} />
+        <Route path="/school-tech-centres" element={<TechCentre />} />
+        <Route path="/tech-centre-form" element={<TechCentreForm />} />
         <Route path="/robotics-club" element={<RoboClub />} />
         <Route path="/robotics-competition" element={<RoboCup />} />
         <Route path="/nxr-lab" element={<NXRLab />} />

@@ -184,9 +184,10 @@ const Header = ({
                             </span>
                           </Link>
                           <div class="dropdown-content" style={{color: '#000'}}>
-                            <Link to="/robotics-competition" className='nav-color'>Technoxian WRC</Link>
-                            <Link to="/robotics-club" className='nav-color' style={{marginTop: '1%', marginBottom: '1%'}}>TX RoboClub</Link>
-                            <Link to="/nxr-lab" className='nav-color'>NXR Laboratory</Link>
+                            <Link to="/tech-centre" onClick={closeMenu} className='nav-color' style={{marginBottom: '1%'}}>School Tech Centres</Link>
+                            <Link to="/robotics-competition" onClick={closeMenu} className='nav-color'>Technoxian WRC</Link>
+                            <Link to="/robotics-club" onClick={closeMenu} className='nav-color' style={{marginTop: '1%', marginBottom: '1%'}}>TX RoboClub</Link>
+                            <Link to="/nxr-lab" onClick={closeMenu} className='nav-color'>NXR Laboratory</Link>
                           </div>
                         </div>
                       </li>

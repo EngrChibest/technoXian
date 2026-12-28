@@ -9,6 +9,7 @@ export default function Services (){
         <div className="container-sm">
             {Data.map((item) => (
                 <ServicesCard
+                    key={item.id}
                     image={item.img}
                     tag={item.tag}
                     title={item.title}
