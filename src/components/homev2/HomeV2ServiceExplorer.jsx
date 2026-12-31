@@ -14,7 +14,7 @@ export default function HomeV2ServiceExplorer() {
 
   return (
     <section id="services" className="w-full bg-white py-20 lg:py-24 border-b border-slate-200/80">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-[700px]">

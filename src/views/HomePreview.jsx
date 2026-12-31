@@ -135,7 +135,7 @@ export default function HomePreview() {
 
         {/* 5. ANIMATED IMPACT METRICS + OFFICIAL INSTITUTIONAL PARTNERS */}
         <section className="w-full bg-white py-16 lg:py-20 border-b border-slate-200/80">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
               {IMPACT_STATS.map((stat, idx) => (
                 <motion.div
@@ -181,7 +181,7 @@ export default function HomePreview() {
           id="membership-plans"
           className="w-full bg-[#F8FAFC] py-20 lg:py-24 border-b border-slate-200/80"
         >
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-[700px]">
                 <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#007A41] mb-2.5">
@@ -279,7 +279,7 @@ export default function HomePreview() {
 
         {/* 7. COMMUNITY STORIES + LIVE COMPETITION HIGHLIGHT REEL */}
         <section id="community" className="w-full bg-white py-20 lg:py-24 border-b border-slate-200/80">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#007A41]">
@@ -377,7 +377,7 @@ export default function HomePreview() {
 
         {/* 8. NEWS, EVENTS & INTERACTIVE LIGHTBOX GALLERY */}
         <section id="news-gallery" className="w-full bg-[#F8FAFC] py-20 lg:py-24 border-b border-slate-200/80">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
@@ -474,7 +474,7 @@ export default function HomePreview() {
 
         {/* 9. ANIMATED FAQ ACCORDION + DIRECT SUPPORT */}
         <section id="faqs" className="w-full bg-white py-20 lg:py-24">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-[700px] mb-12">
               <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#007A41] mb-2.5">
                 Frequently Asked Questions

@@ -48,7 +48,7 @@ export default function HomeV2Footer() {
     <footer className="w-full bg-[#0B1220] text-white border-t border-white/10">
       {/* Full-Width Call-to-Action Strip */}
       <div className="w-full border-b border-white/10 bg-[#0F1A2E]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ export default function HomeV2Footer() {
       </div>
 
       {/* Main Footer Grid */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-10">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         <div className="grid lg:grid-cols-12 gap-12 pb-12 border-b border-white/10">
           {/* Brand + Live Newsletter */}
           <div className="lg:col-span-5 space-y-5">

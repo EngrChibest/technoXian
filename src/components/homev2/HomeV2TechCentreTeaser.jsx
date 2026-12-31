@@ -22,7 +22,7 @@ export default function HomeV2TechCentreTeaser() {
       id="school-tech-centres"
       className="w-full bg-[#F4F9F6] py-20 lg:py-24 border-b border-slate-200/80"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left 7 Cols: Interactive Revenue Preview + Models */}
           <motion.div

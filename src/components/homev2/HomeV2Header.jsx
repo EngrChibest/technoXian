@@ -81,7 +81,7 @@ export default function HomeV2Header() {
         className="h-[3px] w-full bg-[#00A859] origin-left absolute top-0 left-0 right-0"
       />
 
-      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[78px] flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 h-[78px] flex items-center justify-between gap-4">
         {/* Brand Logo directly on crisp frosted white */}
         <Link
           to="/home-v2"

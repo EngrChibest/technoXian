@@ -10,7 +10,7 @@ export default function HomeV2WrcArenas() {
 
   return (
     <section id="wrc-arenas" className="w-full bg-[#0B1220] text-white py-20 lg:py-24 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-[740px]">
             <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#14C870] mb-2.5">

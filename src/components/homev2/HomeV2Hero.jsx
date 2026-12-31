@@ -23,7 +23,7 @@ export default function HomeV2Hero() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-16 lg:pt-16 lg:pb-20">
+      <div className="relative z-10 w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Typography + Instant "I am a..." Role Quick-Launcher */}
           <motion.div
