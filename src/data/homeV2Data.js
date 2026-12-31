@@ -3,6 +3,14 @@ import wrcImg from '../assets/images/section/home/home-roboclub.jpg';
 import roboClubImg from '../assets/images/section/home/robo-club.jpg';
 import nxrLabImg from '../assets/images/section/home/nxr-lab.jpg';
 import corporateImg from '../assets/images/section/home/corporate.jpg';
+import volunteerImg from '../assets/images/section/form/volunteer.jpg';
+
+import roboSoccerImg from '../assets/images/section/robocup/robo-soccer.jpg';
+import roboWarImg from '../assets/images/section/robocup/bots-combat.jpg';
+import roboRaceImg from '../assets/images/section/robocup/robo-race.jpg';
+import lineFollowerImg from '../assets/images/section/robocup/robo-line.jpg';
+import waterRocketImg from '../assets/images/section/robocup/water-rocket.jpg';
+import droneRacingImg from '../assets/images/section/robocup/drone-racing.jpg';
 
 import ministryLogo from '../assets/images/section/home/Ministry.png';
 import abiraLogo from '../assets/images/section/home/abira-logo.png';
@@ -17,319 +25,202 @@ import g4 from '../assets/images/section/home/gallery/g4.jpg';
 import g5 from '../assets/images/section/home/gallery/g5.jpg';
 import g6 from '../assets/images/section/home/gallery/g6.jpg';
 
-export const MEGA_MENU_SERVICES = [
+export const QUICK_ROLES = [
   {
-    title: 'School Tech Centres',
-    tag: 'New Model',
-    description: 'Zero-CapEx Hub (75/25 share) & Franchise campus centres for ages 7–17.',
-    to: '/tech-centre',
-    iconKey: 'school',
+    id: 'school',
+    label: 'School Leader',
+    blurb: 'Launch a zero-CapEx Co-Branded Tech Centre (75/25 revenue share) or Franchise on campus.',
+    primary: { label: 'Explore School Tech Centres', to: '/tech-centre' },
+    secondary: { label: 'Book 20-Min Walkthrough', to: '/tech-centre-form' },
   },
   {
-    title: 'TX RoboClub',
-    tag: 'Ages 7–17+',
-    description: 'After-school, weekend & virtual hands-on robotics, coding & AI clubs.',
-    to: '/robotics-club',
-    iconKey: 'club',
+    id: 'parent',
+    label: 'Parent / Student',
+    blurb: 'Enroll learners aged 7–17 in Coding, Robotics, UI/UX, Web Dev, Data Analysis & AI.',
+    primary: { label: 'Register for RoboClub', to: '/register' },
+    secondary: { label: 'Sign In to Student Portal', to: '/login' },
   },
   {
-    title: 'NXR Innovation Lab',
-    tag: 'AICRA Certified',
-    description: 'Turnkey Robotics, AI, IoT, UAV & 3D Printing laboratories for campuses.',
-    to: '/nxr-lab',
-    iconKey: 'lab',
+    id: 'university',
+    label: 'University / Polytechnic',
+    blurb: 'Equip an AICRA-certified NXR Robotics, AI, IoT, UAV & 3D Printing Innovation Lab.',
+    primary: { label: 'Explore NXR Lab', to: '/nxr-lab' },
+    secondary: { label: 'Request Lab Setup', to: '/nxr-lab-form' },
   },
   {
-    title: 'World Robotics Championship',
-    tag: 'Global Stage',
-    description: 'Compete in RoboSoccer, RoboWar, RoboRace, Line Follower & Water Rocket.',
-    to: '/robotics-competition',
-    iconKey: 'wrc',
-  },
-  {
-    title: 'Corporate RoboClub',
-    tag: 'Organizations',
-    description: 'CSR STEM sponsorships, corporate teams & institutional innovation hubs.',
-    to: '/corporate-club',
-    iconKey: 'corporate',
-  },
-  {
-    title: 'Techno-Entrepreneurship & Volunteers',
-    tag: 'Community',
-    description: 'Youth innovation pitching, mentorship & volunteer opportunities nationwide.',
-    to: '/enterpreneurship',
-    iconKey: 'community',
-  },
-];
-
-export const HERO_METRICS = [
-  { value: '7,000+', label: 'Global WRC Teams Across 60+ Countries' },
-  { value: '₦0 CapEx', label: 'Turnkey Hub Model for Partner Schools' },
-  { value: 'Ages 7–17+', label: 'Primary, Secondary, Tertiary & Pro Tracks' },
-  { value: '10+ Tracks', label: 'Robotics, Coding, AI, UI/UX, IoT & UAV' },
-];
-
-export const AUDIENCE_PATHWAYS = [
-  {
-    id: 'schools',
-    tabLabel: 'For Schools (Tech Centres)',
-    eyebrow: 'Proprietors, Principals & School Boards',
-    headline: 'Activate Unused Classrooms into a Co-Branded Tech Centre',
-    summary:
-      'Your school brings the space; TechnoXian brings the hardware kits, vetted instructors, curriculum, marketing, and 100% cashless Paystack operations.',
-    image: techCentreImg,
-    primaryCta: { label: 'Explore Tech Centre Models', to: '/tech-centre' },
-    secondaryCta: { label: 'Book 20-Min Walkthrough', to: '/tech-centre-form' },
-    challenges: [
-      'High cost of setting up robotics labs and hiring vetted STEM teachers',
-      'Underutilized classrooms after school, on Saturdays, and during holidays',
-      'Parents demanding Coding, Robotics, UI/UX, and AI on campus',
-      'Need for transparent, zero-cash revenue tracking and child safeguarding',
-    ],
-    deliverables: [
-      'Hub Model (₦0 Upfront): 75% TechnoXian / 25% Host School gross revenue share',
-      'Franchise Model: ₦1,000,000 setup + 20% royalty & ₦3,000/student/term portal',
-      'Robotics kits, BYOD + 5 backup laptops, co-branded banners & LMS portal',
-      'Proven flagship model: TechnoXian Tech Centre @ Jaypecstar Academy, FHA, Lugbe',
-    ],
-    quickLinks: [
-      { label: 'Revenue Calculator', to: '/tech-centre#revenue-calculator' },
-      { label: 'Apply to Partner', to: '/tech-centre-form' },
-    ],
-  },
-  {
-    id: 'parents',
-    tabLabel: 'Parents & Students',
-    eyebrow: 'Learners Aged 7–17 & Families',
-    headline: 'Hands-On Coding, Robotics, AI & Design That Builds Real Portfolios',
-    summary:
-      'Enroll your child in structured after-school clubs, Saturday bootcamps, holiday camps, or live virtual RoboClub sessions with monthly portal assessments.',
-    image: roboClubImg,
-    primaryCta: { label: 'Register for RoboClub', to: '/register' },
-    secondaryCta: { label: 'Explore TX RoboClub', to: '/robotics-club' },
-    challenges: [
-      'Passive screen time instead of structured creative building',
-      'Finding vetted, safe in-person and virtual tech instructors in Nigeria',
-      'Lack of clear progression from Scratch and Roblox to Python, Robotics & AI',
-      'Wanting recognized certificates and international competition exposure',
-    ],
-    deliverables: [
-      '6 future-ready tracks: Coding, Robotics, UI/UX (Figma), Web Dev, Data & AI',
-      'Dedicated Student Portal with lessons, CBT quizzes, grades & certificates',
-      'Access to District, National & World Robotics Championship stages',
-      'Strict child safeguarding & guardian ID pickup verification at partner centres',
-    ],
-    quickLinks: [
-      { label: 'Student Portal Sign In', to: '/login' },
-      { label: 'Register Now', to: '/register' },
-    ],
-  },
-  {
-    id: 'institutions',
-    tabLabel: 'Universities & NXR Labs',
-    eyebrow: 'High Schools, Polytechnics & Universities',
-    headline: 'Build an AICRA-Certified Next Generation Robotics (NXR) Lab',
-    summary:
-      'Representing Abira Automation in Nigeria, we design, equip, and certify turnkey robotics, AI, embedded systems, UAV, and 3D printing laboratories.',
-    image: nxrLabImg,
-    primaryCta: { label: 'Explore NXR Laboratory', to: '/nxr-lab' },
-    secondaryCta: { label: 'Request Lab Setup', to: '/nxr-lab-form' },
-    challenges: [
-      'Sourcing authentic robotics, IoT, UAV & 3D printing lab equipment in Nigeria',
-      'Lack of project-based curriculum aligned to international benchmarks',
-      'Training internal faculty to run sustainable hands-on engineering labs',
-      'Connecting campus labs to global championships and certifications',
-    ],
-    deliverables: [
-      '6 specialized sections: Instrumentation, Mechanical, Robotics, Software, UAV & 3D Printing',
-      'Zero Inception & Institute Membership lab deployment options',
-      'Train-The-Trainer (TTT) faculty upskilling & competition-focused projects',
-      'AICRA-certified Robotics & AI Lab Center recognition',
-    ],
-    quickLinks: [
-      { label: 'Compare Lab Options', to: '/nxr-lab' },
-      { label: 'Submit Lab Inquiry', to: '/nxr-lab-form' },
-    ],
-  },
-  {
-    id: 'wrc',
-    tabLabel: 'WRC Competitions',
-    eyebrow: 'Teams, Mentors & Robotics Builders',
-    headline: 'Compete on the World’s Largest Robotics Championship Stage',
-    summary:
-      'Represent your school, club, or community across 10 high-adrenaline robotics challenges—from Nigerian qualifiers in Abuja to the global finale.',
-    image: wrcImg,
-    primaryCta: { label: 'Explore WRC Challenges', to: '/robotics-competition' },
-    secondaryCta: { label: 'Register Competition Interest', to: '/popup' },
-    challenges: [
-      'Limited real-world arenas for young Nigerian builders to test autonomous bots',
-      'Need for structured preparation and live bot-building mentorship',
-      'Understanding competition rules across RoboSoccer, RoboWar & Drone Racing',
-      'Gaining international ranking, awards, and government-recognized certificates',
-    ],
-    deliverables: [
-      'Compete in RoboSoccer, RoboWar, RoboRace, Line Follower, Water Rocket & Innovation',
-      'Live virtual & campus coaching sessions to build competition-ready bots',
-      'International RoboClub ranking and global team networking across 60+ countries',
-      'Official competition certificates, medals, and international award pathways',
-    ],
-    quickLinks: [
-      { label: 'View Challenge Categories', to: '/robotics-competition' },
-      { label: 'Form a 10+ Member Club', to: '/register' },
-    ],
+    id: 'competitor',
+    label: 'WRC Competitor',
+    blurb: 'Build autonomous bots and compete across RoboSoccer, RoboWar, RoboRace & Drone Racing.',
+    primary: { label: 'Explore WRC Arenas', to: '/robotics-competition' },
+    secondary: { label: 'Register Team Interest', to: '/popup' },
   },
   {
     id: 'corporate',
-    tabLabel: 'Corporates & Volunteers',
-    eyebrow: 'CSR Leaders, Sponsors & STEM Mentors',
-    headline: 'Sponsor STEM Impact, Launch a Corporate Club, or Volunteer',
-    summary:
-      'Partner with TechnoXian Nigeria to sponsor underserved school hubs, launch employee/community RoboClubs, or volunteer at national robotics events.',
-    image: corporateImg,
-    primaryCta: { label: 'Corporate RoboClub', to: '/corporate-club' },
-    secondaryCta: { label: 'Join as Volunteer', to: '/volunteer' },
-    challenges: [
-      'Delivering measurable, transparent STEM CSR impact in local communities',
-      'Engaging technical professionals in high-impact youth mentorship',
-      'Connecting innovation sponsorships to national and global visibility',
-      'Supporting youth techno-entrepreneurship from prototype to pitch',
-    ],
-    deliverables: [
-      'Turnkey Corporate RoboClub registration with liaison & team captain structure',
-      'Sponsor co-branded school tech cohorts with Paystack-verified reporting',
-      'Volunteer roles across robotics judging, event operations & student coaching',
-      'Techno-Entrepreneurship innovation showcase & startup mentorship',
-    ],
-    quickLinks: [
-      { label: 'Corporate Registration Form', to: '/corporate-form' },
-      { label: 'Volunteer Application', to: '/volunteer-form' },
-    ],
+    label: 'Corporate / Volunteer',
+    blurb: 'Sponsor community STEM hubs, launch Corporate RoboClubs, or volunteer nationwide.',
+    primary: { label: 'Corporate RoboClub', to: '/corporate-club' },
+    secondary: { label: 'Join as Volunteer', to: '/volunteer' },
   },
 ];
 
-export const SERVICE_PILLARS = [
+export const SKILL_MARQUEE = [
+  'Robotics & Automation',
+  'Python & Scratch Coding',
+  'Artificial Intelligence (AI)',
+  'Product Design (UI/UX)',
+  'Web Development & Roblox',
+  'Data Analysis',
+  'Embedded Systems & IoT',
+  'Drone & UAV Engineering',
+  '3D Printing & Fabrication',
+  'World Robotics Championship',
+];
+
+export const SERVICE_FILTERS = [
+  { id: 'all', label: 'All Services' },
+  { id: 'schools', label: 'For Schools' },
+  { id: 'learners', label: 'Students & Clubs' },
+  { id: 'competitions', label: 'Competitions' },
+  { id: 'labs', label: 'Labs & Corporate' },
+];
+
+export const SERVICE_CATALOG = [
   {
-    number: '01',
-    badge: 'Flagship Partnership',
+    id: 'tech-centre',
+    categories: ['schools', 'learners'],
+    featured: true,
+    badge: 'New Flagship Model',
     title: 'Co-Branded School Tech Centres',
-    summary:
-      'Turn underutilized school classrooms into a recurring, zero-CapEx revenue stream while delivering Coding, Robotics, UI/UX, Web Dev, Data Analysis, and AI for ages 7–17.',
-    highlights: [
-      'Hub Model (₦0 Upfront · 75/25 Split)',
-      'Franchise Model (₦1M Setup · 20% Royalty)',
-      '100% Cashless Paystack Controls',
-      'Flagship: Jaypecstar Academy, Lugbe',
-    ],
+    tagline: 'Your school brings the space; TechnoXian brings the business.',
+    description:
+      'Turn underutilized classrooms into a recurring, zero-CapEx revenue stream with after-school clubs, Saturday bootcamps, and holiday camps for ages 7–17.',
+    highlights: ['Hub Model: ₦0 Upfront · 75/25 Split', 'Franchise Model: ₦1M Setup · 20% Royalty', '100% Cashless Paystack Controls'],
     image: techCentreImg,
-    ctaLabel: 'Explore School Tech Centres',
-    to: '/tech-centre',
-    secondaryLabel: 'Book Walkthrough',
-    secondaryTo: '/tech-centre-form',
+    primaryCta: { label: 'Explore Tech Centres', to: '/tech-centre' },
+    secondaryCta: { label: 'Book Walkthrough', to: '/tech-centre-form' },
   },
   {
-    number: '02',
-    badge: 'Global Arena',
-    title: 'TX World Robotics Championship (WRC)',
-    summary:
-      'Join 7,000+ teams across 60+ countries competing in 10 engineering categories—connecting Nigerian robotics talent to national qualifiers and international championships.',
-    highlights: [
-      'RoboSoccer, RoboWar & RoboRace',
-      'Fastest Line Follower & Water Rocket',
-      'Drone Racing & Innovation Contests',
-      'International Ranking & Awards',
-    ],
-    image: wrcImg,
-    ctaLabel: 'Explore WRC Events',
-    to: '/robotics-competition',
-    secondaryLabel: 'Register Team',
-    secondaryTo: '/popup',
-  },
-  {
-    number: '03',
-    badge: 'Student Community',
+    id: 'roboclub',
+    categories: ['learners', 'schools'],
+    badge: 'Ages 7–17+',
     title: 'TechnoXian RoboClub',
-    summary:
-      'Engage students in schools, estates, and communities (10+ members) with year-round hands-on robotics builds, live virtual coaching, CBT quizzes, and verified certificates.',
-    highlights: [
-      'Primary, Secondary & Tertiary Tracks',
-      'Live Virtual & In-Person Sessions',
-      'Learning Management Portal Access',
-      'Free Membership Kits & Branded Gear',
-    ],
+    tagline: 'Hands-on campus, community & virtual robotics clubs.',
+    description:
+      'Build real autonomous robots with globally benchmarked curricula, live virtual mentorship, Learning Portal CBT assessments, and verified certificates.',
+    highlights: ['Campus & Neighborhood Clubs (10+)', 'Live Virtual & In-Person Training', 'LMS Portal & Official Certificates'],
     image: roboClubImg,
-    ctaLabel: 'Explore TX RoboClub',
-    to: '/robotics-club',
-    secondaryLabel: 'Join RoboClub',
-    secondaryTo: '/register',
+    primaryCta: { label: 'Explore RoboClub', to: '/robotics-club' },
+    secondaryCta: { label: 'Register Now', to: '/register' },
   },
   {
-    number: '04',
-    badge: 'AICRA & Abira Automation',
-    title: 'Next Generation Robotics Lab (NXR)',
-    summary:
-      'Full-scale Robotics & Artificial Intelligence Innovation Labs built for secondary schools, polytechnics, and universities with authentic Abira Automation hardware.',
-    highlights: [
-      'Instrumentation & Mechanical Bays',
-      'Robotics, AI & Software Workstations',
-      'UAV & 3D Printing Fabrication',
-      'Train-The-Trainer (TTT) Certification',
-    ],
+    id: 'wrc',
+    categories: ['competitions', 'learners'],
+    badge: 'Global Stage',
+    title: 'World Robotics Championship',
+    tagline: '7,000+ teams across 60+ countries competing in 10 challenges.',
+    description:
+      'Take your school or club from Nigerian national qualifiers straight to the world’s largest robotics championship arena.',
+    highlights: ['RoboSoccer, RoboWar & RoboRace', 'Line Follower, Water Rocket & Drones', 'International Ranking & Awards'],
+    image: wrcImg,
+    primaryCta: { label: 'Explore WRC Events', to: '/robotics-competition' },
+    secondaryCta: { label: 'Register Interest', to: '/popup' },
+  },
+  {
+    id: 'nxr-lab',
+    categories: ['schools', 'labs'],
+    badge: 'AICRA Certified',
+    title: 'NXR Innovation Laboratory',
+    tagline: 'Turnkey Robotics, AI, IoT, UAV & 3D Printing labs.',
+    description:
+      'Powered by Abira Automation, we equip secondary schools, polytechnics, and universities with full engineering bays and Train-The-Trainer certification.',
+    highlights: ['6 Specialized Lab Sections', 'Zero Inception & Membership Options', 'Faculty Train-The-Trainer (TTT)'],
     image: nxrLabImg,
-    ctaLabel: 'Explore NXR Lab',
-    to: '/nxr-lab',
-    secondaryLabel: 'Request Lab Inquiry',
-    secondaryTo: '/nxr-lab-form',
+    primaryCta: { label: 'Explore NXR Lab', to: '/nxr-lab' },
+    secondaryCta: { label: 'Request Lab Setup', to: '/nxr-lab-form' },
   },
   {
-    number: '05',
-    badge: 'CSR & Ecosystem',
-    title: 'Corporate RoboClub & Techno-Entrepreneurship',
-    summary:
-      'Empower organizations to champion STEM education, sponsor regional robotics clubs, and mentor young innovators turning technical prototypes into viable ventures.',
-    highlights: [
-      'Institutional & Corporate Teams',
-      'Youth Pitch & Startup Mentorship',
-      'Nationwide Volunteer Network',
-      'Co-Branded STEM CSR Impact',
-    ],
+    id: 'corporate',
+    categories: ['labs', 'competitions'],
+    badge: 'Organizations & CSR',
+    title: 'Corporate RoboClub',
+    tagline: 'High-impact corporate STEM sponsorships & innovation teams.',
+    description:
+      'Partner with TechnoXian Nigeria to sponsor school cohorts, field corporate robotics teams, and drive measurable community STEM impact.',
+    highlights: ['Dedicated Liaison & Team Captain', 'Full Competition & Brand Visibility', 'Transparent Paystack Reporting'],
     image: corporateImg,
-    ctaLabel: 'Explore Corporate Club',
-    to: '/corporate-club',
-    secondaryLabel: 'Register Organization',
-    secondaryTo: '/corporate-form',
+    primaryCta: { label: 'Corporate Club', to: '/corporate-club' },
+    secondaryCta: { label: 'Register Organization', to: '/corporate-form' },
+  },
+  {
+    id: 'community',
+    categories: ['learners', 'labs'],
+    badge: 'Mentorship & Ventures',
+    title: 'Techno-Entrepreneurship & Volunteers',
+    tagline: 'From youth prototypes to real ventures and community coaching.',
+    description:
+      'Support young builders pitching tech ventures or volunteer your engineering and organizing skills at TechnoXian competitions across Nigeria.',
+    highlights: ['Youth Innovation & Startup Pitching', 'National Robotics Event Volunteering', 'Mentor & Judge Opportunities'],
+    image: volunteerImg,
+    primaryCta: { label: 'Techno-Entrepreneurship', to: '/enterpreneurship' },
+    secondaryCta: { label: 'Become a Volunteer', to: '/volunteer' },
   },
 ];
 
-export const ONBOARDING_STEPS = [
+export const WRC_ARENAS = [
   {
-    step: '01',
-    title: 'Choose Your Pathway',
-    detail:
-      'Pick the right entry point: School Tech Centre partnership, TX RoboClub enrollment, NXR Lab setup, or WRC competition team.',
+    id: 'robosoccer',
+    name: 'RoboSoccer',
+    category: 'Team Strategy & Control',
+    summary: 'Custom-built wired or wireless robots face off in fast-paced tactical football matches requiring agility, torque, and ball control.',
+    image: roboSoccerImg,
   },
   {
-    step: '02',
-    title: 'Quick Consultation or Signup',
-    detail:
-      'Book a 20-minute campus facility walkthrough for schools or complete your online registration form in under 3 minutes.',
+    id: 'robowar',
+    name: 'RoboWar (Bots Combat)',
+    category: 'Mechanical Engineering',
+    summary: 'High-durability combat bots engineered for armored resilience, mechanical actuation, and strategic arena dominance.',
+    image: roboWarImg,
   },
   {
-    step: '03',
-    title: 'Deploy Kits, Portal & Schedule',
-    detail:
-      'Receive Learning Portal credentials, robotics kits, co-branding materials, vetted instructors, and cashless Paystack centre setup.',
+    id: 'roborace',
+    name: 'RoboRace',
+    category: 'Speed & Chassis Design',
+    summary: 'All-terrain speed machines navigating ramps, tight corners, and obstacles against the clock in knockout heats.',
+    image: roboRaceImg,
   },
   {
-    step: '04',
-    title: 'Learn, Assess & Compete',
-    detail:
-      'Run hands-on classes, track monthly CBT assessments and attendance, earn certificates, and compete on national and global stages.',
+    id: 'linefollower',
+    name: 'Fastest Line Follower',
+    category: 'Autonomous Sensors & PID',
+    summary: 'Fully autonomous sensor-driven robots programmed to trace complex high-speed tracks with zero human intervention.',
+    image: lineFollowerImg,
   },
+  {
+    id: 'waterrocket',
+    name: 'Water Rocket',
+    category: 'Aerodynamics & Physics',
+    summary: 'Precision-crafted pressurized rockets testing fin geometry, trajectory stability, and maximum flight distance.',
+    image: waterRocketImg,
+  },
+  {
+    id: 'droneracing',
+    name: 'Drone Racing',
+    category: 'UAV & Flight Control',
+    summary: 'High-agility quadcopters weaving through aerial gates, combining flight tuning with split-second pilot precision.',
+    image: droneRacingImg,
+  },
+];
+
+export const IMPACT_STATS = [
+  { number: 7000, suffix: '+', label: 'Global WRC Teams' },
+  { number: 60, suffix: '+', label: 'Participating Countries' },
+  { number: 10, suffix: '+', label: 'Robotics & AI Tracks' },
+  { number: 100, suffix: '%', label: 'Cashless Paystack Transparency' },
 ];
 
 export const MEMBERSHIP_PLANS = [
   {
-    name: 'Basic Membership',
+    name: 'Basic Plan',
     audience: 'Individual Learners',
     badge: 'Starter',
     to: '/robotics-club',
@@ -343,7 +234,7 @@ export const MEMBERSHIP_PLANS = [
     ],
   },
   {
-    name: 'Premium Membership',
+    name: 'Premium Plan',
     audience: 'Dedicated Builders',
     badge: 'Popular',
     to: '/robotics-club',
@@ -357,7 +248,7 @@ export const MEMBERSHIP_PLANS = [
     ],
   },
   {
-    name: 'RoboClub (Institution)',
+    name: 'Institutional Club',
     audience: 'Schools & Colleges (10+)',
     badge: 'Best for Schools',
     highlight: true,
@@ -372,7 +263,7 @@ export const MEMBERSHIP_PLANS = [
     ],
   },
   {
-    name: 'RoboClub (Corporate)',
+    name: 'Corporate Club',
     audience: 'Organizations & CSR',
     badge: 'All-Inclusive',
     to: '/corporate-club',

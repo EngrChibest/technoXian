@@ -1,0 +1,214 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, Building2, CheckCircle2, MapPin, ShieldCheck, Wallet } from 'lucide-react';
+import { PARTNER_TECH_CENTRES, formatNaira } from '../../data/techCentreData';
+
+const TIER_PRESETS = [
+  { students: 25, label: '25 Students', tag: 'Minimum Cohort' },
+  { students: 40, label: '40 Students', tag: 'Target Cohort' },
+  { students: 60, label: '60 Students', tag: 'Scale Cohort' },
+];
+
+export default function HomeV2TechCentreTeaser() {
+  const [students, setStudents] = useState(40);
+  const fee = 35000;
+  const grossMonthly = students * fee;
+  const schoolMonthly = grossMonthly * 0.25;
+  const schoolAnnual = schoolMonthly * 12;
+
+  return (
+    <section
+      id="school-tech-centres"
+      className="w-full bg-[#F4F9F6] py-20 lg:py-24 border-b border-slate-200/80"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left 7 Cols: Interactive Revenue Preview + Models */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 rounded-3xl bg-white border border-slate-200/90 p-7 sm:p-10 shadow-sm flex flex-col justify-between space-y-7"
+          >
+            <div className="space-y-4">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#007A41]">
+                New Business Model · Co-Branded School Tech Centres
+              </p>
+              <h2 className="text-[30px] sm:text-[38px] font-extrabold text-[#0B1220] leading-[1.12]">
+                Your School Brings the Space. TechnoXian Brings the Business.
+              </h2>
+              <p className="text-[15px] text-slate-600 leading-relaxed">
+                Activate unused classrooms after school, on Saturdays, and during holidays with
+                Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for ages 7–17—with zero
+                upfront capital on our <strong>Hub Model (75/25 split)</strong> or full ownership on
+                our <strong>Franchise Model (₦1,000,000 setup)</strong>.
+              </p>
+            </div>
+
+            {/* Interactive Live Hub Revenue Previewer */}
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 sm:p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-[#0B1220] font-extrabold text-[14px]">
+                  <Wallet size={17} className="text-[#00A859]" />
+                  <span>Hub Model School Earnings Preview (₦35,000 / student)</span>
+                </div>
+                <div className="inline-flex gap-1.5 p-1 rounded-xl bg-white border border-slate-200">
+                  {TIER_PRESETS.map((tier) => {
+                    const active = students === tier.students;
+                    return (
+                      <button
+                        key={tier.students}
+                        id={`hv2-tc-tier-${tier.students}`}
+                        type="button"
+                        onClick={() => setStudents(tier.students)}
+                        className={`relative px-3 py-1.5 rounded-lg text-[12px] font-bold transition-colors cursor-pointer ${
+                          active ? 'text-white' : 'text-slate-600 hover:text-[#0B1220]'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="hv2-tc-tier-pill"
+                            transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                            className="absolute inset-0 rounded-lg bg-[#00A859]"
+                          />
+                        )}
+                        <span className="relative z-10">{tier.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={students}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="grid sm:grid-cols-3 gap-3.5"
+                >
+                  <div className="p-4 rounded-xl bg-white border border-slate-200">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Gross Monthly
+                    </p>
+                    <p className="text-[22px] font-extrabold text-[#0B1220] mt-1">
+                      {formatNaira(grossMonthly)}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#00A859]/30">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#007A41]">
+                      School Share (25%)
+                    </p>
+                    <p className="text-[22px] font-extrabold text-[#007A41] mt-1">
+                      {formatNaira(schoolMonthly)}
+                      <span className="text-[12px] font-semibold">/mo</span>
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#0B1220] text-white">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      12-Month Potential
+                    </p>
+                    <p className="text-[22px] font-extrabold text-[#14C870] mt-1">
+                      {formatNaira(schoolAnnual)}
+                    </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                id="hv2-tc-explore-full"
+                to="/tech-centre"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#00A859] hover:bg-[#007A41] text-white font-extrabold text-[14px] transition-colors shadow-sm"
+              >
+                <span>Open Full Calculator &amp; Model Breakdown</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                id="hv2-tc-book-walkthrough"
+                to="/tech-centre-form"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B1220] font-bold text-[14px] transition-colors"
+              >
+                Book 20-Min Walkthrough
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right 5 Cols: Flagship Partner Jaypecstar Academy + Safeguards */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="lg:col-span-5 flex flex-col gap-5"
+          >
+            {PARTNER_TECH_CENTRES.map((centre) => (
+              <div
+                key={centre.centreCode}
+                className="rounded-3xl bg-[#0B1220] text-white p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5 shadow-lg"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00A859]/20 border border-[#00A859]/40 text-[#14C870] text-[11.5px] font-bold uppercase tracking-wider">
+                      <Building2 size={13} />
+                      Flagship Partner School
+                    </span>
+                    <span className="px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 text-[11px] font-mono font-bold">
+                      {centre.centreCode}
+                    </span>
+                  </div>
+
+                  <h3 className="text-[24px] font-extrabold text-white leading-snug">
+                    {centre.designation}
+                  </h3>
+
+                  <p className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-slate-300">
+                    <MapPin size={15} className="text-[#14C870]" />
+                    <span>{centre.location}</span>
+                  </p>
+
+                  <p className="text-[14px] text-slate-300 leading-relaxed">
+                    {centre.description}
+                  </p>
+
+                  <ul className="space-y-2.5 pt-3 border-t border-white/10 list-none">
+                    {[
+                      '100% Zero-Cash Paystack collections with month-end automated settlements',
+                      'Background & reference-vetted instructors + pickup ID verification',
+                      'Co-branded banners, robotics kits, BYOD + 5 backup laptops & LMS portal',
+                    ].map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2.5 text-[13px] text-slate-200"
+                      >
+                        <CheckCircle2 size={15} className="text-[#14C870] shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
+                    <ShieldCheck size={15} className="text-[#14C870]" />
+                    12-Month Renewable MOU
+                  </span>
+                  <Link
+                    to="/tech-centre-form"
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#14C870] hover:text-white transition-colors"
+                  >
+                    Partner Your School &rarr;
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
