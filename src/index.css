@@ -40,6 +40,12 @@ html:has(.tx-portal) {
   font-size: 14.5px !important;
 }
 
+/* Standard 16px root font-size on modern full-width redesigned routes (e.g. /home-v2) */
+html.tx-modern-root {
+  font-size: 16px !important;
+  scroll-behavior: smooth;
+}
+
 html.tx-login-page,
 html.tx-login-page body {
   height: 100%;
@@ -103,8 +109,9 @@ html.tx-login-page body {
     text-decoration: none;
   }
 
-  /* Scoped clean typography & layout reset for modern public marketing pages (e.g. /tech-centre) */
-  .tx-tc-page {
+  /* Scoped clean typography & layout reset for modern public marketing pages (e.g. /tech-centre, /home-v2) */
+  .tx-tc-page,
+  .tx-home-v2 {
     font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 16px;
     line-height: 1.6;
@@ -118,13 +125,18 @@ html.tx-login-page body {
   .tx-tc-page h3,
   .tx-tc-page h4,
   .tx-tc-page h5,
-  .tx-tc-page h6 {
+  .tx-tc-page h6,
+  .tx-home-v2 h1,
+  .tx-home-v2 h2,
+  .tx-home-v2 h3,
+  .tx-home-v2 h4,
+  .tx-home-v2 h5,
+  .tx-home-v2 h6 {
     font-family: 'Outfit', 'Inter', 'Poppins', sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     margin: 0;
     padding: 0;
-    line-height: 1.2;
-    color: var(--secondary);
+    line-height: 1.15;
   }
 
   .tx-tc-page p,
@@ -132,13 +144,25 @@ html.tx-login-page body {
   .tx-tc-page ol,
   .tx-tc-page li,
   .tx-tc-page figure,
-  .tx-tc-page blockquote {
+  .tx-tc-page blockquote,
+  .tx-home-v2 p,
+  .tx-home-v2 ul,
+  .tx-home-v2 ol,
+  .tx-home-v2 li,
+  .tx-home-v2 figure,
+  .tx-home-v2 blockquote {
     margin: 0;
     padding: 0;
   }
 
-  .tx-tc-page a {
+  .tx-tc-page a,
+  .tx-home-v2 a {
     text-decoration: none;
+  }
+
+  .tx-home-v2 blockquote::before,
+  .tx-home-v2 blockquote::after {
+    content: none !important;
   }
 }
 

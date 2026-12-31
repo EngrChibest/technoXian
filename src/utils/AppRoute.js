@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
 import Home from '../views/Home';
+import HomePreview from '../views/HomePreview';
 import About from '../views/About';
 import RoboClub from '../views/RoboClub';
 import RoboCup from '../views/RobotCompetition';
@@ -36,14 +37,19 @@ const RouteChromeManager = () => {
     pathname.startsWith('/auth') ||
     pathname.startsWith('/dashboard');
 
+  const isModernFullWidth =
+    pathname === '/home-v2' || pathname === '/home-preview';
+
   useEffect(() => {
     document.documentElement.classList.toggle('tx-portal-root', isPortalOrAuth);
+    document.documentElement.classList.toggle('tx-modern-root', isModernFullWidth);
     return () => {
       document.documentElement.classList.remove('tx-portal-root');
+      document.documentElement.classList.remove('tx-modern-root');
     };
-  }, [isPortalOrAuth]);
+  }, [isPortalOrAuth, isModernFullWidth]);
 
-  if (isPortalOrAuth) {
+  if (isPortalOrAuth || isModernFullWidth) {
     return null;
   }
   return <PopUpModal />;
@@ -56,6 +62,8 @@ const AppRoute = () => {
       <RouteChromeManager />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/home-v2" element={<HomePreview />} />
+        <Route path="/home-preview" element={<HomePreview />} />
         <Route path="/about" element={<About />} />
         <Route path="/tech-centre" element={<TechCentre />} />
         <Route path="/school-tech-centres" element={<TechCentre />} />
