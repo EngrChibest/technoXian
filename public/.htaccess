@@ -19,6 +19,10 @@ Options -Indexes
   # Do not rewrite PHP API routes
   RewriteRule ^api/ - [L]
 
+  # Return a real 404 for missing static assets instead of serving index.html (prevents MIME/blank-page errors)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^assets/ - [R=404,L]
+
   # Serve existing files, directories, and index.html directly
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -36,3 +40,26 @@ Options -Indexes
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
+
+# Never cache SPA HTML entry points so browsers always load the latest hashed Vite bundles after deploys
+<FilesMatch "^(index\.html|404\.html)$">
+  <IfModule mod_headers.c>
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </IfModule>
+</FilesMatch>
+
+# Cache content-hashed JS/CSS/font bundles aggressively
+<FilesMatch "\.(js|css|woff2)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </IfModule>
+</FilesMatch>
+
+# Cache media assets for 7 days
+<FilesMatch "\.(png|jpg|jpeg|webp|svg|mp4)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=604800"
+  </IfModule>
+</FilesMatch>

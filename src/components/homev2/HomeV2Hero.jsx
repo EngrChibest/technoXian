@@ -143,6 +143,7 @@ export default function HomeV2Hero() {
               <img
                 src={techCentreHeroImg}
                 alt="Students collaborating on robotics and coding inside a TechnoXian Tech Centre"
+                fetchPriority="high"
                 className="w-full h-[280px] sm:h-[360px] lg:h-[clamp(330px,54vh,500px)] object-cover block"
               />
               <div
