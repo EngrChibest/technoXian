@@ -2,20 +2,27 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Building2, CheckCircle2, Globe2, ShieldCheck, Wallet } from 'lucide-react';
-import { REVENUE_STREAMS, formatNaira } from '../../data/techCentreData';
+import {
+  REVENUE_STREAMS,
+  formatMillions,
+  formatNaira,
+  getHubSplitForStudents,
+} from '../../data/techCentreData';
 
 const TIER_PRESETS = [
-  { students: 25, label: '25 Students', tag: 'Minimum Cohort' },
-  { students: 40, label: '40 Students', tag: 'Target Cohort' },
-  { students: 60, label: '60 Students', tag: 'Scale Cohort' },
+  { students: 25, label: '25 · 75/25' },
+  { students: 40, label: '40 · 70/30' },
+  { students: 60, label: '60 · 60/40' },
 ];
 
 export default function HomeV2TechCentreTeaser() {
   const [students, setStudents] = useState(40);
   const fee = 35000;
+  const tier = getHubSplitForStudents(students);
   const grossMonthly = students * fee;
-  const schoolMonthly = grossMonthly * 0.25;
-  const schoolAnnual = schoolMonthly * 12;
+  const schoolMonthly = grossMonthly * (tier.schoolPct / 100);
+  const schoolAnnualLow = schoolMonthly * 10;
+  const schoolAnnualHigh = schoolMonthly * 12;
 
   return (
     <section
@@ -43,28 +50,28 @@ export default function HomeV2TechCentreTeaser() {
                 Activate unused classrooms after school, on Saturdays, and during holidays with
                 Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for learners aged{' '}
                 <strong>7+</strong>—with zero upfront capital on our{' '}
-                <strong>Hub Model (75/25 split)</strong> or full ownership on our{' '}
-                <strong>Franchise Model (₦1,000,000 setup)</strong>.
+                <strong>tiered Hub Model (25%–40% school share)</strong> or full ownership on our{' '}
+                <strong>Franchise Model (₦1M setup · 15% royalty)</strong>.
               </p>
             </div>
 
             {/* Interactive Live Hub Revenue Previewer */}
             <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 sm:p-6 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[#0B1220] font-extrabold text-[14px]">
-                  <Wallet size={17} className="text-[#00A859]" />
-                  <span>Hub Model School Earnings Preview (₦35,000 / student)</span>
+                  <Wallet size={17} className="text-[#00A859] shrink-0" />
+                  <span>Tiered Hub Earnings Preview (₦35,000 / student)</span>
                 </div>
-                <div className="inline-flex gap-1.5 p-1 rounded-xl bg-white border border-slate-200">
-                  {TIER_PRESETS.map((tier) => {
-                    const active = students === tier.students;
+                <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white border border-slate-200 self-start">
+                  {TIER_PRESETS.map((preset) => {
+                    const active = students === preset.students;
                     return (
                       <button
-                        key={tier.students}
-                        id={`hv2-tc-tier-${tier.students}`}
+                        key={preset.students}
+                        id={`hv2-tc-tier-${preset.students}`}
                         type="button"
-                        onClick={() => setStudents(tier.students)}
-                        className={`relative px-3 py-1.5 rounded-lg text-[12px] font-bold transition-colors cursor-pointer ${
+                        onClick={() => setStudents(preset.students)}
+                        className={`relative px-3 py-1.5 rounded-lg text-[12px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
                           active ? 'text-white' : 'text-slate-600 hover:text-[#0B1220]'
                         }`}
                       >
@@ -75,7 +82,7 @@ export default function HomeV2TechCentreTeaser() {
                             className="absolute inset-0 rounded-lg bg-[#00A859]"
                           />
                         )}
-                        <span className="relative z-10">{tier.label}</span>
+                        <span className="relative z-10">{preset.label}</span>
                       </button>
                     );
                   })}
@@ -101,7 +108,7 @@ export default function HomeV2TechCentreTeaser() {
                   </div>
                   <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#00A859]/30">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#007A41]">
-                      School Share (25%)
+                      School Share ({tier.schoolPct}%)
                     </p>
                     <p className="text-[22px] font-extrabold text-[#007A41] mt-1">
                       {formatNaira(schoolMonthly)}
@@ -110,10 +117,10 @@ export default function HomeV2TechCentreTeaser() {
                   </div>
                   <div className="p-4 rounded-xl bg-[#0B1220] text-white">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      12-Month Potential
+                      Annual (10–12 Mos)
                     </p>
-                    <p className="text-[22px] font-extrabold text-[#14C870] mt-1">
-                      {formatNaira(schoolAnnual)}
+                    <p className="text-[20px] font-extrabold text-[#14C870] mt-1">
+                      {formatMillions(schoolAnnualLow)} – {formatMillions(schoolAnnualHigh)}
                     </p>
                   </div>
                 </motion.div>
@@ -134,7 +141,7 @@ export default function HomeV2TechCentreTeaser() {
                 to="/tech-centre-form"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B1220] font-bold text-[14px] transition-colors"
               >
-                Book 20-Min Walkthrough
+                Book Walkthrough &amp; Free Demo Day
               </Link>
             </div>
           </motion.div>
@@ -161,13 +168,12 @@ export default function HomeV2TechCentreTeaser() {
                 </div>
 
                 <h3 className="text-[24px] font-extrabold text-white leading-snug">
-                  Built for Forward-Thinking Schools Across Nigeria
+                  Zero-Risk Launch With Built-In School Safeguards
                 </h3>
 
                 <p className="text-[14px] text-slate-300 leading-relaxed">
-                  Every co-branded centre runs under your school&apos;s official designation
-                  (&ldquo;TechnoXian Tech Centre @ Your School&rdquo;) across four qualifying
-                  revenue streams:
+                  Test demand live with a <strong>Free 1-Day Campus Experience Day</strong> before
+                  launching across four qualifying revenue streams:
                 </p>
 
                 <div className="flex flex-wrap gap-2">
@@ -183,9 +189,9 @@ export default function HomeV2TechCentreTeaser() {
 
                 <ul className="space-y-2.5 pt-3 border-t border-white/10 list-none">
                   {[
-                    '100% Zero-Cash Paystack collections with unique centre codes & automated month-end settlements',
-                    'Background & reference-vetted instructors with strict pickup ID verification',
-                    'Co-branded banners, robotics kits, BYOD + 5 backup laptops & LMS portal access',
+                    'Paystack Split Payments (or 5-day settlement guarantee) + live read-only Proprietor Portal dashboard',
+                    'Vetted instructors with substitute SLA, 7-day swap right, Leave-It-Clean protocol & parent indemnity waivers',
+                    'Free upskilling for 1–2 school ICT teachers + 2 scholarship seats per 40+ cohort & Term Demo Days',
                   ].map((pt) => (
                     <li
                       key={pt}
@@ -201,7 +207,7 @@ export default function HomeV2TechCentreTeaser() {
               <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
                   <ShieldCheck size={15} className="text-[#14C870]" />
-                  12-Month Renewable MOU
+                  15-Student Launch Gate · 12-Mo MOU
                 </span>
                 <Link
                   to="/tech-centre-form"

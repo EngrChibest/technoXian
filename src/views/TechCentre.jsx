@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Award,
   Building2,
   Calendar,
   CheckCircle2,
@@ -10,8 +11,10 @@ import {
   Cpu,
   CreditCard,
   Database,
+  FileCheck2,
   Globe,
   Layers,
+  Mail,
   MapPin,
   Palette,
   Phone,
@@ -19,9 +22,6 @@ import {
   Sparkles,
   Users,
   Wallet,
-  Award,
-  FileCheck2,
-  Mail,
 } from 'lucide-react';
 import LayoutDefault from '../layouts/LayoutDefault';
 import techCentreHeroImg from '../assets/images/section/tech-centre/tech-centre-hero.jpg';
@@ -30,9 +30,13 @@ import {
   GOVERNANCE_PILLARS,
   HUB_HOST_PROVIDES,
   HUB_REVENUE_TIERS,
+  HUB_SPLIT_TIERS,
   HUB_TX_PROVIDES,
+  LAUNCH_STEPS,
   REVENUE_STREAMS,
+  formatMillions,
   formatNaira,
+  getHubSplitForStudents,
 } from '../data/techCentreData';
 
 const TRACK_ICONS = [Code2, Cpu, Palette, Globe, Database, Sparkles];
@@ -40,7 +44,7 @@ const TRACK_ICONS = [Code2, Cpu, Palette, Globe, Database, Sparkles];
 const GOVERNANCE_ICONS = {
   roles: Users,
   cashless: CreditCard,
-  branding: Award,
+  sla: Award,
   safety: ShieldCheck,
   custody: ClipboardCheck,
   terms: FileCheck2,
@@ -64,7 +68,7 @@ export default function TechCentre() {
     }
     metaDesc.setAttribute(
       'content',
-      'Partner with TechnoXian Nigeria to establish a co-branded School Tech Centre on your campus with zero CapEx. Hub Model (75/25 revenue share) and Franchise Model for learners aged 7+.'
+      'Partner with TechnoXian Nigeria to establish a co-branded School Tech Centre on your campus with zero CapEx. Performance-tiered Hub Model (25%–40% school share) and Franchise Model (15% royalty) for learners aged 7+.'
     );
 
     return () => {
@@ -75,19 +79,22 @@ export default function TechCentre() {
     };
   }, []);
 
-  // Financial calculations
+  // Financial calculations (v2.0 tiered Hub Model & 15% Franchise Model)
+  const activeTier = getHubSplitForStudents(students);
   const grossMonthly = students * monthlyFee;
-  const hubSchoolMonthly = grossMonthly * 0.25;
-  const hubSchoolAnnual = hubSchoolMonthly * 12;
-  const hubCoordinatorStipend = hubSchoolMonthly * 0.1;
-  const hubTxMonthly = grossMonthly * 0.75;
+  const hubSchoolMonthly = grossMonthly * (activeTier.schoolPct / 100);
+  const hubSchoolAnnualLow = hubSchoolMonthly * 10;
+  const hubSchoolAnnualHigh = hubSchoolMonthly * 12;
+  const hubCoordinatorStipend = grossMonthly * (activeTier.coordPct / 100);
+  const hubTxMonthly = grossMonthly * (activeTier.txPct / 100);
 
-  // Franchise calculations (School collects 100%, remits 20% royalty + ₦3,000/student/term ≈ ₦1,000/student/month amortized across 3-month term)
-  const franchiseRoyaltyMonthly = grossMonthly * 0.2;
+  // Franchise calculations (School collects 100%, remits 15% royalty + ₦3,000/student/term ≈ ₦1,000/student/month amortized across 3-month term)
+  const franchiseRoyaltyMonthly = grossMonthly * 0.15;
   const franchisePortalPerTerm = students * 3000;
   const franchisePortalMonthlyAvg = franchisePortalPerTerm / 3;
   const franchiseSchoolNetMonthly = grossMonthly - franchiseRoyaltyMonthly - franchisePortalMonthlyAvg;
-  const franchiseSchoolNetAnnual = franchiseSchoolNetMonthly * 12;
+  const franchiseSchoolAnnualLow = franchiseSchoolNetMonthly * 10;
+  const franchiseSchoolAnnualHigh = franchiseSchoolNetMonthly * 12;
 
   return (
     <LayoutDefault>
@@ -118,7 +125,7 @@ export default function TechCentre() {
                     to="/tech-centre-form"
                     className="inline-flex items-center gap-[8px] px-[24px] py-[14px] rounded-[12px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[15px] shadow-sm transition-colors"
                   >
-                    Book a 20-Min Walkthrough
+                    Book 20-Min Walkthrough &amp; Free Demo
                     <ArrowRight size={17} />
                   </Link>
                   <a
@@ -137,8 +144,8 @@ export default function TechCentre() {
                     <p className="text-[12px] font-medium text-[#64748B]">Upfront CapEx (Hub)</p>
                   </div>
                   <div>
-                    <p className="text-[22px] font-extrabold text-[#007A41]">25%</p>
-                    <p className="text-[12px] font-medium text-[#64748B]">Host Gross Share</p>
+                    <p className="text-[22px] font-extrabold text-[#007A41]">25%–40%</p>
+                    <p className="text-[12px] font-medium text-[#64748B]">Tiered School Share</p>
                   </div>
                   <div>
                     <p className="text-[22px] font-extrabold text-[#0F172A]">7+</p>
@@ -166,7 +173,7 @@ export default function TechCentre() {
                           Onboarding Partner Schools Across Nigeria
                         </p>
                         <p className="text-[12px] text-[#CBD5E1]">
-                          Co-Branded Campus Tech Centres · Dedicated Paystack Centre Codes
+                          Start With a Free 1-Day Campus Robotics &amp; AI Experience Day
                         </p>
                       </div>
                     </div>
@@ -223,14 +230,14 @@ export default function TechCentre() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-[16px] mb-[26px]">
                 <div>
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#34D399] mb-[6px]">
-                    Four Qualifying Revenue Streams
+                    Four Qualifying On-Campus Revenue Streams
                   </p>
                   <h3 className="text-[22px] sm:text-[26px] font-extrabold text-white">
                     Turning Underutilized Campus Hours into Year-Round Income
                   </h3>
                 </div>
-                <p className="text-[13px] text-[#CBD5E1] max-w-[360px]">
-                  All four streams contribute to transparent monthly gross revenue settlement under
+                <p className="text-[13px] text-[#CBD5E1] max-w-[380px]">
+                  All four on-campus streams feed into transparent monthly Paystack settlement under
                   your school&apos;s unique centre code.
                 </p>
               </div>
@@ -267,8 +274,8 @@ export default function TechCentre() {
                 Two Structured Models Aligned to Your School&apos;s Preference
               </h2>
               <p className="text-[15px] text-[#475569]">
-                Choose our zero-capital turnkey Hub Model or retain full ownership and direct fee
-                collection through our School Franchise Model.
+                Choose our zero-capital turnkey Hub Model with automatic growth tiers up to 40%, or
+                retain full ownership and direct fee collection through our School Franchise Model.
               </p>
             </div>
 
@@ -282,15 +289,15 @@ export default function TechCentre() {
                         Option A · Recommended
                       </span>
                       <span className="text-[13px] font-bold text-[#007A41]">
-                        Zero Upfront Cost
+                        Zero Upfront Cost · Up to 40% School Share
                       </span>
                     </div>
                     <h3 className="text-[24px] sm:text-[28px] font-extrabold text-[#0F172A]">
-                      The Hub Model (Turnkey Revenue Share)
+                      The Hub Model (Performance-Tiered Revenue Share)
                     </h3>
                     <p className="text-[14px] text-[#475569] mt-[4px]">
-                      Designed for schools seeking a turnkey, revenue-generating partnership with
-                      zero capital outlay.
+                      Turnkey, zero-CapEx partnership that rewards growing campus enrolment with a
+                      higher school share automatically.
                     </p>
                   </div>
 
@@ -359,40 +366,69 @@ export default function TechCentre() {
                     </div>
                   </div>
 
-                  {/* Gross Revenue Share Breakdown */}
-                  <div className="pt-[24px] border-t border-[#E2E8F0]">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[8px] mb-[16px]">
+                  {/* Performance-Tiered Gross Revenue Share Breakdown */}
+                  <div className="pt-[24px] border-t border-[#E2E8F0] space-y-[16px]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[8px]">
                       <h4 className="text-[17px] font-bold text-[#0F172A]">
-                        Gross Revenue Share &amp; Financial Transparency
+                        Performance-Tiered Gross Revenue Share
                       </h4>
                       <span className="text-[12px] font-semibold text-[#64748B]">
-                        Net collectible revenue after deducting only verifiable Paystack transaction fees
+                        Net settled, non-refunded on-campus tuition after verifiable Paystack fees
                       </span>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-[16px]">
-                      <div className="p-[20px] rounded-[14px] bg-[#F8FAFC] border border-[#E2E8F0]">
-                        <div className="flex items-baseline justify-between mb-[6px]">
-                          <p className="text-[15px] font-bold text-[#0F172A]">TechnoXian Nigeria</p>
-                          <span className="text-[24px] font-extrabold text-[#0F172A]">75%</span>
+                    <div className="grid md:grid-cols-3 gap-[14px]">
+                      {HUB_SPLIT_TIERS.map((tier) => (
+                        <div
+                          key={tier.key}
+                          className={`p-[20px] rounded-[14px] border ${
+                            tier.highlight
+                              ? 'bg-[#ECFDF5] border-[#00A859]'
+                              : 'bg-[#F8FAFC] border-[#E2E8F0]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-[8px] mb-[6px]">
+                            <span className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#007A41]">
+                              {tier.label}
+                            </span>
+                            <span className="text-[12px] font-bold text-[#475569]">
+                              {tier.range}
+                            </span>
+                          </div>
+                          <p className="text-[24px] font-extrabold text-[#0F172A] mb-[6px]">
+                            {tier.txPct}% TX /{' '}
+                            <span className="text-[#007A41]">{tier.schoolPct}% School</span>
+                          </p>
+                          <p className="text-[12.5px] text-[#475569] leading-[1.55]">
+                            Host share breakdown: <strong>{tier.schoolNetPct}%</strong> to School
+                            Account + <strong>{tier.coordPct}%</strong> ring-fenced Centre
+                            Coordinator stipend.
+                          </p>
                         </div>
-                        <p className="text-[13.5px] text-[#475569] leading-[1.6]">
-                          Covers all instructor salaries, transport allowances, curriculum,
-                          marketing, quality assurance, printing, certificates, internet data, and
-                          diesel top-ups.
-                        </p>
-                      </div>
+                      ))}
+                    </div>
 
-                      <div className="p-[20px] rounded-[14px] bg-[#ECFDF5] border border-[#A7F3D0]">
-                        <div className="flex items-baseline justify-between mb-[6px]">
-                          <p className="text-[15px] font-bold text-[#064E3B]">Host School</p>
-                          <span className="text-[24px] font-extrabold text-[#007A41]">25%</span>
-                        </div>
-                        <p className="text-[13.5px] text-[#065F46] leading-[1.6]">
-                          Pure passive income for venue, base power, security, and parent access.{' '}
-                          <strong>Recommended:</strong> allocate 10% of the school&apos;s share as a
-                          monthly stipend to the appointed Centre Coordinator.
-                        </p>
+                    <div className="grid md:grid-cols-3 gap-[12px] pt-[6px] text-[13px] text-[#475569]">
+                      <div className="p-[14px] rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0]">
+                        <strong className="text-[#0F172A] block mb-[2px]">
+                          One-Time Starter Pack (₦20,000)
+                        </strong>
+                        100% TechnoXian—covers branded T-shirt, ID badge, portal onboarding &amp;
+                        starter consumables (excluded from tuition split).
+                      </div>
+                      <div className="p-[14px] rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0]">
+                        <strong className="text-[#0F172A] block mb-[2px]">
+                          Capped Weekend Power Support
+                        </strong>
+                        Host School supplies base power; TechnoXian provides a fixed capped monthly
+                        fuel/power allowance (or portable inverter station).
+                      </div>
+                      <div className="p-[14px] rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0]">
+                        <strong className="text-[#0F172A] block mb-[2px]">
+                          Optional Full Laptop Fleet
+                        </strong>
+                        Standard tiers cover BYOD + 5 backup laptops. Full TechnoXian laptop fleets
+                        adjust TechnoXian&apos;s share upward by 10% per tier.
                       </div>
                     </div>
                   </div>
@@ -411,7 +447,7 @@ export default function TechCentre() {
                     </h3>
                     <p className="text-[14px] text-[#475569] mt-[4px]">
                       Designed for schools that prefer to retain 100% of student fees and manage
-                      classes directly with their own staff.
+                      classes directly with their own trained teachers.
                     </p>
                   </div>
 
@@ -428,12 +464,14 @@ export default function TechCentre() {
                 <div className="p-[26px] sm:p-[34px] grid md:grid-cols-3 gap-[20px]">
                   <div className="p-[20px] rounded-[14px] bg-[#F8FAFC] border border-[#E2E8F0]">
                     <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B] mb-[6px]">
-                      One-Time Franchise Fee
+                      One-Time Setup &amp; Licensing Fee
                     </p>
                     <p className="text-[26px] font-extrabold text-[#0F172A] mb-[8px]">₦1,000,000</p>
                     <p className="text-[13.5px] text-[#475569] leading-[1.6]">
-                      Covers centre setup, curriculum licensing, onboarding support, and training
-                      for your school&apos;s designated teachers.
+                      Includes 6-track curriculum license (ages 7+), co-branding starter kit, LMS
+                      setup, onboarding, and training for up to <strong>3 school teachers</strong>.
+                      Hardware kits quoted separately via Abira Automation; replacement teacher
+                      training is ₦120,000/teacher.
                     </p>
                   </div>
 
@@ -442,25 +480,27 @@ export default function TechCentre() {
                       Revenue &amp; Royalty
                     </p>
                     <p className="text-[22px] font-extrabold text-[#0F172A] mb-[8px]">
-                      100% Collected · 20% Royalty
+                      100% Collected · 15% Royalty
                     </p>
                     <p className="text-[13.5px] text-[#475569] leading-[1.6]">
-                      Your school collects 100% of student fees and remits a 20% royalty to
-                      TechnoXian, plus <strong>₦3,000 per student/term</strong> for portal access,
-                      examinations, and official certification.
+                      Your school collects 100% of student fees and remits a{' '}
+                      <strong>15% gross tuition royalty</strong> to TechnoXian, plus{' '}
+                      <strong>₦3,000 per student/term</strong> for mandatory active Learning Portal
+                      seats, CBT assessments, and official certification.
                     </p>
                   </div>
 
                   <div className="p-[20px] rounded-[14px] bg-[#F8FAFC] border border-[#E2E8F0]">
                     <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B] mb-[6px]">
-                      Quality Control
+                      Quality Control &amp; Auditing
                     </p>
                     <p className="text-[22px] font-extrabold text-[#0F172A] mb-[8px]">
-                      Annual Audits &amp; Syllabus
+                      Portal Seats &amp; Annual Audits
                     </p>
                     <p className="text-[13.5px] text-[#475569] leading-[1.6]">
-                      TechnoXian continuously oversees syllabus updates, standardized examinations,
-                      certification issuance, and annual quality audits.
+                      TechnoXian continuously oversees syllabus updates, portal-verified enrolment
+                      counts, standardized examinations, official certificates, and annual quality
+                      audits.
                     </p>
                   </div>
                 </div>
@@ -478,11 +518,12 @@ export default function TechCentre() {
                   Projected Monthly &amp; Annual Earnings
                 </p>
                 <h2 className="text-[28px] sm:text-[34px] font-extrabold text-[#0F172A] mb-[10px]">
-                  School Revenue Calculator &amp; Hub Model Illustration
+                  School Revenue Calculator &amp; Tiered Hub Illustration
                 </h2>
                 <p className="text-[15px] text-[#475569]">
-                  Model your school&apos;s projected earnings based on student enrolment and monthly
-                  fee (excluding minor Paystack transaction charges).
+                  Model your school&apos;s earnings across our Launch (75/25), Target (70/30), and
+                  Scale (60/40) tiers—excluding minor Paystack charges and the one-time ₦20,000
+                  starter pack fee.
                 </p>
               </div>
 
@@ -504,7 +545,7 @@ export default function TechCentre() {
                       : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
-                  Hub Model (25% Share)
+                  Hub Model (25%–40%)
                 </button>
                 <button
                   id="tc-calc-tab-franchise"
@@ -518,7 +559,7 @@ export default function TechCentre() {
                       : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
-                  Franchise Model
+                  Franchise (15% Royalty)
                 </button>
               </div>
             </div>
@@ -537,12 +578,17 @@ export default function TechCentre() {
                       </label>
                       <span className="text-[18px] font-extrabold text-[#007A41]">
                         {students} students
+                        {calcModel === 'hub' && (
+                          <span className="ml-[8px] text-[12px] font-bold px-[8px] py-[2px] rounded-[6px] bg-[#ECFDF5] text-[#007A41]">
+                            {activeTier.txPct}/{activeTier.schoolPct} · {activeTier.label}
+                          </span>
+                        )}
                       </span>
                     </div>
                     <input
                       id="tc-students-slider"
                       type="range"
-                      min={25}
+                      min={15}
                       max={100}
                       step={5}
                       value={students}
@@ -551,9 +597,9 @@ export default function TechCentre() {
                     />
                     <div className="flex flex-wrap gap-[8px] mt-[10px]">
                       {[
-                        { count: 25, label: '25 Minimum' },
-                        { count: 40, label: '40 Target' },
-                        { count: 60, label: '60 Scale' },
+                        { count: 25, label: '25 Launch (75/25)' },
+                        { count: 40, label: '40 Target (70/30)' },
+                        { count: 60, label: '60 Scale (60/40)' },
                         { count: 80, label: '80 Multi-Hall' },
                       ].map((preset) => (
                         <button
@@ -561,7 +607,7 @@ export default function TechCentre() {
                           id={`tc-preset-${preset.count}`}
                           type="button"
                           onClick={() => setStudents(preset.count)}
-                          className={`px-[12px] py-[6px] rounded-[8px] text-[12px] font-bold border transition-colors cursor-pointer ${
+                          className={`px-[11px] py-[6px] rounded-[8px] text-[12px] font-bold border transition-colors cursor-pointer ${
                             students === preset.count
                               ? 'bg-[#0F172A] text-white border-[#0F172A]'
                               : 'bg-white text-[#475569] border-[#CBD5E1] hover:border-[#00A859]'
@@ -579,7 +625,7 @@ export default function TechCentre() {
                         htmlFor="tc-fee-slider"
                         className="text-[14px] font-bold text-[#0F172A]"
                       >
-                        Average Monthly Fee / Student
+                        Blended Monthly Tuition / Student
                       </label>
                       <span className="text-[16px] font-extrabold text-[#0F172A]">
                         {formatNaira(monthlyFee)}
@@ -596,7 +642,8 @@ export default function TechCentre() {
                       className="w-full accent-[#00A859] cursor-pointer"
                     />
                     <p className="text-[12px] text-[#64748B] mt-[6px]">
-                      Conservative proposal benchmark: <strong>₦35,000</strong> per student / month.
+                      Benchmark: <strong>₦35,000</strong>/mo (schools may offer ₦25k–₦30k preferred
+                      rate to internal pupils while external community learners pay ₦35k).
                     </p>
                   </div>
                 </div>
@@ -618,35 +665,37 @@ export default function TechCentre() {
                   <div className="p-[20px] rounded-[14px] bg-[#ECFDF5] border border-[#A7F3D0]">
                     <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#065F46] mb-[6px]">
                       {calcModel === 'hub'
-                        ? 'Host School Monthly Share (25%)'
-                        : 'School Net Monthly (After 20% Royalty & Portal)'}
+                        ? `Host School Monthly Share (${activeTier.schoolPct}%)`
+                        : 'School Net Monthly (After 15% Royalty & Portal)'}
                     </p>
                     <p className="text-[28px] font-extrabold text-[#007A41]">
                       {formatNaira(calcModel === 'hub' ? hubSchoolMonthly : franchiseSchoolNetMonthly)}
                     </p>
                     <p className="text-[12px] text-[#065F46] mt-[4px]">
                       {calcModel === 'hub'
-                        ? `Incl. ~${formatNaira(hubCoordinatorStipend)}/mo recommended Coordinator stipend (10%)`
+                        ? `Incl. ${formatNaira(hubCoordinatorStipend)}/mo ring-fenced Coordinator stipend (${activeTier.coordPct}%)`
                         : 'Before internal teacher salaries & one-time ₦1M setup fee'}
                     </p>
                   </div>
 
                   <div className="p-[20px] rounded-[14px] bg-[#0F172A] text-white">
                     <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#94A3B8] mb-[6px]">
-                      12-Month Projected School Revenue
+                      Conservative Annual Potential (10–12 Mos)
                     </p>
-                    <p className="text-[28px] font-extrabold text-[#34D399]">
-                      {formatNaira(calcModel === 'hub' ? hubSchoolAnnual : franchiseSchoolNetAnnual)}
+                    <p className="text-[26px] font-extrabold text-[#34D399]">
+                      {calcModel === 'hub'
+                        ? `${formatMillions(hubSchoolAnnualLow)} – ${formatMillions(hubSchoolAnnualHigh)}`
+                        : `${formatMillions(franchiseSchoolAnnualLow)} – ${formatMillions(franchiseSchoolAnnualHigh)}`}
                     </p>
                     <p className="text-[12px] text-[#CBD5E1] mt-[4px]">
-                      Across after-school clubs, Saturday &amp; holiday bootcamps
+                      Across term clubs, Saturday &amp; holiday bootcamps
                     </p>
                   </div>
 
                   <div className="p-[20px] rounded-[14px] bg-white border border-[#E2E8F0]">
                     <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B] mb-[6px]">
                       {calcModel === 'hub'
-                        ? 'TechnoXian Operational Share (75%)'
+                        ? `TechnoXian Operational Share (${activeTier.txPct}%)`
                         : 'TechnoXian Royalty + Portal Fee'}
                     </p>
                     <p className="text-[28px] font-extrabold text-[#0F172A]">
@@ -658,8 +707,8 @@ export default function TechCentre() {
                     </p>
                     <p className="text-[12px] text-[#64748B] mt-[4px]">
                       {calcModel === 'hub'
-                        ? 'Covers payroll, kits, marketing, data, diesel & QA'
-                        : `20% royalty (${formatNaira(franchiseRoyaltyMonthly)}/mo) + ${formatNaira(franchisePortalPerTerm)}/term portal`}
+                        ? 'Covers payroll, kits, marketing, data, capped power & QA'
+                        : `15% royalty (${formatNaira(franchiseRoyaltyMonthly)}/mo) + ${formatNaira(franchisePortalPerTerm)}/term portal`}
                     </p>
                   </div>
                 </div>
@@ -673,7 +722,7 @@ export default function TechCentre() {
                   Hub Model Reference Table (At ₦35,000 / student / month)
                 </h3>
                 <span className="text-[12px] font-semibold text-[#64748B]">
-                  Zero CapEx · Excludes minor Paystack transaction charges
+                  Zero CapEx · Tiered 75/25 → 70/30 → 60/40 · Excludes minor Paystack fees
                 </span>
               </div>
 
@@ -681,38 +730,42 @@ export default function TechCentre() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-white border-b border-[#E2E8F0] text-[12px] font-bold uppercase tracking-[0.06em] text-[#64748B]">
-                      <th className="px-[24px] py-[14px]">Enrolment Tier</th>
-                      <th className="px-[24px] py-[14px]">Gross Monthly Revenue</th>
-                      <th className="px-[24px] py-[14px]">Host School Share (25%)</th>
-                      <th className="px-[24px] py-[14px]">TechnoXian Share (75%)</th>
-                      <th className="px-[24px] py-[14px]">12-Month School Potential</th>
+                      <th className="px-[20px] py-[14px]">Enrolment Tier</th>
+                      <th className="px-[20px] py-[14px]">Split</th>
+                      <th className="px-[20px] py-[14px]">Gross Monthly</th>
+                      <th className="px-[20px] py-[14px]">Host School Monthly</th>
+                      <th className="px-[20px] py-[14px]">TechnoXian Monthly</th>
+                      <th className="px-[20px] py-[14px]">Annual School (10–12 Mos)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E8F0] text-[14px]">
                     {HUB_REVENUE_TIERS.map((row) => {
+                      const split = getHubSplitForStudents(row.students);
                       const gross = row.students * row.fee;
-                      const school = gross * 0.25;
-                      const tx = gross * 0.75;
-                      const annualSchool = school * 12;
+                      const school = gross * (split.schoolPct / 100);
+                      const tx = gross * (split.txPct / 100);
                       return (
                         <tr
                           key={row.tier}
                           className={row.highlight ? 'bg-[#ECFDF5]/70' : 'hover:bg-[#F8FAFC]'}
                         >
-                          <td className="px-[24px] py-[16px] font-bold text-[#0F172A]">
+                          <td className="px-[20px] py-[16px] font-bold text-[#0F172A]">
                             {row.tier}
                           </td>
-                          <td className="px-[24px] py-[16px] font-semibold text-[#334155]">
+                          <td className="px-[20px] py-[16px] font-bold text-[#007A41]">
+                            {split.txPct} / {split.schoolPct}
+                          </td>
+                          <td className="px-[20px] py-[16px] font-semibold text-[#334155]">
                             {formatNaira(gross)}
                           </td>
-                          <td className="px-[24px] py-[16px] font-extrabold text-[#007A41]">
-                            {formatNaira(school)} / month
+                          <td className="px-[20px] py-[16px] font-extrabold text-[#007A41]">
+                            {formatNaira(school)} / mo
                           </td>
-                          <td className="px-[24px] py-[16px] font-semibold text-[#334155]">
-                            {formatNaira(tx)} / month
+                          <td className="px-[20px] py-[16px] font-semibold text-[#334155]">
+                            {formatNaira(tx)} / mo
                           </td>
-                          <td className="px-[24px] py-[16px] font-bold text-[#0F172A]">
-                            {formatNaira(annualSchool)} / year
+                          <td className="px-[20px] py-[16px] font-bold text-[#0F172A]">
+                            {formatMillions(school * 10)} – {formatMillions(school * 12)} / yr
                           </td>
                         </tr>
                       );
@@ -724,29 +777,30 @@ export default function TechCentre() {
               <div className="px-[24px] py-[16px] bg-[#ECFDF5] border-t border-[#D1FAE5] flex items-center gap-[12px]">
                 <Wallet size={20} className="text-[#007A41] shrink-0" />
                 <p className="text-[14px] text-[#065F46]">
-                  Over a 12-month cycle (clubs + holiday bootcamps), a steady cohort of{' '}
-                  <strong>40 students</strong> can generate over{' '}
-                  <strong>₦4.2 million annually</strong> in additional, zero-CapEx revenue for your
-                  school.
+                  At <strong>40 students (Target Tier · 70/30)</strong>, a partner school earns{' '}
+                  <strong>₦4.20M – ₦5.04M annually</strong>—and at{' '}
+                  <strong>60 students (Scale Tier · 60/40)</strong>, up to{' '}
+                  <strong>₦8.40M – ₦10.08M annually</strong> in zero-CapEx revenue.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 5. OPERATING STRUCTURE, GOVERNANCE & STANDARDS */}
+        {/* 5. OPERATING STRUCTURE, GOVERNANCE & MUTUAL SAFEGUARDS */}
         <section className="py-[72px] bg-[#F8FAFC] border-y border-[#E2E8F0]">
           <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
             <div className="max-w-[740px] mb-[40px]">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
-                Built for Institutional Trust
+                Built for Mutual Institutional Trust
               </p>
               <h2 className="text-[28px] sm:text-[34px] font-extrabold text-[#0F172A] mb-[12px]">
-                Operating Structure, Governance &amp; Safeguarding
+                Operating Structure, SLA Guarantees &amp; Safeguarding
               </h2>
               <p className="text-[15px] text-[#475569]">
-                Every TechnoXian School Tech Centre runs on clear operational roles, strict child
-                safeguarding protocols, asset accountability, and 100% cashless Paystack auditing.
+                Every TechnoXian School Tech Centre runs on clear roles, strict child safeguarding,
+                parent indemnity waivers, mutual hardware accountability, and dual-sided Paystack
+                transparency.
               </p>
             </div>
 
@@ -785,51 +839,36 @@ export default function TechCentre() {
           </div>
         </section>
 
-        {/* 6. PARTNER SCHOOL NETWORK */}
+        {/* 6. ZERO-RISK 3-STEP LAUNCH PATH */}
         <section id="partner-spotlight" className="py-[72px] bg-white">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
-            <div className="rounded-[20px] bg-[#F8FAFC] border border-[#E2E8F0] p-[28px] sm:p-[36px] grid lg:grid-cols-12 gap-[28px] items-center">
-              <div className="lg:col-span-8 space-y-[14px]">
-                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41]">
-                  Partner School Network
-                </p>
-                <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#0F172A]">
-                  Onboarding Forward-Thinking Partner Schools Across Nigeria
-                </h2>
-                <p className="text-[15px] text-[#475569] leading-[1.68]">
-                  Every partner campus receives official co-branding (&ldquo;TechnoXian Tech Centre
-                  @ Your School&rdquo;), a dedicated cashless Paystack centre code, robotics kits,
-                  vetted instructors, and Learning Portal access for learners aged 7+.
-                </p>
-                <div className="flex flex-wrap gap-[8px] pt-[4px]">
-                  {['After-School Tech Club', 'Saturday Bootcamps', 'Holiday Tech Bootcamps', 'In-School Tech Club'].map((prog) => (
-                    <span
-                      key={prog}
-                      className="px-[12px] py-[6px] rounded-[8px] bg-white border border-[#CBD5E1] text-[12.5px] font-semibold text-[#334155]"
-                    >
-                      {prog}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px] space-y-[32px]">
+            <div className="max-w-[740px]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
+                Zero-Risk Launch Path
+              </p>
+              <h2 className="text-[28px] sm:text-[34px] font-extrabold text-[#0F172A] mb-[10px]">
+                Test Demand Live on Your Campus Before Launching
+              </h2>
+              <p className="text-[15px] text-[#475569]">
+                We don&apos;t ask schools to commit blind—every partnership begins with a walkthrough
+                and a Free 1-Day Campus Robotics &amp; AI Experience Day for your students and
+                parents.
+              </p>
+            </div>
 
-              <div className="lg:col-span-4 lg:border-l lg:border-[#E2E8F0] lg:pl-[28px] space-y-[14px]">
-                <p className="text-[14px] font-bold text-[#0F172A]">
-                  Ready to bring a Tech Centre to your campus?
-                </p>
-                <p className="text-[13.5px] text-[#475569]">
-                  We are onboarding partner schools across Abuja, Lagos, and nationwide with zero
-                  upfront cost under our Hub Model.
-                </p>
-                <Link
-                  id="tc-partner-spotlight-cta"
-                  to="/tech-centre-form"
-                  className="inline-flex items-center justify-center gap-[8px] w-full px-[20px] py-[13px] rounded-[10px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[14px] transition-colors"
+            <div className="grid md:grid-cols-3 gap-[20px]">
+              {LAUNCH_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="p-[24px] rounded-[18px] bg-[#F8FAFC] border border-[#E2E8F0] space-y-[10px]"
                 >
-                  Partner Your School
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
+                  <span className="text-[28px] font-extrabold text-[#00A859] leading-none block">
+                    {item.step}
+                  </span>
+                  <h3 className="text-[18px] font-extrabold text-[#0F172A]">{item.title}</h3>
+                  <p className="text-[14px] text-[#475569] leading-[1.6]">{item.detail}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -843,12 +882,12 @@ export default function TechCentre() {
                   Next Steps
                 </p>
                 <h2 className="text-[28px] sm:text-[34px] font-extrabold text-white">
-                  Schedule a 20-Minute Facility Walkthrough &amp; Review Meeting
+                  Book a 20-Minute Walkthrough &amp; Free 1-Day Campus Experience Day
                 </h2>
                 <p className="text-[15px] text-[#CBD5E1] max-w-[660px] leading-[1.68]">
-                  Share your school&apos;s campus details and preferred partnership model. Our team
-                  will arrange a brief 20-minute facility walkthrough to review classroom capacity,
-                  co-branding setup, and your launch timeline.
+                  Share your campus details and preferred partnership model. We will arrange a brief
+                  20-minute walkthrough to inspect classrooms and schedule your free live robotics
+                  and AI demo day for students and parents.
                 </p>
                 <div className="flex flex-wrap gap-[20px] pt-[6px] text-[14px] text-[#CBD5E1]">
                   <a
@@ -875,7 +914,7 @@ export default function TechCentre() {
                   className="inline-flex items-center justify-center gap-[8px] px-[24px] py-[15px] rounded-[12px] bg-[#00A859] hover:bg-[#11B96A] text-white font-bold text-[15px] transition-colors"
                 >
                   <Calendar size={18} />
-                  Book Facility Walkthrough
+                  Book Walkthrough &amp; Demo Day
                 </Link>
                 <Link
                   id="tc-bottom-contact-cta"
