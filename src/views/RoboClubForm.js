@@ -1,33 +1,28 @@
-import __txAsset1 from "../../src/assets/images/section/form/roboclub.jpg";
-import { Grid } from "@mui/material";
-import React from "react";
-import Image from "../components/elements/Image";
-import RoboForm from "../components/sections/roboform/RoboForm";
-import LayoutDefault from '../layouts/LayoutDefault';
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React from 'react';
+import ModernFormPageLayout from '../layouts/ModernFormPageLayout';
+import RoboForm from '../components/sections/roboform/RoboForm';
+import roboClubFormImg from '../assets/images/section/form/roboclub.jpg';
 
 export default function RoboClubForm() {
-  React.useEffect(() => {
-    AOS.init({ easing: 'ease-out-back', duration: 1200, once: true });
-  }, []);
-
   return (
-    <LayoutDefault>
-      <div className="container-sm" style={{ paddingBottom: '64px' }} data-aos="fade-up">
-        <Grid container spacing={4} sx={{ mt: { xs: '110px', md: '130px' }, mx: 'auto', alignItems: 'flex-start' }}>
-          <Grid item xs={12} md={5}>
-            <Image
-              src={__txAsset1}
-              alt="TechnoXian RoboClub"
-              style={{ width: '100%', maxHeight: '760px', objectFit: 'cover', borderRadius: '16px' }}
-            />
-          </Grid>
-          <Grid item xs={12} md={7}>
-            <RoboForm />
-          </Grid>
-        </Grid>
-      </div>
-    </LayoutDefault>
+    <ModernFormPageLayout
+      title="Register for TX RoboClub | TechnoXian Nigeria"
+      description="Enroll as an individual learner aged 7+ or register a school, college, or neighborhood TechnoXian RoboClub team in Nigeria."
+      eyebrow="TX RoboClub Registration"
+      heading="Join Nigeria's Hands-On Robotics Builder Network"
+      lead="Register an individual learner aged 7+ for live virtual sessions, or launch a campus/community RoboClub team of 10+ members."
+      backTo="/robotics-club"
+      backLabel="Back to TX RoboClub Overview"
+      image={roboClubFormImg}
+      imageAlt="TechnoXian RoboClub Registration"
+      steps={[
+        'Complete your learner, parent, or school club profile in under 2 minutes.',
+        'Receive onboarding details, Learning Portal access instructions, and schedule options.',
+        'Join live mentor sessions or begin weekly physical coaching with your team.',
+        'Earn verified certificates and prepare for National & WRC challenges.',
+      ]}
+    >
+      <RoboForm />
+    </ModernFormPageLayout>
   );
 }

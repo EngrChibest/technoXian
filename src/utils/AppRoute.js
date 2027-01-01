@@ -24,7 +24,7 @@ import SignUp from '../views/SignUp';
 import StudentDashboard from '../views/StudentDashboard';
 import StaffDashboard from '../views/StaffDashboard';
 import PortalWrapper from '../pages/portal/PortalWrapper';
-import PopUpModal from '../components/sections/popup/PopUpModal';
+import NotFound from '../views/NotFound';
 import ScrollToTop from './ScrollToTop';
 
 const RouteChromeManager = () => {
@@ -37,8 +37,8 @@ const RouteChromeManager = () => {
     pathname.startsWith('/auth') ||
     pathname.startsWith('/dashboard');
 
-  const isModernFullWidth =
-    pathname === '/' || pathname === '/home-v2' || pathname === '/home-preview';
+  const isLegacyHome = pathname === '/home-legacy';
+  const isModernFullWidth = !isPortalOrAuth && !isLegacyHome;
 
   useEffect(() => {
     document.documentElement.classList.toggle('tx-portal-root', isPortalOrAuth);
@@ -49,10 +49,7 @@ const RouteChromeManager = () => {
     };
   }, [isPortalOrAuth, isModernFullWidth]);
 
-  if (isPortalOrAuth || isModernFullWidth) {
-    return null;
-  }
-  return <PopUpModal />;
+  return null;
 };
 
 const AppRoute = () => {
@@ -75,6 +72,7 @@ const AppRoute = () => {
         <Route path="/corporate-club" element={<Corporate />} />
         <Route path="/corporate-form" element={<CorporateForm />} />
         <Route path="/enterpreneurship" element={<Enterpreneurship />} />
+        <Route path="/entrepreneurship" element={<Enterpreneurship />} />
         <Route path="/faqs" element={<FAQs />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/register" element={<Register />} />
@@ -91,6 +89,7 @@ const AppRoute = () => {
         <Route path="/dashboard/staff" element={<StaffDashboard />} />
         <Route path="/portal/:role" element={<PortalWrapper />} />
         <Route path="/portal/:role/:tab" element={<PortalWrapper />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

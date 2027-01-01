@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -25,7 +26,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import LayoutDefault from '../layouts/LayoutDefault';
+import ModernPageLayout from '../layouts/ModernPageLayout';
 import techCentreHeroImg from '../assets/images/section/tech-centre/tech-centre-hero.jpg';
 import {
   CURRICULUM_TRACKS,
@@ -51,58 +52,43 @@ const GOVERNANCE_ICONS = {
 const PACK_ICONS = [TrendingUp, FileText, ShieldCheck];
 
 export default function TechCentre() {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = 'Co-Branded School Tech Centres | TechnoXian Nigeria';
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    const prevDesc = metaDesc ? metaDesc.getAttribute('content') : null;
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Partner with TechnoXian Nigeria to establish a co-branded School Tech Centre on your campus with zero upfront capital. Turnkey Hub Model and Full-Ownership Franchise Model for learners aged 7+.'
-    );
-
-    return () => {
-      document.title = prevTitle;
-      if (metaDesc && prevDesc !== null) {
-        metaDesc.setAttribute('content', prevDesc);
-      }
-    };
-  }, []);
-
   return (
-    <LayoutDefault>
-      <div className="tx-tc-page pt-[96px]">
+    <ModernPageLayout
+      title="Co-Branded School Tech Centres | TechnoXian Nigeria"
+      description="Partner with TechnoXian Nigeria to establish a co-branded School Tech Centre on your campus with zero upfront capital. Turnkey Hub Model and Full-Ownership Franchise Model for learners aged 7+."
+    >
+      <div className="tx-tc-page">
         {/* 1. HERO SECTION */}
-        <section className="relative bg-[#F8FAFC] border-b border-[#E2E8F0]">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px] py-[56px] lg:py-[76px]">
-            <div className="grid lg:grid-cols-12 gap-[40px] items-center">
-              <div className="lg:col-span-6 space-y-[22px]">
-                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41]">
+        <section className="relative bg-gradient-to-b from-[#F2FBF6] via-white to-white border-b border-slate-200/80 overflow-hidden">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <div className="grid lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="lg:col-span-6 space-y-6"
+              >
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#007A41]">
                   TechnoXian Nigeria · School Partnership Programme
                 </p>
 
-                <h1 className="text-[34px] sm:text-[42px] lg:text-[48px] font-extrabold text-[#0F172A] leading-[1.12] tracking-[-0.025em]">
-                  Your School Brings the Space. TechnoXian Brings the Business.
+                <h1 className="text-[36px] sm:text-[44px] lg:text-[52px] font-extrabold text-[#0B1220] leading-[1.08] tracking-[-0.03em]">
+                  Your School Brings the Space.{' '}
+                  <span className="text-[#00A859]">TechnoXian Brings the Business.</span>
                 </h1>
 
-                <p className="text-[16px] sm:text-[17px] text-[#475569] leading-[1.68]">
+                <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.68] max-w-[640px]">
                   Establish a co-branded <strong>TechnoXian Tech Centre</strong> inside your existing
                   campus—bringing hands-on Coding, Robotics, Product Design (UI/UX), Web Development,
                   Data Analysis, and Artificial Intelligence to learners aged <strong>7+</strong>,
                   while unlocking a recurring, zero-CapEx revenue stream.
                 </p>
 
-                <div className="flex flex-wrap gap-[12px] pt-[6px]">
+                <div className="flex flex-wrap gap-3 pt-1">
                   <Link
                     id="tc-hero-partner-cta"
                     to="/tech-centre-form"
-                    className="inline-flex items-center gap-[8px] px-[24px] py-[14px] rounded-[12px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[15px] shadow-sm transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#00A859] hover:bg-[#007A41] text-white font-extrabold text-[14.5px] shadow-sm transition-colors"
                   >
                     Request Proposal &amp; Walkthrough
                     <ArrowRight size={17} />
@@ -110,7 +96,7 @@ export default function TechCentre() {
                   <a
                     id="tc-hero-models-cta"
                     href="#partnership-models"
-                    className="inline-flex items-center gap-[8px] px-[22px] py-[14px] rounded-[12px] bg-white hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1] font-bold text-[15px] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B1220] font-bold text-[14.5px] transition-colors"
                   >
                     Compare Partnership Models
                   </a>
@@ -135,43 +121,49 @@ export default function TechCentre() {
                     <p className="text-[12px] font-medium text-[#64748B]">Cashless Paystack</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="lg:col-span-6">
-                <div className="relative rounded-[20px] overflow-hidden shadow-[0_24px_60px_-24px_rgba(15,23,42,0.28)] border border-[#E2E8F0] bg-white">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.55, delay: 0.08 }}
+                className="lg:col-span-6"
+              >
+                <div className="relative rounded-3xl overflow-hidden shadow-[0_28px_70px_-24px_rgba(11,18,32,0.25)] border border-slate-200 bg-white">
                   <img
                     src={techCentreHeroImg}
                     alt="Students collaborating on robotics and coding inside a co-branded TechnoXian School Tech Centre"
-                    className="w-full h-[320px] sm:h-[400px] object-cover block"
+                    fetchPriority="high"
+                    className="w-full h-[320px] sm:h-[430px] object-cover block"
                   />
-                  <div className="bg-[#0F172A] text-white px-[22px] py-[16px] flex flex-col sm:flex-row sm:items-center justify-between gap-[8px]">
-                    <div className="flex items-center gap-[10px]">
-                      <MapPin size={18} className="text-[#11B96A] shrink-0" />
+                  <div className="bg-[#0B1220] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <MapPin size={18} className="text-[#14C870] shrink-0" />
                       <div>
                         <p className="text-[13px] font-bold text-white leading-tight">
                           Onboarding Partner Schools Across Nigeria
                         </p>
-                        <p className="text-[12px] text-[#CBD5E1]">
+                        <p className="text-[12px] text-slate-300">
                           Start With a Free 1-Day Campus Robotics &amp; AI Experience Day
                         </p>
                       </div>
                     </div>
                     <Link
                       to="/tech-centre-form"
-                      className="text-[12px] font-bold text-[#34D399] hover:text-white whitespace-nowrap"
+                      className="text-[12.5px] font-extrabold text-[#14C870] hover:text-white whitespace-nowrap"
                     >
                       Partner With Us &rarr;
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
         {/* 2. CURRICULUM TRACKS & PROGRAMME STREAMS */}
         <section className="py-[68px] bg-white">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-[740px] mb-[40px]">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
                 World-Class Hands-On Instruction
@@ -244,7 +236,7 @@ export default function TechCentre() {
 
         {/* 3. TWO STRUCTURED PARTNERSHIP MODELS */}
         <section id="partnership-models" className="py-[72px] bg-[#F8FAFC] border-y border-[#E2E8F0]">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-[740px] mb-[40px]">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
                 Flexible Partnership Structures
@@ -451,7 +443,7 @@ export default function TechCentre() {
 
         {/* 4. CUSTOM PROPOSAL & CAMPUS EARNINGS PACK (GATED COMMERCIAL DETAILS) */}
         <section id="custom-proposal" className="py-[72px] bg-white">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="rounded-[24px] bg-[#F4F9F6] border border-[#00A859]/25 p-[28px] sm:p-[40px] space-y-[28px]">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-[20px]">
                 <div className="max-w-[680px]">
@@ -501,7 +493,7 @@ export default function TechCentre() {
 
         {/* 5. OPERATING STRUCTURE, GOVERNANCE & MUTUAL SAFEGUARDS */}
         <section className="py-[72px] bg-[#F8FAFC] border-y border-[#E2E8F0]">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-[740px] mb-[40px]">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
                 Built for Mutual Institutional Trust
@@ -552,7 +544,7 @@ export default function TechCentre() {
 
         {/* 6. ZERO-RISK 3-STEP LAUNCH PATH */}
         <section id="partner-spotlight" className="py-[72px] bg-white">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px] space-y-[32px]">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 space-y-[32px]">
             <div className="max-w-[740px]">
               <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
                 Zero-Risk Launch Path
@@ -586,7 +578,7 @@ export default function TechCentre() {
 
         {/* 7. NEXT STEPS / FACILITY WALKTHROUGH CTA */}
         <section className="py-[64px] bg-[#0F172A] text-white">
-          <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
+          <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-[28px] items-center">
               <div className="lg:col-span-8 space-y-[14px]">
                 <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#34D399]">
@@ -639,6 +631,6 @@ export default function TechCentre() {
           </div>
         </section>
       </div>
-    </LayoutDefault>
+    </ModernPageLayout>
   );
 }

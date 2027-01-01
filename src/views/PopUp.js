@@ -1,33 +1,28 @@
-import __txAsset1 from "../../src/assets/images/section/form/nxr-lab.jpg";
-import { Grid } from "@mui/material";
-import React from "react";
-import Image from "../components/elements/Image";
-import WRCRegistrationForm from "../components/forms/WRCRegistrationForm";
-import LayoutDefault from '../layouts/LayoutDefault';
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React from 'react';
+import ModernFormPageLayout from '../layouts/ModernFormPageLayout';
+import WRCRegistrationForm from '../components/forms/WRCRegistrationForm';
+import wrcFormImg from '../assets/images/section/form/nxr-lab.jpg';
 
 export default function PopUp() {
-  React.useEffect(() => {
-    AOS.init({ easing: 'ease-out-back', duration: 1200, once: true });
-  }, []);
-
   return (
-    <LayoutDefault>
-      <div className="container-sm" style={{ paddingBottom: '64px' }}>
-        <Grid container spacing={4} sx={{ mt: { xs: '110px', md: '130px' }, mx: 'auto', alignItems: 'flex-start' }} data-aos="fade-up">
-          <Grid item xs={12} md={5}>
-            <Image
-              src={__txAsset1}
-              alt="World Robotics Championship"
-              style={{ width: '100%', maxHeight: '760px', objectFit: 'cover', borderRadius: '16px' }}
-            />
-          </Grid>
-          <Grid item xs={12} md={7}>
-            <WRCRegistrationForm />
-          </Grid>
-        </Grid>
-      </div>
-    </LayoutDefault>
+    <ModernFormPageLayout
+      title="World Robotics Championship Registration | TechnoXian Nigeria"
+      description="Register your team's interest for TechnoXian World Robotics Championship (WRC) qualifiers across 10 robotics and innovation arenas."
+      eyebrow="World Robotics Championship"
+      heading="Register Your Team for WRC Qualifiers"
+      lead="Select your competition categories and team profile to receive official arena rulebooks, Nigerian qualifier dates, and build-support options."
+      backTo="/robotics-competition"
+      backLabel="Back to All 10 WRC Arenas"
+      image={wrcFormImg}
+      imageAlt="World Robotics Championship Registration"
+      steps={[
+        'Submit your team, school, or independent builder registration details.',
+        'Receive official category rulebooks and arena dimensions for your chosen events.',
+        'Get notified first when Nigerian National Qualifier slots open.',
+        'Access optional RoboClub build mentorship ahead of competition day.',
+      ]}
+    >
+      <WRCRegistrationForm />
+    </ModernFormPageLayout>
   );
 }

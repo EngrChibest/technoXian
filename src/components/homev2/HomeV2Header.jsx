@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
@@ -31,6 +31,8 @@ const SERVICE_ICONS = {
 
 export default function HomeV2Header() {
   const { user, dashboardPath } = useAuth();
+  const { pathname } = useLocation();
+  const isActive = (path) => pathname === path;
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -181,31 +183,51 @@ export default function HomeV2Header() {
 
           <Link
             to="/tech-centre"
-            className="px-3.5 py-2 rounded-full text-[14px] font-semibold text-slate-700 hover:text-[#0B1220] hover:bg-slate-100 transition-colors"
+            className={`px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors ${
+              isActive('/tech-centre') || isActive('/school-tech-centres')
+                ? 'bg-[#ECFDF5] text-[#007A41]'
+                : 'text-slate-700 hover:text-[#0B1220] hover:bg-slate-100'
+            }`}
           >
             School Tech Centres
           </Link>
-          <a
-            href="#wrc-arenas"
-            className="px-3.5 py-2 rounded-full text-[14px] font-semibold text-slate-700 hover:text-[#0B1220] hover:bg-slate-100 transition-colors"
+          <Link
+            to="/robotics-competition"
+            className={`px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors ${
+              isActive('/robotics-competition')
+                ? 'bg-[#ECFDF5] text-[#007A41]'
+                : 'text-slate-700 hover:text-[#0B1220] hover:bg-slate-100'
+            }`}
           >
             WRC Arenas
-          </a>
-          <a
-            href="#membership-plans"
-            className="px-3.5 py-2 rounded-full text-[14px] font-semibold text-slate-700 hover:text-[#0B1220] hover:bg-slate-100 transition-colors"
+          </Link>
+          <Link
+            to="/robotics-club"
+            className={`px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors ${
+              isActive('/robotics-club')
+                ? 'bg-[#ECFDF5] text-[#007A41]'
+                : 'text-slate-700 hover:text-[#0B1220] hover:bg-slate-100'
+            }`}
           >
-            Plans
-          </a>
+            RoboClub
+          </Link>
           <Link
             to="/about"
-            className="px-3.5 py-2 rounded-full text-[14px] font-semibold text-slate-700 hover:text-[#0B1220] hover:bg-slate-100 transition-colors"
+            className={`px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors ${
+              isActive('/about')
+                ? 'bg-[#ECFDF5] text-[#007A41]'
+                : 'text-slate-700 hover:text-[#0B1220] hover:bg-slate-100'
+            }`}
           >
             About
           </Link>
           <Link
             to="/contact"
-            className="px-3.5 py-2 rounded-full text-[14px] font-semibold text-slate-700 hover:text-[#0B1220] hover:bg-slate-100 transition-colors"
+            className={`px-3.5 py-2 rounded-full text-[14px] font-semibold transition-colors ${
+              isActive('/contact')
+                ? 'bg-[#ECFDF5] text-[#007A41]'
+                : 'text-slate-700 hover:text-[#0B1220] hover:bg-slate-100'
+            }`}
           >
             Contact
           </Link>
@@ -273,20 +295,20 @@ export default function HomeV2Header() {
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
-                <a
-                  href="#wrc-arenas"
+                <Link
+                  to="/robotics-competition"
                   onClick={() => setMobileOpen(false)}
                   className="px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-700 hover:bg-slate-100"
                 >
                   WRC Arenas
-                </a>
-                <a
-                  href="#membership-plans"
+                </Link>
+                <Link
+                  to="/robotics-club"
                   onClick={() => setMobileOpen(false)}
                   className="px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-700 hover:bg-slate-100"
                 >
-                  Plans
-                </a>
+                  RoboClub
+                </Link>
                 <Link
                   to="/about"
                   onClick={() => setMobileOpen(false)}

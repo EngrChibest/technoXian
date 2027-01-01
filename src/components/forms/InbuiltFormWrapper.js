@@ -42,11 +42,12 @@ export default function InbuiltFormWrapper({
 }) {
   return (
     <Paper
-      elevation={3}
+      elevation={0}
       sx={{
-        p: { xs: 2.5, sm: 4 },
-        borderRadius: '16px',
-        borderTop: '5px solid #00A859',
+        p: { xs: 3, sm: 4.5 },
+        borderRadius: '24px',
+        border: '1px solid #E2E8F0',
+        boxShadow: '0 18px 48px -24px rgba(11, 18, 32, 0.14)',
         backgroundColor: '#FFFFFF',
       }}
     >
@@ -54,9 +55,10 @@ export default function InbuiltFormWrapper({
         variant="h4"
         component="h1"
         sx={{
-          fontWeight: 700,
-          color: '#111827',
-          fontSize: { xs: '1.5rem', sm: '1.85rem' },
+          fontWeight: 800,
+          color: '#0B1220',
+          fontSize: { xs: '1.55rem', sm: '1.9rem' },
+          letterSpacing: '-0.02em',
           mb: 1,
         }}
       >
