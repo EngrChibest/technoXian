@@ -84,7 +84,7 @@ export default function HomePreview() {
     }
     metaDesc.setAttribute(
       'content',
-      'TechnoXian Nigeria empowers learners aged 7–17+, schools, universities, and organizations with Co-Branded School Tech Centres, TX RoboClub, NXR Innovation Labs, and the World Robotics Championship.'
+      'TechnoXian Nigeria empowers learners aged 7+, schools, universities, and organizations with Co-Branded School Tech Centres, TX RoboClub, NXR Innovation Labs, and the World Robotics Championship.'
     );
 
     return () => {
@@ -127,7 +127,7 @@ export default function HomePreview() {
         {/* 2. INTERACTIVE FILTERABLE SERVICE EXPLORER BENTO GRID */}
         <HomeV2ServiceExplorer />
 
-        {/* 3. CO-BRANDED SCHOOL TECH CENTRES LIVE REVENUE PREVIEW + JAYPECSTAR SPOTLIGHT */}
+        {/* 3. CO-BRANDED SCHOOL TECH CENTRES LIVE REVENUE PREVIEW */}
         <HomeV2TechCentreTeaser />
 
         {/* 4. INTERACTIVE WORLD ROBOTICS CHAMPIONSHIP ARENAS */}

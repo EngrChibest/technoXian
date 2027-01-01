@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, MapPin, Play, Sparkles, Trophy, X } from 'lucide-react';
+import { ArrowRight, Play, Sparkles, Trophy, X } from 'lucide-react';
 import techCentreHeroImg from '../../assets/images/section/tech-centre/tech-centre-hero.jpg';
 import { QUICK_ROLES, SKILL_MARQUEE } from '../../data/homeV2Data';
 
@@ -12,8 +12,8 @@ export default function HomeV2Hero() {
   const currentRole = QUICK_ROLES.find((r) => r.id === selectedRole) || QUICK_ROLES[0];
 
   return (
-    <section className="relative w-full pt-[78px] bg-gradient-to-b from-[#F2FBF6] via-white to-white overflow-hidden">
-      {/* Subtle organic radial ambiance (no grid overlays) */}
+    <section className="relative w-full pt-[72px] lg:h-screen lg:min-h-[620px] lg:max-h-[960px] flex flex-col justify-between bg-gradient-to-b from-[#F2FBF6] via-white to-white overflow-hidden">
+      {/* Subtle organic radial ambiance */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-[-10%] w-[640px] h-[640px] rounded-full opacity-45 blur-3xl"
@@ -23,39 +23,40 @@ export default function HomeV2Hero() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      {/* Main Split Hero Content — vertically centered inside remaining viewport height */}
+      <div className="relative z-10 flex-1 min-h-0 flex items-center w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-3">
+        <div className="w-full grid lg:grid-cols-12 gap-7 lg:gap-9 xl:gap-12 items-center">
           {/* LEFT: Typography + Instant "I am a..." Role Quick-Launcher */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-6"
+            className="lg:col-span-6 space-y-3.5 xl:space-y-4"
           >
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#007A41]">
+            <p className="text-[11.5px] font-extrabold uppercase tracking-[0.16em] text-[#007A41]">
               TechnoXian Nigeria · AICRA &amp; Abira Automation Partner
             </p>
 
-            <h1 className="text-[38px] sm:text-[50px] xl:text-[58px] font-extrabold text-[#0B1220] leading-[1.08] tracking-[-0.03em]">
+            <h1 className="text-[34px] sm:text-[42px] lg:text-[clamp(36px,3.6vw,54px)] font-extrabold text-[#0B1220] leading-[1.06] tracking-[-0.03em]">
               Where Young Builders Master{' '}
               <span className="text-[#00A859]">Robotics, Coding &amp; AI.</span>
             </h1>
 
-            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7] max-w-[590px]">
-              From zero-CapEx Co-Branded School Tech Centres and TX RoboClubs to AICRA-certified
-              NXR Laboratories and the World Robotics Championship—find the exact programme built
-              for you in seconds.
+            <p className="text-[14.5px] xl:text-[16px] text-slate-600 leading-[1.6] max-w-[610px]">
+              From zero-CapEx Co-Branded School Tech Centres and TX RoboClubs for learners aged{' '}
+              <strong className="text-[#0B1220]">7+</strong> to AICRA-certified NXR Laboratories and
+              the World Robotics Championship—find the exact programme built for you in seconds.
             </p>
 
             {/* Interactive Quick-Access Role Launcher */}
-            <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_40px_-20px_rgba(11,18,32,0.16)] p-4 sm:p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                <span className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
+            <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_40px_-20px_rgba(11,18,32,0.16)] p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
                   Quick Access · I am a:
                 </span>
                 <a
                   href="#services"
-                  className="text-[12.5px] font-bold text-[#007A41] hover:text-[#00A859] whitespace-nowrap"
+                  className="text-[12px] font-bold text-[#007A41] hover:text-[#00A859] whitespace-nowrap"
                 >
                   Browse all 6 services &darr;
                 </a>
@@ -77,7 +78,7 @@ export default function HomeV2Hero() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedRole(role.id)}
-                      className={`relative px-3.5 py-2 rounded-full text-[13px] font-bold transition-colors cursor-pointer ${
+                      className={`relative px-3 py-1.5 rounded-full text-[12.5px] font-bold transition-colors cursor-pointer ${
                         active ? 'text-white' : 'text-slate-600 hover:text-[#0B1220] bg-slate-100/80'
                       }`}
                     >
@@ -95,7 +96,7 @@ export default function HomeV2Hero() {
               </div>
 
               {/* Crossfading Tailored Action Bar */}
-              <div className="pt-2 border-t border-slate-100 min-h-[104px] flex flex-col justify-between">
+              <div className="pt-2 border-t border-slate-100 min-h-[76px] flex flex-col justify-between">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentRole.id}
@@ -103,24 +104,24 @@ export default function HomeV2Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.18 }}
-                    className="space-y-3.5"
+                    className="space-y-2.5"
                   >
-                    <p className="text-[14px] text-slate-700 font-medium leading-relaxed">
+                    <p className="text-[13.5px] text-slate-700 font-medium leading-snug">
                       {currentRole.blurb}
                     </p>
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Link
                         id={`hv2-role-primary-${currentRole.id}`}
                         to={currentRole.primary.to}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[13.5px] transition-colors shadow-sm"
+                        className="inline-flex items-center gap-2 px-4.5 py-2 rounded-full bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[13px] transition-colors shadow-sm"
                       >
                         <span>{currentRole.primary.label}</span>
-                        <ArrowRight size={15} />
+                        <ArrowRight size={14} />
                       </Link>
                       <Link
                         id={`hv2-role-secondary-${currentRole.id}`}
                         to={currentRole.secondary.to}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B1220] font-bold text-[13.5px] transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B1220] font-bold text-[13px] transition-colors"
                       >
                         {currentRole.secondary.label}
                       </Link>
@@ -131,9 +132,9 @@ export default function HomeV2Hero() {
             </div>
           </motion.div>
 
-          {/* RIGHT: Kinetic Multi-Layer Robotics Visual Stage */}
+          {/* RIGHT: Clean Kinetic Robotics Visual Stage (viewport-proportioned on desktop) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 relative"
@@ -141,38 +142,16 @@ export default function HomeV2Hero() {
             <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-[0_28px_70px_-24px_rgba(11,18,32,0.25)] bg-[#0B1220]">
               <img
                 src={techCentreHeroImg}
-                alt="Nigerian students collaborating on robotics and coding inside a TechnoXian School Tech Centre"
-                className="w-full h-[360px] sm:h-[460px] lg:h-[520px] object-cover block"
+                alt="Students collaborating on robotics and coding inside a TechnoXian Tech Centre"
+                className="w-full h-[280px] sm:h-[360px] lg:h-[clamp(330px,54vh,500px)] object-cover block"
               />
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    'linear-gradient(180deg, rgba(11,18,32,0.08) 0%, rgba(11,18,32,0.18) 55%, rgba(11,18,32,0.78) 100%)',
+                    'linear-gradient(180deg, rgba(11,18,32,0.06) 0%, rgba(11,18,32,0.16) 58%, rgba(11,18,32,0.78) 100%)',
                 }}
               />
-
-              {/* Top-Right Floating Partner Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: -12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35, duration: 0.45 }}
-                className="absolute top-4 right-4 sm:top-5 sm:right-5 bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3.5 shadow-lg border border-white max-w-[285px]"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#007A41] flex items-center justify-center shrink-0">
-                    <MapPin size={17} />
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#007A41] leading-none">
-                      Flagship Tech Centre
-                    </p>
-                    <p className="text-[13.5px] font-extrabold text-[#0B1220] leading-normal">
-                      Jaypecstar Academy, Lugbe
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
 
               {/* Bottom Bar inside Stage: Watch Film + WRC Reach */}
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -180,22 +159,22 @@ export default function HomeV2Hero() {
                   id="hv2-hero-play-video"
                   type="button"
                   onClick={() => setVideoOpen(true)}
-                  className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/95 hover:bg-white text-[#0B1220] shadow-lg transition-transform hover:scale-[1.02] cursor-pointer self-start"
+                  className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/95 hover:bg-white text-[#0B1220] shadow-lg transition-transform hover:scale-[1.02] cursor-pointer self-start"
                 >
-                  <span className="w-9 h-9 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0">
-                    <Play size={15} className="fill-current ml-0.5" />
+                  <span className="w-8 h-8 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0">
+                    <Play size={14} className="fill-current ml-0.5" />
                   </span>
                   <div className="text-left pr-1">
-                    <p className="text-[13px] font-extrabold leading-tight">Watch WRC Film</p>
-                    <p className="text-[11.5px] text-slate-600 leading-tight">
+                    <p className="text-[12.5px] font-extrabold leading-tight">Watch WRC Film</p>
+                    <p className="text-[11px] text-slate-600 leading-tight">
                       Global robotics in action
                     </p>
                   </div>
                 </button>
 
-                <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0B1220]/85 backdrop-blur-md border border-white/15 text-white self-start sm:self-auto">
-                  <Trophy size={16} className="text-[#14C870] shrink-0" />
-                  <span className="text-[12.5px] font-bold">7,000+ Teams · 60+ Countries</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#0B1220]/85 backdrop-blur-md border border-white/15 text-white self-start sm:self-auto">
+                  <Trophy size={15} className="text-[#14C870] shrink-0" />
+                  <span className="text-[12px] font-bold">7,000+ Teams · 60+ Countries</span>
                 </div>
               </div>
             </div>
@@ -203,13 +182,13 @@ export default function HomeV2Hero() {
         </div>
       </div>
 
-      {/* Infinite Smooth Tech-Track Marquee */}
-      <div className="w-full bg-[#0B1220] border-y border-white/10 py-3.5 overflow-hidden">
+      {/* Bottom Pinned Scrolling Courses Marquee — anchored to bottom edge of desktop 100vh viewport */}
+      <div className="relative z-10 shrink-0 w-full bg-[#0B1220] border-t border-white/10 py-3 overflow-hidden">
         <div className="tx-marquee-track">
           {[...SKILL_MARQUEE, ...SKILL_MARQUEE].map((skill, idx) => (
             <div
               key={`${skill}-${idx}`}
-              className="inline-flex items-center gap-3 px-6 text-[13px] font-bold uppercase tracking-[0.12em] text-slate-200 whitespace-nowrap"
+              className="inline-flex items-center gap-3 px-6 text-[12.5px] font-bold uppercase tracking-[0.12em] text-slate-200 whitespace-nowrap"
             >
               <Sparkles size={13} className="text-[#14C870] shrink-0" />
               <span>{skill}</span>

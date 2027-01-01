@@ -136,7 +136,7 @@ export default function TechCentrePartnershipForm() {
             id="tc-form-school-name"
             label="School / Institution Name"
             name="schoolName"
-            placeholder="e.g. Jaypecstar Academy"
+            placeholder="e.g. Greenfield International Academy"
             value={formData.schoolName}
             onChange={handleChange}
             error={Boolean(errors.schoolName)}

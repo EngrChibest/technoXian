@@ -106,7 +106,7 @@ export default [
         id: 11,
         panelNo: 'panel11',
         title: 'How does the Co-Branded School Tech Centre Hub Model work?',
-        description: <Typography>Under our recommended <strong>Hub Model (Zero Upfront Cost)</strong>, your school provides 1–3 classrooms or a hall (min. 25-student capacity), base power, furniture, lockable storage, and campus security, while TechnoXian Nigeria brings the robotics kits, backup laptops, vetted instructors, curriculum (Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for ages 7–17), marketing, portal, and cashless Paystack billing.
+        description: <Typography>Under our recommended <strong>Hub Model (Zero Upfront Cost)</strong>, your school provides 1–3 classrooms or a hall (min. 25-student capacity), base power, furniture, lockable storage, and campus security, while TechnoXian Nigeria brings the robotics kits, backup laptops, vetted instructors, curriculum (Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for learners aged 7+), marketing, portal, and cashless Paystack billing.
             <br/><br/>
             Net collectible gross revenue is shared transparently: <strong>75% TechnoXian Nigeria</strong> (covering all operating costs) and <strong>25% Host School</strong> as pure recurring passive income.{' '}
             <Link to='/tech-centre'><span style={{color: '#00A859', fontWeight: 600}}>Explore School Tech Centres</span></Link>.
@@ -126,7 +126,7 @@ export default [
         id: 13,
         panelNo: 'panel13',
         title: 'How does TechnoXian ensure financial transparency and child safety at partner school Tech Centres?',
-        description: <Typography>Every TechnoXian Tech Centre operates a strict <strong>Zero-Cash Policy</strong>—all registrations and renewals are processed through a dedicated Paystack link tagged with your school&apos;s unique centre code (for example, <code>TECH-JAYPECSTAR-01</code>), with automated month-end summaries and settlements.
+        description: <Typography>Every TechnoXian Tech Centre operates a strict <strong>Zero-Cash Policy</strong>—all registrations and renewals are processed through a dedicated Paystack link tagged with your school&apos;s unique centre code (for example, <code>TECH-SCHOOL-01</code>), with automated month-end summaries and settlements.
             <br/><br/>
             For child safeguarding, all TechnoXian instructors undergo background and reference checks prior to deployment, and weekend/holiday bootcamps enforce strict check-in/check-out registers with parent/guardian ID verification at pickup.
         </Typography>

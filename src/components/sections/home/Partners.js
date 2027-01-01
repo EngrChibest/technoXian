@@ -6,9 +6,8 @@ import __txAsset5 from "./../../../assets/images/section/home/AICRA.png";
 import { Container, Grid } from "@mui/material";
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, MapPin } from "lucide-react";
+import { ArrowRight, Building2 } from "lucide-react";
 import Image from "../../elements/Image";
-import { PARTNER_TECH_CENTRES } from "../../../data/techCentreData";
 
 export default function Partners (){
     return (
@@ -53,59 +52,41 @@ export default function Partners (){
                     </Grid>
                 </Grid>
 
-                {/* Co-Branded Partner School Tech Centres Spotlight */}
+                {/* Co-Branded Partner School Tech Centres Banner */}
                 <div className="tx-tc-page !bg-transparent pb-[48px]">
                     <div className="rounded-[18px] bg-white border border-[#E2E8F0] p-[24px] sm:p-[30px] shadow-xs">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-[16px] pb-[20px] border-b border-[#E2E8F0]">
-                            <div>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[4px]">
-                                    Partner School Tech Centres
-                                </p>
-                                <h4 className="text-[20px] sm:text-[22px] font-extrabold text-[#0F172A]">
-                                    Co-Branded Campus Tech Centres in Nigeria
-                                </h4>
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-[16px]">
+                            <div className="flex items-start gap-[14px]">
+                                <div className="w-[46px] h-[46px] rounded-[12px] bg-[#ECFDF5] text-[#007A41] flex items-center justify-center shrink-0 mt-[2px]">
+                                    <Building2 size={22} />
+                                </div>
+                                <div>
+                                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[4px]">
+                                        Partner School Tech Centres
+                                    </p>
+                                    <h4 className="text-[20px] sm:text-[22px] font-extrabold text-[#0F172A] mb-[6px]">
+                                        Launch a Co-Branded TechnoXian Tech Centre at Your School
+                                    </h4>
+                                    <p className="text-[14px] text-[#475569] leading-[1.6] max-w-[680px]">
+                                        We are onboarding forward-thinking schools across Nigeria to deliver hands-on Coding, Robotics, UI/UX, Web Development, Data Analysis, and AI for learners aged 7+ under our zero-CapEx Hub Model or Franchise Model.
+                                    </p>
+                                </div>
                             </div>
-                            <Link
-                                to="/tech-centre"
-                                className="inline-flex items-center gap-[8px] px-[18px] py-[10px] rounded-[10px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[13.5px] whitespace-nowrap transition-colors self-start md:self-auto"
-                            >
-                                Explore School Partnerships
-                                <ArrowRight size={15} />
-                            </Link>
-                        </div>
-
-                        <div className="grid md:grid-cols-12 gap-[20px] pt-[20px] items-center">
-                            {PARTNER_TECH_CENTRES.map((centre) => (
-                                <React.Fragment key={centre.centreCode}>
-                                    <div className="md:col-span-8 flex items-start gap-[14px]">
-                                        <div className="w-[46px] h-[46px] rounded-[12px] bg-[#ECFDF5] text-[#007A41] flex items-center justify-center shrink-0 mt-[2px]">
-                                            <Building2 size={22} />
-                                        </div>
-                                        <div>
-                                            <div className="flex flex-wrap items-center gap-[8px] mb-[4px]">
-                                                <h5 className="text-[17px] font-extrabold text-[#0F172A]">
-                                                    {centre.designation}
-                                                </h5>
-                                                <span className="inline-flex items-center gap-[4px] px-[10px] py-[2px] rounded-[6px] bg-[#F1F5F9] text-[#334155] text-[12px] font-semibold">
-                                                    <MapPin size={12} className="text-[#00A859]" />
-                                                    {centre.location}
-                                                </span>
-                                            </div>
-                                            <p className="text-[14px] text-[#475569] leading-[1.6]">
-                                                {centre.description}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="md:col-span-4 md:text-right">
-                                        <Link
-                                            to="/tech-centre-form"
-                                            className="inline-flex items-center gap-[6px] text-[13.5px] font-bold text-[#007A41] hover:text-[#00A859]"
-                                        >
-                                            Host a Tech Centre at Your School &rarr;
-                                        </Link>
-                                    </div>
-                                </React.Fragment>
-                            ))}
+                            <div className="flex flex-wrap gap-[10px] shrink-0">
+                                <Link
+                                    to="/tech-centre"
+                                    className="inline-flex items-center gap-[8px] px-[18px] py-[10px] rounded-[10px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[13.5px] whitespace-nowrap transition-colors"
+                                >
+                                    Explore Models
+                                    <ArrowRight size={15} />
+                                </Link>
+                                <Link
+                                    to="/tech-centre-form"
+                                    className="inline-flex items-center gap-[6px] px-[16px] py-[10px] rounded-[10px] bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] font-bold text-[13.5px] whitespace-nowrap transition-colors"
+                                >
+                                    Partner Your School
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>

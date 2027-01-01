@@ -13,7 +13,7 @@ export default [
         body: `Your school brings the SPACE; TechnoXian brings the BUSINESS. We partner
             with forward-thinking schools to establish co-branded Tech Centres inside
             existing campuses—delivering hands-on Coding, Robotics, UI/UX Product Design,
-            Web Development, Data Analysis, and AI for ages 7–17. Choose our zero-CapEx
+            Web Development, Data Analysis, and AI for learners aged 7+. Choose our zero-CapEx
             Hub Model (75/25 revenue share) or Full School Ownership Franchise Model.`,
         img: TechCentreImg,
         link: '/tech-centre'

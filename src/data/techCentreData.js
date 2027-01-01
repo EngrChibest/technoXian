@@ -7,7 +7,7 @@ export const CURRICULUM_TRACKS = [
   {
     title: 'Coding & Programming',
     tools: 'Scratch & Python',
-    summary: 'Logical thinking, algorithms, and real-world software builds tailored to ages 7–17.',
+    summary: 'Logical thinking, algorithms, and real-world software builds tailored to learners aged 7+.',
   },
   {
     title: 'Robotics & Automation',
@@ -126,7 +126,7 @@ export const GOVERNANCE_PILLARS = [
     title: 'Zero-Cash Financial Controls',
     points: [
       'Strictly no cash payments are accepted at any Tech Centre by either party.',
-      'All registrations and renewals flow through a dedicated TechnoXian Paystack link tagged with a unique centre code (e.g., TECH-JAYPECSTAR-01).',
+      'All registrations and renewals flow through a dedicated TechnoXian Paystack link tagged with a unique centre code (e.g., TECH-SCHOOL-01).',
       'Automated transaction summaries and settlement transfers are delivered to the partner school at month-end.',
     ],
   },
@@ -168,18 +168,7 @@ export const GOVERNANCE_PILLARS = [
   },
 ];
 
-export const PARTNER_TECH_CENTRES = [
-  {
-    name: 'Jaypecstar Academy',
-    location: 'FHA, Lugbe, Abuja',
-    designation: 'TechnoXian Tech Centre @ Jaypecstar Academy',
-    centreCode: 'TECH-JAYPECSTAR-01',
-    model: 'Flagship Co-Branded Partner Centre',
-    programs: ['After-School Tech Club', 'Saturday Bootcamps', 'Holiday Tech Bootcamps'],
-    description:
-      'Bringing hands-on Coding, Robotics, UI/UX Product Design, Web Development, Data Analysis, and AI to students aged 7–17 across FHA, Lugbe and surrounding Abuja communities.',
-  },
-];
+export const PARTNER_TECH_CENTRES = [];
 
 export function formatNaira(amount) {
   return `₦${Math.round(amount).toLocaleString('en-NG')}`;

@@ -31,7 +31,6 @@ import {
   HUB_HOST_PROVIDES,
   HUB_REVENUE_TIERS,
   HUB_TX_PROVIDES,
-  PARTNER_TECH_CENTRES,
   REVENUE_STREAMS,
   formatNaira,
 } from '../data/techCentreData';
@@ -65,7 +64,7 @@ export default function TechCentre() {
     }
     metaDesc.setAttribute(
       'content',
-      'Partner with TechnoXian Nigeria to establish a co-branded School Tech Centre on your campus with zero CapEx. Hub Model (75/25 revenue share) and Franchise Model for ages 7–17.'
+      'Partner with TechnoXian Nigeria to establish a co-branded School Tech Centre on your campus with zero CapEx. Hub Model (75/25 revenue share) and Franchise Model for learners aged 7+.'
     );
 
     return () => {
@@ -109,7 +108,7 @@ export default function TechCentre() {
                 <p className="text-[16px] sm:text-[17px] text-[#475569] leading-[1.68]">
                   Establish a co-branded <strong>TechnoXian Tech Centre</strong> inside your existing
                   campus—bringing hands-on Coding, Robotics, Product Design (UI/UX), Web Development,
-                  Data Analysis, and Artificial Intelligence to learners aged <strong>7–17</strong>,
+                  Data Analysis, and Artificial Intelligence to learners aged <strong>7+</strong>,
                   while unlocking a recurring, zero-CapEx revenue stream.
                 </p>
 
@@ -142,7 +141,7 @@ export default function TechCentre() {
                     <p className="text-[12px] font-medium text-[#64748B]">Host Gross Share</p>
                   </div>
                   <div>
-                    <p className="text-[22px] font-extrabold text-[#0F172A]">7–17</p>
+                    <p className="text-[22px] font-extrabold text-[#0F172A]">7+</p>
                     <p className="text-[12px] font-medium text-[#64748B]">Learner Age Range</p>
                   </div>
                   <div>
@@ -164,19 +163,19 @@ export default function TechCentre() {
                       <MapPin size={18} className="text-[#11B96A] shrink-0" />
                       <div>
                         <p className="text-[13px] font-bold text-white leading-tight">
-                          Flagship Partner: Jaypecstar Academy, FHA, Lugbe
+                          Onboarding Partner Schools Across Nigeria
                         </p>
                         <p className="text-[12px] text-[#CBD5E1]">
-                          Co-Branded Tech Centre · Centre Code: TECH-JAYPECSTAR-01
+                          Co-Branded Campus Tech Centres · Dedicated Paystack Centre Codes
                         </p>
                       </div>
                     </div>
-                    <a
-                      href="#partner-spotlight"
+                    <Link
+                      to="/tech-centre-form"
                       className="text-[12px] font-bold text-[#34D399] hover:text-white whitespace-nowrap"
                     >
-                      View Partner &rarr;
-                    </a>
+                      Partner With Us &rarr;
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -192,7 +191,7 @@ export default function TechCentre() {
                 World-Class Hands-On Instruction
               </p>
               <h2 className="text-[28px] sm:text-[34px] font-extrabold text-[#0F172A] mb-[12px]">
-                Six Future-Ready Tech Tracks for Ages 7–17
+                Six Future-Ready Tech Tracks for Learners Aged 7+
               </h2>
               <p className="text-[15px] text-[#475569]">
                 Activate underutilized classrooms after school, on Saturdays, and during school
@@ -786,75 +785,52 @@ export default function TechCentre() {
           </div>
         </section>
 
-        {/* 6. PARTNER SCHOOL SPOTLIGHT (JAYPECSTAR ACADEMY) */}
+        {/* 6. PARTNER SCHOOL NETWORK */}
         <section id="partner-spotlight" className="py-[72px] bg-white">
           <div className="max-w-[1180px] mx-auto px-[20px] sm:px-[28px]">
-            <div className="max-w-[740px] mb-[32px]">
-              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41] mb-[8px]">
-                Partner School Network
-              </p>
-              <h2 className="text-[28px] sm:text-[34px] font-extrabold text-[#0F172A] mb-[10px]">
-                Featured Co-Branded Partner Tech Centre
-              </h2>
-              <p className="text-[15px] text-[#475569]">
-                Forward-thinking schools across Nigeria are partnering with TechnoXian to become
-                technology-forward hubs in their communities.
-              </p>
-            </div>
-
-            {PARTNER_TECH_CENTRES.map((centre) => (
-              <div
-                key={centre.centreCode}
-                className="rounded-[20px] bg-[#F8FAFC] border border-[#E2E8F0] p-[28px] sm:p-[36px] grid lg:grid-cols-12 gap-[28px] items-center"
-              >
-                <div className="lg:col-span-8 space-y-[14px]">
-                  <div className="flex flex-wrap items-center gap-[10px]">
-                    <span className="inline-flex items-center gap-[6px] px-[12px] py-[4px] rounded-[8px] bg-[#ECFDF5] text-[#007A41] text-[12px] font-bold">
-                      <MapPin size={14} />
-                      {centre.location}
+            <div className="rounded-[20px] bg-[#F8FAFC] border border-[#E2E8F0] p-[28px] sm:p-[36px] grid lg:grid-cols-12 gap-[28px] items-center">
+              <div className="lg:col-span-8 space-y-[14px]">
+                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#007A41]">
+                  Partner School Network
+                </p>
+                <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#0F172A]">
+                  Onboarding Forward-Thinking Partner Schools Across Nigeria
+                </h2>
+                <p className="text-[15px] text-[#475569] leading-[1.68]">
+                  Every partner campus receives official co-branding (&ldquo;TechnoXian Tech Centre
+                  @ Your School&rdquo;), a dedicated cashless Paystack centre code, robotics kits,
+                  vetted instructors, and Learning Portal access for learners aged 7+.
+                </p>
+                <div className="flex flex-wrap gap-[8px] pt-[4px]">
+                  {['After-School Tech Club', 'Saturday Bootcamps', 'Holiday Tech Bootcamps', 'In-School Tech Club'].map((prog) => (
+                    <span
+                      key={prog}
+                      className="px-[12px] py-[6px] rounded-[8px] bg-white border border-[#CBD5E1] text-[12.5px] font-semibold text-[#334155]"
+                    >
+                      {prog}
                     </span>
-                    <span className="px-[12px] py-[4px] rounded-[8px] bg-[#0F172A] text-white text-[12px] font-bold">
-                      {centre.centreCode}
-                    </span>
-                  </div>
-
-                  <h3 className="text-[24px] sm:text-[28px] font-extrabold text-[#0F172A]">
-                    {centre.designation}
-                  </h3>
-
-                  <p className="text-[15px] text-[#475569] leading-[1.68]">{centre.description}</p>
-
-                  <div className="flex flex-wrap gap-[8px] pt-[4px]">
-                    {centre.programs.map((prog) => (
-                      <span
-                        key={prog}
-                        className="px-[12px] py-[6px] rounded-[8px] bg-white border border-[#CBD5E1] text-[12.5px] font-semibold text-[#334155]"
-                      >
-                        {prog}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-4 lg:border-l lg:border-[#E2E8F0] lg:pl-[28px] space-y-[14px]">
-                  <p className="text-[14px] font-bold text-[#0F172A]">
-                    Want your school to join our partner network?
-                  </p>
-                  <p className="text-[13.5px] text-[#475569]">
-                    We are onboarding partner schools across Abuja, Lagos, and nationwide for
-                    after-school clubs, Saturday bootcamps, and holiday camps.
-                  </p>
-                  <Link
-                    id="tc-partner-spotlight-cta"
-                    to="/tech-centre-form"
-                    className="inline-flex items-center justify-center gap-[8px] w-full px-[20px] py-[13px] rounded-[10px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[14px] transition-colors"
-                  >
-                    Partner Your School
-                    <ArrowRight size={16} />
-                  </Link>
+                  ))}
                 </div>
               </div>
-            ))}
+
+              <div className="lg:col-span-4 lg:border-l lg:border-[#E2E8F0] lg:pl-[28px] space-y-[14px]">
+                <p className="text-[14px] font-bold text-[#0F172A]">
+                  Ready to bring a Tech Centre to your campus?
+                </p>
+                <p className="text-[13.5px] text-[#475569]">
+                  We are onboarding partner schools across Abuja, Lagos, and nationwide with zero
+                  upfront cost under our Hub Model.
+                </p>
+                <Link
+                  id="tc-partner-spotlight-cta"
+                  to="/tech-centre-form"
+                  className="inline-flex items-center justify-center gap-[8px] w-full px-[20px] py-[13px] rounded-[10px] bg-[#00A859] hover:bg-[#007A41] text-white font-bold text-[14px] transition-colors"
+                >
+                  Partner Your School
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 

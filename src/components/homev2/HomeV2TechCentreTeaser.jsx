@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Building2, CheckCircle2, MapPin, ShieldCheck, Wallet } from 'lucide-react';
-import { PARTNER_TECH_CENTRES, formatNaira } from '../../data/techCentreData';
+import { ArrowRight, Building2, CheckCircle2, Globe2, ShieldCheck, Wallet } from 'lucide-react';
+import { REVENUE_STREAMS, formatNaira } from '../../data/techCentreData';
 
 const TIER_PRESETS = [
   { students: 25, label: '25 Students', tag: 'Minimum Cohort' },
@@ -41,9 +41,10 @@ export default function HomeV2TechCentreTeaser() {
               </h2>
               <p className="text-[15px] text-slate-600 leading-relaxed">
                 Activate unused classrooms after school, on Saturdays, and during holidays with
-                Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for ages 7–17—with zero
-                upfront capital on our <strong>Hub Model (75/25 split)</strong> or full ownership on
-                our <strong>Franchise Model (₦1,000,000 setup)</strong>.
+                Coding, Robotics, UI/UX, Web Dev, Data Analysis &amp; AI for learners aged{' '}
+                <strong>7+</strong>—with zero upfront capital on our{' '}
+                <strong>Hub Model (75/25 split)</strong> or full ownership on our{' '}
+                <strong>Franchise Model (₦1,000,000 setup)</strong>.
               </p>
             </div>
 
@@ -138,7 +139,7 @@ export default function HomeV2TechCentreTeaser() {
             </div>
           </motion.div>
 
-          {/* Right 5 Cols: Flagship Partner Jaypecstar Academy + Safeguards */}
+          {/* Right 5 Cols: Nationwide School Onboarding & Governance Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -146,66 +147,70 @@ export default function HomeV2TechCentreTeaser() {
             transition={{ duration: 0.45, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col gap-5"
           >
-            {PARTNER_TECH_CENTRES.map((centre) => (
-              <div
-                key={centre.centreCode}
-                className="rounded-3xl bg-[#0B1220] text-white p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5 shadow-lg"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00A859]/20 border border-[#00A859]/40 text-[#14C870] text-[11.5px] font-bold uppercase tracking-wider">
-                      <Building2 size={13} />
-                      Flagship Partner School
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 text-[11px] font-mono font-bold">
-                      {centre.centreCode}
-                    </span>
-                  </div>
-
-                  <h3 className="text-[24px] font-extrabold text-white leading-snug">
-                    {centre.designation}
-                  </h3>
-
-                  <p className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-slate-300">
-                    <MapPin size={15} className="text-[#14C870]" />
-                    <span>{centre.location}</span>
-                  </p>
-
-                  <p className="text-[14px] text-slate-300 leading-relaxed">
-                    {centre.description}
-                  </p>
-
-                  <ul className="space-y-2.5 pt-3 border-t border-white/10 list-none">
-                    {[
-                      '100% Zero-Cash Paystack collections with month-end automated settlements',
-                      'Background & reference-vetted instructors + pickup ID verification',
-                      'Co-branded banners, robotics kits, BYOD + 5 backup laptops & LMS portal',
-                    ].map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex items-start gap-2.5 text-[13px] text-slate-200"
-                      >
-                        <CheckCircle2 size={15} className="text-[#14C870] shrink-0 mt-0.5" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
-                    <ShieldCheck size={15} className="text-[#14C870]" />
-                    12-Month Renewable MOU
+            <div className="rounded-3xl bg-[#0B1220] text-white p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5 shadow-lg">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00A859]/20 border border-[#00A859]/40 text-[#14C870] text-[11.5px] font-bold uppercase tracking-wider">
+                    <Building2 size={13} />
+                    Partner School Network
                   </span>
-                  <Link
-                    to="/tech-centre-form"
-                    className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#14C870] hover:text-white transition-colors"
-                  >
-                    Partner Your School &rarr;
-                  </Link>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 text-[11px] font-bold">
+                    <Globe2 size={12} className="text-[#14C870]" />
+                    Onboarding Nationwide
+                  </span>
                 </div>
+
+                <h3 className="text-[24px] font-extrabold text-white leading-snug">
+                  Built for Forward-Thinking Schools Across Nigeria
+                </h3>
+
+                <p className="text-[14px] text-slate-300 leading-relaxed">
+                  Every co-branded centre runs under your school&apos;s official designation
+                  (&ldquo;TechnoXian Tech Centre @ Your School&rdquo;) across four qualifying
+                  revenue streams:
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {REVENUE_STREAMS.map((stream) => (
+                    <span
+                      key={stream.title}
+                      className="px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-[12px] font-semibold text-slate-200"
+                    >
+                      {stream.title}
+                    </span>
+                  ))}
+                </div>
+
+                <ul className="space-y-2.5 pt-3 border-t border-white/10 list-none">
+                  {[
+                    '100% Zero-Cash Paystack collections with unique centre codes & automated month-end settlements',
+                    'Background & reference-vetted instructors with strict pickup ID verification',
+                    'Co-branded banners, robotics kits, BYOD + 5 backup laptops & LMS portal access',
+                  ].map((pt) => (
+                    <li
+                      key={pt}
+                      className="flex items-start gap-2.5 text-[13px] text-slate-200"
+                    >
+                      <CheckCircle2 size={15} className="text-[#14C870] shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
+                  <ShieldCheck size={15} className="text-[#14C870]" />
+                  12-Month Renewable MOU
+                </span>
+                <Link
+                  to="/tech-centre-form"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#14C870] hover:text-white transition-colors"
+                >
+                  Partner Your School &rarr;
+                </Link>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

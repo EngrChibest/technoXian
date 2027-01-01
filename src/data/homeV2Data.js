@@ -36,7 +36,7 @@ export const QUICK_ROLES = [
   {
     id: 'parent',
     label: 'Parent / Student',
-    blurb: 'Enroll learners aged 7–17 in Coding, Robotics, UI/UX, Web Dev, Data Analysis & AI.',
+    blurb: 'Enroll learners aged 7+ in Coding, Robotics, UI/UX, Web Dev, Data Analysis & AI.',
     primary: { label: 'Register for RoboClub', to: '/register' },
     secondary: { label: 'Sign In to Student Portal', to: '/login' },
   },
@@ -89,11 +89,11 @@ export const SERVICE_CATALOG = [
     id: 'tech-centre',
     categories: ['schools', 'learners'],
     featured: true,
-    badge: 'New Flagship Model',
+    badge: 'Zero-CapEx Model',
     title: 'Co-Branded School Tech Centres',
     tagline: 'Your school brings the space; TechnoXian brings the business.',
     description:
-      'Turn underutilized classrooms into a recurring, zero-CapEx revenue stream with after-school clubs, Saturday bootcamps, and holiday camps for ages 7–17.',
+      'Turn underutilized classrooms into a recurring, zero-CapEx revenue stream with after-school clubs, Saturday bootcamps, and holiday camps for learners aged 7+.',
     highlights: ['Hub Model: ₦0 Upfront · 75/25 Split', 'Franchise Model: ₦1M Setup · 20% Royalty', '100% Cashless Paystack Controls'],
     image: techCentreImg,
     primaryCta: { label: 'Explore Tech Centres', to: '/tech-centre' },
@@ -102,7 +102,7 @@ export const SERVICE_CATALOG = [
   {
     id: 'roboclub',
     categories: ['learners', 'schools'],
-    badge: 'Ages 7–17+',
+    badge: 'Ages 7+',
     title: 'TechnoXian RoboClub',
     tagline: 'Hands-on campus, community & virtual robotics clubs.',
     description:
@@ -323,7 +323,7 @@ export const HOME_FAQS = [
   {
     question: 'How does the Co-Branded School Tech Centre Hub Model work?',
     answer:
-      'Your school provides 1–3 classrooms or a hall (minimum 25-student capacity), base power, furniture, lockable storage, and gate security. TechnoXian Nigeria provides robotics kits, 5 backup laptops (BYOD), vetted instructors, curriculum (Coding, Robotics, UI/UX, Web Dev, Data Analysis & AI for ages 7–17), marketing, portal access, and 100% cashless Paystack billing. Net collectible revenue is split 75% TechnoXian / 25% Host School with zero CapEx.',
+      'Your school provides 1–3 classrooms or a hall (minimum 25-student capacity), base power, furniture, lockable storage, and gate security. TechnoXian Nigeria provides robotics kits, 5 backup laptops (BYOD), vetted instructors, curriculum (Coding, Robotics, UI/UX, Web Dev, Data Analysis & AI for learners aged 7+), marketing, portal access, and 100% cashless Paystack billing. Net collectible revenue is split 75% TechnoXian / 25% Host School with zero CapEx.',
   },
   {
     question: 'What is the difference between the Hub Model and Franchise Model?',
@@ -333,17 +333,17 @@ export const HOME_FAQS = [
   {
     question: 'Who can join TechnoXian Nigeria and what are the age requirements?',
     answer:
-      'We serve learners from upper primary (age 7+) through secondary school, tertiary institutions, and working professionals. Our School Tech Centres focus specifically on ages 7–17, while TX RoboClub, NXR Labs, and WRC welcome secondary, university, and corporate teams.',
+      'We welcome learners aged 7+ across primary school, secondary school, tertiary institutions, and working professionals. Our School Tech Centres, TX RoboClub, NXR Labs, and WRC offer structured tracks for every stage.',
   },
   {
     question: 'Can my child join RoboClub if their school does not yet have a team?',
     answer:
-      'Yes! Learners can join individually via our virtual sessions, attend weekend/holiday bootcamps at partner Tech Centres (such as Jaypecstar Academy, FHA, Lugbe), or form a neighborhood/estate RoboClub team of 10 or more learners.',
+      'Yes! Learners aged 7+ can join individually via our virtual sessions, attend weekend/holiday bootcamps at partner Tech Centres nationwide, or form a neighborhood/estate RoboClub team of 10 or more learners.',
   },
   {
     question: 'How do you handle child safety and financial transparency at school centres?',
     answer:
-      'All TechnoXian instructors pass background and reference checks prior to deployment, and weekend/holiday bootcamps enforce check-in/check-out registers with parent/guardian ID verification at pickup. Financially, we enforce a strict Zero-Cash Policy: every fee is paid via a dedicated Paystack link tagged with the school’s unique centre code (e.g., TECH-JAYPECSTAR-01).',
+      'All TechnoXian instructors pass background and reference checks prior to deployment, and weekend/holiday bootcamps enforce check-in/check-out registers with parent/guardian ID verification at pickup. Financially, we enforce a strict Zero-Cash Policy: every fee is paid via a dedicated Paystack link tagged with your school’s unique centre code (e.g., TECH-SCHOOL-01).',
   },
   {
     question: 'How do students and staff access the Learning Management Portal?',
