@@ -84,7 +84,7 @@ export default function HomeV2Header() {
       <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
         {/* Brand Logo directly on crisp frosted white */}
         <Link
-          to="/home-v2"
+          to="/"
           id="hv2-brand-logo"
           className="inline-flex items-center gap-2.5 shrink-0"
           aria-label="TechnoXian Nigeria Home"

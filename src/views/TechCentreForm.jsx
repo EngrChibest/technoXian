@@ -48,10 +48,10 @@ export default function TechCentreForm() {
                   </h2>
                   <ul className="space-y-[10px] list-none">
                     {[
-                      'Our Partnerships team reviews your campus profile within 24 hours.',
-                      'We schedule a 20-minute facility walkthrough to confirm classrooms, power & storage.',
+                      'Our Partnerships team reviews your campus profile and sends your tailored Commercial Schedule within 24 hours.',
+                      'We schedule a 20-minute facility walkthrough to review classrooms, power & storage.',
                       'We host a Free 1-Day Campus Robotics & AI Experience Day for your students and parents.',
-                      'Once the 15-student Launch Gate is cleared via Paystack, we sign the MOU and go live!',
+                      'Once initial enrolment is confirmed via Paystack, we finalize the MOU and launch Week 1!',
                     ].map((step) => (
                       <li
                         key={step}
@@ -71,7 +71,7 @@ export default function TechCentreForm() {
                     </p>
                     <p className="flex items-center gap-[8px]">
                       <Mail size={14} className="text-[#00A859]" />
-                      <span>info@technoxiannigeria.ng</span>
+                      <span>info@technoxiannigeria.com</span>
                     </p>
                   </div>
                 </div>

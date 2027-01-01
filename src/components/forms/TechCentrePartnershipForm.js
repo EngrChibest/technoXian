@@ -5,15 +5,15 @@ import InbuiltFormWrapper from './InbuiltFormWrapper';
 import { EMAIL_REGEX, submitFormToDatabase } from '../../utils/formApi';
 
 const MODEL_OPTIONS = [
-  'Hub Model — Zero Upfront (25%–40% Tiered Share)',
-  'Franchise Model — Full Ownership (₦1M + 15% Royalty)',
-  'Undecided — Recommend During Walkthrough',
+  'Hub Model — Zero Upfront Capital (Turnkey Revenue Share)',
+  'Franchise Model — Full School Ownership',
+  'Undecided — Send Full Proposal & Recommend',
 ];
 
 const CAPACITY_OPTIONS = [
-  '15–34 Students (Launch Tier · 75/25)',
-  '35–59 Students (Target Tier · 70/30)',
-  '60+ Students (Scale Tier · 60/40)',
+  '15–34 Students (Starter Cohort)',
+  '35–59 Students (Growing Cohort)',
+  '60+ Students (Multi-Hall Scale Cohort)',
 ];
 
 const INITIAL_STATE = {

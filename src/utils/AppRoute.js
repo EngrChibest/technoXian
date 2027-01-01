@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import Home from '../views/Home';
 import HomePreview from '../views/HomePreview';
@@ -38,7 +38,7 @@ const RouteChromeManager = () => {
     pathname.startsWith('/dashboard');
 
   const isModernFullWidth =
-    pathname === '/home-v2' || pathname === '/home-preview';
+    pathname === '/' || pathname === '/home-v2' || pathname === '/home-preview';
 
   useEffect(() => {
     document.documentElement.classList.toggle('tx-portal-root', isPortalOrAuth);
@@ -61,9 +61,10 @@ const AppRoute = () => {
       <ScrollToTop />
       <RouteChromeManager />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/home-v2" element={<HomePreview />} />
-        <Route path="/home-preview" element={<HomePreview />} />
+        <Route path="/" element={<HomePreview />} />
+        <Route path="/home-v2" element={<Navigate to="/" replace />} />
+        <Route path="/home-preview" element={<Navigate to="/" replace />} />
+        <Route path="/home-legacy" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/tech-centre" element={<TechCentre />} />
         <Route path="/school-tech-centres" element={<TechCentre />} />

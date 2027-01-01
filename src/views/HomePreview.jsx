@@ -561,11 +561,11 @@ export default function HomePreview() {
                     <span className="font-bold">0916 060 5054 / 0915 644 4478</span>
                   </a>
                   <a
-                    href="mailto:info@technoxiannigeria.ng"
+                    href="mailto:info@technoxiannigeria.com"
                     className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#00A859] text-[#0B1220] transition-colors"
                   >
                     <Mail size={17} className="text-[#00A859] shrink-0" />
-                    <span className="font-bold break-all">info@technoxiannigeria.ng</span>
+                    <span className="font-bold break-all">info@technoxiannigeria.com</span>
                   </a>
                 </div>
 

@@ -29,9 +29,9 @@ export const QUICK_ROLES = [
   {
     id: 'school',
     label: 'School Leader',
-    blurb: 'Launch a zero-CapEx Co-Branded Tech Centre (25%–40% tiered share) or Franchise (15% royalty) starting with a Free 1-Day Demo Day.',
+    blurb: 'Launch a zero-CapEx Co-Branded Tech Centre or School Franchise on your campus—starting with a Free 1-Day Experience Day.',
     primary: { label: 'Explore School Tech Centres', to: '/tech-centre' },
-    secondary: { label: 'Book Walkthrough & Free Demo', to: '/tech-centre-form' },
+    secondary: { label: 'Request Proposal & Walkthrough', to: '/tech-centre-form' },
   },
   {
     id: 'parent',
@@ -93,15 +93,15 @@ export const SERVICE_CATALOG = [
     title: 'Co-Branded School Tech Centres',
     tagline: 'Your school brings the space; TechnoXian brings the business.',
     description:
-      'Turn underutilized classrooms into a recurring, zero-CapEx revenue stream with after-school clubs, Saturday bootcamps, and holiday camps for learners aged 7+.',
+      'Turn underutilized classrooms into a recurring, zero-CapEx STEM hub with after-school clubs, Saturday bootcamps, and holiday camps for learners aged 7+.',
     highlights: [
-      'Hub Model: ₦0 Upfront · 75/25 → 70/30 → 60/40',
-      'Franchise Model: ₦1M Setup · 15% Royalty',
-      'Free 1-Day Campus Demo + Paystack Split',
+      'Hub Model: Zero Upfront Capital · Turnkey Delivery',
+      'Franchise Model: Full Ownership & Teacher Training',
+      'Free 1-Day Campus Demo + Cashless Paystack Billing',
     ],
     image: techCentreImg,
     primaryCta: { label: 'Explore Tech Centres', to: '/tech-centre' },
-    secondaryCta: { label: 'Book Walkthrough', to: '/tech-centre-form' },
+    secondaryCta: { label: 'Request Proposal', to: '/tech-centre-form' },
   },
   {
     id: 'roboclub',
@@ -327,12 +327,12 @@ export const HOME_FAQS = [
   {
     question: 'How does the Co-Branded School Tech Centre Hub Model work?',
     answer:
-      'Your school provides 1–3 classrooms or a hall (minimum 25-student capacity), base power, furniture, lockable storage, and gate security. TechnoXian Nigeria provides robotics kits, 5 backup laptops (BYOD), vetted instructors with substitute SLA, 6-track curriculum for learners aged 7+, marketing, portal access, and cashless Paystack billing. Net collectible tuition uses a performance-tiered gross split: 75/25 (15–34 students), 70/30 (35–59 students), and 60/40 (60+ students)—with zero CapEx.',
+      'Your school provides dedicated classrooms or a hall, standard furniture, base power, lockable storage, and gate security. TechnoXian Nigeria brings robotics kits, backup laptops (BYOD), background-vetted instructors, our 6-track curriculum for learners aged 7+, marketing, Learning Portal access, and cashless Paystack billing—with zero upfront capital and performance-tiered school revenue sharing detailed in our Partnership Proposal.',
   },
   {
     question: 'What is the difference between the Hub Model and Franchise Model?',
     answer:
-      'The Hub Model requires ₦0 upfront capital—TechnoXian runs end-to-end operations and pays your school 25% to 40% of net collectible tuition (₦4.20M–₦5.04M/year at 40 students, up to ₦8.40M–₦10.08M/year at 60 students). The Franchise Model carries a ₦1,000,000 one-time setup & licensing fee (6-track syllabus license, co-branding kit, LMS setup, and training for up to 3 teachers; hardware kits quoted separately); the school collects 100% of fees and remits a 15% royalty plus ₦3,000/student/term for mandatory active Portal seats and certification.',
+      'The Hub Model requires zero upfront capital—TechnoXian manages end-to-end delivery and shares recurring net tuition with your school on a performance-tiered schedule that scales as enrolment grows. The Franchise Model is built for schools that prefer full ownership, collecting 100% of tuition directly and teaching with their own TechnoXian-trained staff under our curriculum license. Request our Partnership Proposal for the complete commercial schedule.',
   },
   {
     question: 'Who can join TechnoXian Nigeria and what are the age requirements?',
@@ -347,7 +347,7 @@ export const HOME_FAQS = [
   {
     question: 'How do you handle child safety and financial transparency at school centres?',
     answer:
-      'All TechnoXian instructors pass background and reference checks, weekend/holiday bootcamps enforce check-in/check-out registers with parent/guardian ID pickup verification, and external learners complete online Parental Indemnity Waivers & Emergency Medical Contacts. Financially, we enforce a strict Zero-Cash Policy via dedicated Paystack centre codes (e.g., TECH-SCHOOL-01) with Paystack Split Payments (or a 5-business-day settlement guarantee) plus a live read-only Proprietor Portal dashboard.',
+      'All TechnoXian instructors complete documented background and reference vetting, weekend and holiday bootcamps enforce structured check-in/check-out registers with parent/guardian ID verification at pickup, and all tuition flows through a strict Zero-Cash Policy via dedicated Paystack centre links with live read-only Portal oversight for school leadership.',
   },
   {
     question: 'How do students and staff access the Learning Management Portal?',

@@ -14,7 +14,7 @@ export default [
             with forward-thinking schools to establish co-branded Tech Centres inside
             existing campuses—delivering hands-on Coding, Robotics, UI/UX Product Design,
             Web Development, Data Analysis, and AI for learners aged 7+. Choose our zero-CapEx
-            tiered Hub Model (25%–40% school share) or Full Ownership Franchise Model.`,
+            Turnkey Hub Model or Full Ownership Franchise Model.`,
         img: TechCentreImg,
         link: '/tech-centre'
     },

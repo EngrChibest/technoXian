@@ -89,7 +89,7 @@ export default function HomeV2Footer() {
         <div className="grid lg:grid-cols-12 gap-12 pb-12 border-b border-white/10">
           {/* Brand + Live Newsletter */}
           <div className="lg:col-span-5 space-y-5">
-            <Link to="/home-v2" className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl">
+            <Link to="/" className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl">
               <img src={logo} alt="TechnoXian Nigeria" className="h-7 w-auto object-contain" />
             </Link>
             <p className="text-[14.5px] text-slate-300 leading-relaxed max-w-[440px]">
@@ -228,10 +228,10 @@ export default function HomeV2Footer() {
                 <li className="flex items-start gap-2.5">
                   <Mail size={16} className="text-[#14C870] shrink-0 mt-1" />
                   <a
-                    href="mailto:info@technoxiannigeria.ng"
+                    href="mailto:info@technoxiannigeria.com"
                     className="text-slate-300 hover:text-white break-all"
                   >
-                    info@technoxiannigeria.ng
+                    info@technoxiannigeria.com
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">

@@ -141,9 +141,9 @@ const Footer = ({ className, topOuterDivider, topDivider, ...props }) => {
                           <a
                             style={{ color: "#727272" }}
                             className="mail"
-                            href="mailto:info@technoxiannigeria.ng"
+                            href="mailto:info@technoxiannigeria.com"
                           >
-                            info@technoxiannigeria.ng
+                            info@technoxiannigeria.com
                           </a>
                         </p>
                       </Grid>

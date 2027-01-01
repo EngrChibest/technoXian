@@ -1,6 +1,6 @@
 /**
- * Structured content and financial projection helpers for
- * TechnoXian Nigeria Co-Branded School Tech Centres (Proposal v2.0).
+ * Structured public overview content for TechnoXian Nigeria
+ * Co-Branded School Tech Centres (Commercial schedules shared directly in proposals).
  */
 
 export const CURRICULUM_TRACKS = [
@@ -39,18 +39,18 @@ export const CURRICULUM_TRACKS = [
 export const REVENUE_STREAMS = [
   {
     title: 'After-School Tech Club',
-    schedule: '2 Days / Week · 2:00 PM – 5:00 PM',
+    schedule: 'Weekdays · After Regular Classes',
     description: 'Transforms quiet afternoon classrooms into vibrant hands-on coding and robotics sessions.',
   },
   {
     title: 'Weekend Tech Bootcamps',
-    schedule: 'Saturdays · 10:00 AM – 2:00 PM',
-    description: 'High-impact Saturday cohorts bringing neighborhood families onto campus while growing enrolment.',
+    schedule: 'Saturdays · Half-Day Cohorts',
+    description: 'High-impact Saturday cohorts bringing neighbouring families onto campus while growing enrolment.',
   },
   {
     title: 'Holiday Tech Bootcamps',
     schedule: 'Agreed School Vacation Windows',
-    description: 'Intensive holiday innovation camps aligned to your academic calendar.',
+    description: 'Intensive holiday innovation camps aligned smoothly to your academic calendar.',
   },
   {
     title: 'In-School Tech Club',
@@ -61,24 +61,24 @@ export const REVENUE_STREAMS = [
 
 export const HUB_HOST_PROVIDES = [
   {
-    heading: 'Dedicated Space',
+    heading: 'Dedicated Learning Space',
     detail:
-      '1–3 classrooms or a hall (minimum 25-student capacity per space), available 2 weekdays/week (2:00 PM – 5:00 PM), Saturdays (10:00 AM – 2:00 PM), plus agreed holiday bootcamp windows—aligned so sessions never clash with exams or PTA days.',
+      '1–3 classrooms or a hall available on agreed weekday afternoons, Saturdays, and holiday windows—scheduled around exams and major school events.',
   },
   {
     heading: 'Base Infrastructure & Storage',
     detail:
-      'Base campus power supply, 25 chairs and tables per active room, and one lockable cabinet or storage room where TechnoXian hardware is stored on-site.',
+      'Standard classroom furniture, base campus power supply, and a lockable cabinet or storage room where on-site hardware is stored.',
   },
   {
     heading: 'Campus Security & Access',
     detail:
-      'Standard gate security and controlled campus access during scheduled after-school, weekend, and holiday hours.',
+      'Standard gate security and controlled campus access during scheduled after-school, weekend, and holiday sessions.',
   },
   {
     heading: 'Parent & Community Endorsement',
     detail:
-      'Endorsement to share programme updates with enrolled parents and permission to host vetted community learners on weekends and holidays.',
+      'Endorsement to share programme updates with enrolled parents and permission to host vetted community learners during weekend and holiday cohorts.',
   },
 ];
 
@@ -86,72 +86,41 @@ export const HUB_TX_PROVIDES = [
   {
     heading: 'Hardware, Kits & Co-Branding',
     detail:
-      'Robotics kits, microcontrollers, extension boxes, and co-branded backdrops/banners. Operates on BYOD + 5 TechnoXian backup laptops per cohort (optional full fleet available via addendum).',
+      'Robotics kits, microcontrollers, extension boxes, and co-branded campus banners/signage—operating on a BYOD model backed by TechnoXian backup laptops (full fleet options available).',
   },
   {
     heading: 'Curriculum & Vetted Instructors',
     detail:
-      'Globally benchmarked 6-track curriculum for ages 7+, delivered by background- and reference-vetted instructors with guaranteed substitute coverage.',
+      'Globally benchmarked 6-track curriculum for learners aged 7+, delivered by background- and reference-vetted instructors with guaranteed substitute coverage.',
   },
   {
     heading: 'End-to-End Business Operations',
     detail:
-      'Digital and print marketing, parent onboarding, customer support, capped weekend power support, and 100% cashless Paystack billing.',
+      'Digital and print marketing, student onboarding, parent support, scheduled campus power support, and 100% cashless Paystack billing.',
   },
   {
     heading: 'Portal, Demo Days & School Perks',
     detail:
-      'LMS portal, monthly CBT assessments, End-of-Term Campus Demo Days, free upskilling for 1–2 existing school ICT teachers, and 2 complimentary scholarship seats per 40+ active cohort.',
+      'Learning Management Portal, monthly assessments, End-of-Term Campus Demo Days, complimentary upskilling for school ICT teachers, and partner scholarship support.',
   },
 ];
 
-export const HUB_SPLIT_TIERS = [
+export const PROPOSAL_PACK_ITEMS = [
   {
-    key: 'launch',
-    label: 'Launch Tier',
-    range: '15 – 34 Students',
-    minStudents: 15,
-    maxStudents: 34,
-    txPct: 75,
-    schoolPct: 25,
-    schoolNetPct: 22.5,
-    coordPct: 2.5,
+    title: 'Tiered Commercial Schedule',
+    summary:
+      'Full breakdown of our performance-tiered Hub revenue-share bands (Launch, Target & Scale) alongside our School Franchise licensing and royalty schedule.',
   },
   {
-    key: 'target',
-    label: 'Target Tier',
-    range: '35 – 59 Students',
-    minStudents: 35,
-    maxStudents: 59,
-    txPct: 70,
-    schoolPct: 30,
-    schoolNetPct: 27,
-    coordPct: 3,
-    highlight: true,
+    title: 'Custom Campus Revenue Forecast',
+    summary:
+      'A 10–12 month earnings projection modelled specifically around your campus classroom capacity, neighbourhood tuition tier, and target cohort size.',
   },
   {
-    key: 'scale',
-    label: 'Scale Tier',
-    range: '60+ Students',
-    minStudents: 60,
-    maxStudents: Infinity,
-    txPct: 60,
-    schoolPct: 40,
-    schoolNetPct: 36,
-    coordPct: 4,
+    title: 'MOU, SLA & Experience Day Plan',
+    summary:
+      'Complete service-level guarantees, safeguarding & custody protocols, Paystack settlement structure, and a ready-to-run Free 1-Day Campus Demo roadmap.',
   },
-];
-
-export function getHubSplitForStudents(students) {
-  if (students >= 60) return HUB_SPLIT_TIERS[2];
-  if (students >= 35) return HUB_SPLIT_TIERS[1];
-  return HUB_SPLIT_TIERS[0];
-}
-
-export const HUB_REVENUE_TIERS = [
-  { tier: '25 Students (Launch)', students: 25, fee: 35000 },
-  { tier: '40 Students (Target)', students: 40, fee: 35000, highlight: true },
-  { tier: '60 Students (Scale)', students: 60, fee: 35000 },
 ];
 
 export const GOVERNANCE_PILLARS = [
@@ -160,53 +129,53 @@ export const GOVERNANCE_PILLARS = [
     title: 'Clear Operating Roles',
     points: [
       'TechnoXian Nigeria manages curriculum updates, instructor payroll, central marketing, Paystack billing, monthly assessments, Campus Demo Days, and QA.',
-      'School-Appointed Centre Coordinator (ideally the ICT Head) handles facility opening, base power check, and attendance sign-off—receiving a ring-fenced stipend (10% of the Host School’s share).',
-      'Lead Instructor (TechnoXian) delivers classes, conducts monthly portal assessments, and leaves classrooms tidy and reset after every session.',
+      'A School-Appointed Centre Coordinator (ideally the ICT Head) serves as campus point of contact for facility access, power readiness, and attendance sign-off.',
+      'Our Lead Instructor delivers classes, conducts monthly portal assessments, and ensures classrooms are left tidy and reset after every session.',
     ],
   },
   {
     key: 'cashless',
     title: 'Dual-Sided Cashless Transparency',
     points: [
-      'Strict Zero-Cash Policy: all registrations and renewals flow via a dedicated Paystack link tagged with your school’s unique centre code (e.g., TECH-SCHOOL-01).',
-      'Automated Paystack Split Payments (Subaccounts) or direct settlement within 5 business days of month-end with itemized reports.',
-      'Proprietor/Principal receives live read-only Portal dashboard visibility into paid enrolments and attendance.',
+      'Strict Zero-Cash Policy: all registrations and renewals flow through a dedicated Paystack payment link tagged with your school’s unique centre code.',
+      'Automated Paystack settlement options and itemized monthly statements ensure complete visibility with zero manual cash handling.',
+      'School leadership receives live read-only Learning Portal dashboard visibility into active enrolments and attendance.',
     ],
   },
   {
     key: 'sla',
-    title: 'TechnoXian Quality Guarantee (SLA)',
+    title: 'TechnoXian Quality Guarantee',
     points: [
-      'Guaranteed qualified substitute instructor coverage—zero unannounced class cancellations.',
-      'Host School holds the right to request an instructor swap within 7 days for conduct, punctuality, or quality concerns.',
-      'Leave-It-Clean protocol after every session plus an End-of-Term Campus Demo Day showcasing student robots and apps to parents.',
+      'Qualified substitute instructor coverage guarantees consistent delivery with zero unannounced class cancellations.',
+      'Host schools enjoy a responsive instructor quality review and replacement guarantee to protect classroom standards.',
+      'Every term culminates in a Campus Demo Day where learners showcase working robots, apps, and projects to parents.',
     ],
   },
   {
     key: 'safety',
-    title: 'Child Safety & Campus Indemnity',
+    title: 'Child Safety & Campus Safeguarding',
     points: [
-      'All TechnoXian instructors pass documented background and reference checks before campus deployment.',
-      'Weekend and holiday bootcamps enforce strict check-in/check-out registers and mandatory parent/guardian ID verification at pickup.',
-      'Every external learner completes an online Parental Indemnity Waiver & Emergency Medical Contact form during Paystack checkout.',
+      'All TechnoXian instructors complete documented background and reference vetting prior to campus deployment.',
+      'Weekend and holiday bootcamps enforce structured check-in/check-out registers and parent/guardian ID verification at pickup.',
+      'External learners complete mandatory emergency contact and parental consent verification during online registration.',
     ],
   },
   {
     key: 'custody',
-    title: 'Mutual Hardware Custody & Set-Off',
+    title: 'Mutual Hardware Accountability',
     points: [
-      'Stored equipment is logged in a mutually signed Asset Inventory Sheet inside the school’s designated lockable cabinet.',
-      'TechnoXian covers normal wear and tear, classroom component wear, and any loss from TechnoXian staff negligence.',
-      'Verified theft or facility negligence while properly locked in school custody is jointly investigated and settled via Right of Set-Off per the signed MOU.',
+      'Equipment stored on campus is logged in a mutually signed Asset Inventory Sheet inside your designated lockable cabinet.',
+      'TechnoXian covers normal classroom wear and tear as well as ongoing kit maintenance and replenishment.',
+      'Clear custody guidelines and shared inventory sign-offs protect both the host school and TechnoXian hardware.',
     ],
   },
   {
     key: 'terms',
-    title: 'Launch Gate, Exclusivity & Growth Review',
+    title: 'Structured Partnership Governance',
     points: [
-      '15-student Pre-Launch Viability Gate ensures cohorts open strong after a Free 1-Day Campus Robotics & AI Experience Day.',
-      '12-month auto-renewable term with scoped external exclusivity (never restricts internal school ICT teachers or WAEC/NECO classes) and 12-month mutual non-solicitation.',
-      'Collaborative Joint Enrolment Growth Review if active enrolment stays below 25 paying students for 3 consecutive months.',
+      'Every partnership starts with a campus walkthrough and a Free 1-Day Experience Day to validate real parent demand before launch.',
+      'Our agreements protect your school’s regular ICT classes and internal academic curriculum while establishing clear external partnership scope.',
+      'Regular joint performance reviews keep enrolment momentum strong across term clubs and holiday bootcamps.',
     ],
   },
 ];
@@ -214,28 +183,22 @@ export const GOVERNANCE_PILLARS = [
 export const LAUNCH_STEPS = [
   {
     step: '01',
-    title: '20-Minute Facility Walkthrough',
-    detail: 'Inspect 1–3 candidate classrooms, confirm base power and lockable storage, and select the Hub or Franchise model.',
+    title: '20-Minute Walkthrough & Proposal',
+    detail:
+      'We inspect candidate classrooms, review your campus goals, and share a tailored Partnership Proposal & Commercial Schedule for Hub or Franchise.',
   },
   {
     step: '02',
     title: 'Free 1-Day Campus Experience Day',
-    detail: 'TechnoXian brings robotics kits and instructors to your campus at ₦0 cost for a live demo with pupils and parents, opening instant Paystack pre-registration.',
+    detail:
+      'TechnoXian brings robotics kits and instructors to your campus at no cost for a live hands-on demo with pupils and parents, opening instant online pre-registration.',
   },
   {
     step: '03',
-    title: 'Sign MOU & Launch Cohort',
-    detail: 'Once the 15-student Launch Gate is cleared, we deploy co-branding, activate your Paystack centre code, onboard learners to the Portal, and begin Week 1.',
+    title: 'Finalize MOU & Launch Cohort',
+    detail:
+      'Once initial enrolment is confirmed, we deploy co-branding, activate your dedicated Paystack centre code, onboard learners to the Portal, and launch Week 1.',
   },
 ];
 
 export const PARTNER_TECH_CENTRES = [];
-
-export function formatNaira(amount) {
-  return `₦${Math.round(amount).toLocaleString('en-NG')}`;
-}
-
-export function formatMillions(amount) {
-  const m = amount / 1_000_000;
-  return `₦${m.toFixed(2)}M`;
-}

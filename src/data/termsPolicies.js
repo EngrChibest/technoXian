@@ -191,7 +191,7 @@ export const TECHNOXIAN_POLICIES = [
       { type: 'heading', text: '7.0 QUERIES AND COMPLAINTS' },
       {
         type: 'p',
-        text: 'Questions, complaints, or requests relating to these Terms should be addressed to info@technoxiannigeria.ng or finance@technoxiannigeria.com. Where complaints are not satisfactorily addressed, Participants may escalate to the relevant regulatory authority.',
+        text: 'Questions, complaints, or requests relating to these Terms should be addressed to info@technoxiannigeria.com or finance@technoxiannigeria.com. Where complaints are not satisfactorily addressed, Participants may escalate to the relevant regulatory authority.',
       },
 
       { type: 'heading', text: '8.0 CONCLUSION' },
@@ -616,7 +616,7 @@ export const TECHNOXIAN_POLICIES = [
       },
       {
         type: 'p',
-        text: 'Finance Department – TECHNOXIAN NIGERIA | Email: finance@technoxiannigeria.com | Support: info@technoxiannigeria.ng | Website: www.technoxiannigeria.com.',
+        text: 'Finance Department – TECHNOXIAN NIGERIA | Email: finance@technoxiannigeria.com | Support: info@technoxiannigeria.com | Website: www.technoxiannigeria.com.',
       },
 
       { type: 'heading', text: 'CONCLUSION' },
