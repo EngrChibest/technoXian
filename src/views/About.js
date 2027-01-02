@@ -16,7 +16,7 @@ import ModernPageLayout from '../layouts/ModernPageLayout';
 import aboutHeroImg from '../assets/images/section/about/about-hero.png';
 import problemImg from '../assets/images/section/about/problem.png';
 import summaryImg from '../assets/images/section/about/summary.jpg';
-import { INSTITUTIONAL_PARTNERS } from '../data/homeV2Data';
+import PartnerLogoMarquee from '../components/homev2/PartnerLogoMarquee';
 
 import g1 from '../assets/images/section/about/gallery/g1.jpg';
 import g2 from '../assets/images/section/about/gallery/g2.jpg';
@@ -276,25 +276,7 @@ export default function About() {
             })}
           </div>
 
-          <div className="pt-8 border-t border-slate-200/80">
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-slate-500 text-center mb-7">
-              Recognized &amp; Supported by Global Technology Partners
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-center">
-              {INSTITUTIONAL_PARTNERS.map((partner) => (
-                <div
-                  key={partner.name}
-                  className="h-[84px] px-5 rounded-2xl bg-white border border-slate-200/90 flex items-center justify-center"
-                >
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="max-h-[52px] max-w-full object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          <PartnerLogoMarquee surface="mint" cardBg="bg-white" />
         </div>
       </section>
 

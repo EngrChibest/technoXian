@@ -22,6 +22,7 @@ import HomeV2ServiceExplorer from '../components/homev2/HomeV2ServiceExplorer';
 import HomeV2WrcArenas from '../components/homev2/HomeV2WrcArenas';
 import HomeV2TechCentreTeaser from '../components/homev2/HomeV2TechCentreTeaser';
 import HomeV2Footer from '../components/homev2/HomeV2Footer';
+import PartnerLogoMarquee from '../components/homev2/PartnerLogoMarquee';
 import NewsData from '../components/sections/home/NewsData';
 import promoVideo from '../assets/images/section/nxrlab/competition.mp4';
 import {
@@ -29,7 +30,6 @@ import {
   HOME_GALLERY,
   HOME_TESTIMONIALS,
   IMPACT_STATS,
-  INSTITUTIONAL_PARTNERS,
   MEMBERSHIP_PLANS,
 } from '../data/homeV2Data';
 
@@ -154,25 +154,7 @@ export default function HomePreview() {
               ))}
             </div>
 
-            <div className="pt-8 border-t border-slate-200/80">
-              <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-slate-500 text-center mb-7">
-                Recognized &amp; Supported by Global Technology Partners
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-center">
-                {INSTITUTIONAL_PARTNERS.map((partner) => (
-                  <div
-                    key={partner.name}
-                    className="h-[82px] px-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex items-center justify-center hover:border-[#00A859]/40 transition-colors"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-[52px] max-w-full object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+            <PartnerLogoMarquee surface="white" cardBg="bg-[#F8FAFC]" />
           </div>
         </section>
 

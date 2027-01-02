@@ -230,4 +230,12 @@ export const portalApi = {
     });
     return requestJson(`/api/portal.php?${qs.toString()}`);
   },
+
+  // Role-Scoped Notifications (Admin/Staff vs Student)
+  getNotifications: () => requestJson('/api/portal.php?action=get_notifications'),
+  markNotificationsRead: (keys = []) =>
+    requestJson('/api/portal.php?action=mark_notifications_read', {
+      method: 'POST',
+      body: { keys },
+    }),
 };

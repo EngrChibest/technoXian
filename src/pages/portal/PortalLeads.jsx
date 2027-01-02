@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Inbox, Search, Download, Trash2, Eye, X, Loader2 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { portalApi, formatDateTime } from '../../utils/portalApi';
@@ -15,17 +16,34 @@ const LEAD_TABS = [
   { key: 'newsletter', label: 'Newsletter' },
 ];
 
+const VALID_TAB_KEYS = new Set(LEAD_TABS.map((t) => t.key));
+
 const PortalLeads = ({ role, user }) => {
   const isAdmin = role === 'admin';
   const isReadOnly = Boolean(user?.readOnlyRestricted);
   const { showToast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState('tech_centre');
+  const tabFromUrl = searchParams.get('tab');
+  const [activeTab, setActiveTab] = useState(
+    tabFromUrl && VALID_TAB_KEYS.has(tabFromUrl) ? tabFromUrl : 'tech_centre'
+  );
   const [counts, setCounts] = useState({});
   const [rows, setRows] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [selectedRow, setSelectedRow] = useState(null);
+
+  useEffect(() => {
+    if (tabFromUrl && VALID_TAB_KEYS.has(tabFromUrl) && tabFromUrl !== activeTab) {
+      setActiveTab(tabFromUrl);
+    }
+  }, [tabFromUrl, activeTab]);
+
+  const handleSelectTab = (key) => {
+    setActiveTab(key);
+    setSearchParams({ tab: key }, { replace: true });
+  };
 
   const loadLeads = useCallback(async () => {
     setLoading(true);
@@ -100,8 +118,8 @@ const PortalLeads = ({ role, user }) => {
             <button
               key={tab.key}
               type="button"
-              onClick={() => setActiveTab(tab.key)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 ${
+              onClick={() => handleSelectTab(tab.key)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeTab === tab.key
                   ? 'bg-primary text-white shadow-md shadow-primary/20'
                   : 'bg-bg-soft text-text-muted hover:text-secondary'

@@ -215,7 +215,7 @@ try {
             }
 
             $totalLeads = 0;
-            foreach (['roboclub_registrations', 'nxr_lab_inquiries', 'corporate_registrations', 'volunteer_registrations', 'wrc_registrations', 'contact_messages', 'newsletter_subscribers'] as $tbl) {
+            foreach (['tech_centre_partnerships', 'roboclub_registrations', 'nxr_lab_inquiries', 'corporate_registrations', 'volunteer_registrations', 'wrc_registrations', 'contact_messages', 'newsletter_subscribers'] as $tbl) {
                 try {
                     $totalLeads += (int)$pdo->query("SELECT COUNT(*) FROM `{$tbl}`")->fetchColumn();
                 } catch (Throwable $ignored) {}

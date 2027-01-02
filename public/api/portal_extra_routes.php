@@ -570,6 +570,374 @@ function tx_handle_extra_get_routes(PDO $pdo, string $action): bool
         ]);
     }
 
+    // 9. Role-Scoped Portal Notifications (Admin/Staff vs Student)
+    if ($action === 'get_notifications') {
+        $user = tx_require_auth($pdo);
+        $userId = (int)$user['id'];
+        $role = (string)($user['effectiveRole'] ?? $user['role'] ?? 'student');
+        $isAdmin = $role === 'admin';
+        $isStaff = $role === 'staff' || $isAdmin;
+
+        // Ensure read-tracking table exists cleanly
+        try {
+            $pdo->exec(
+                "CREATE TABLE IF NOT EXISTS `portal_notification_reads` (
+                  `user_id` INT UNSIGNED NOT NULL,
+                  `notif_key` VARCHAR(120) NOT NULL,
+                  `read_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                  PRIMARY KEY (`user_id`, `notif_key`),
+                  INDEX `idx_portal_notif_reads_at` (`read_at`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+            );
+        } catch (Throwable $ignored) {}
+
+        $readMap = [];
+        try {
+            $readStmt = $pdo->prepare('SELECT `notif_key` FROM `portal_notification_reads` WHERE `user_id` = ?');
+            $readStmt->execute([$userId]);
+            foreach ($readStmt->fetchAll(PDO::FETCH_COLUMN) as $rk) {
+                $readMap[(string)$rk] = true;
+            }
+        } catch (Throwable $ignored) {}
+
+        $notifications = [];
+
+        if ($isStaff) {
+            $base = $isAdmin ? '/portal/admin' : '/portal/staff';
+
+            // A. Recent Website Form Submissions across ALL 8 tables
+            $leadSources = [
+                'tech_centre' => ['table' => 'tech_centre_partnerships', 'label' => 'School Tech Centre', 'nameCol' => 'school_name', 'subCol' => 'partnership_model'],
+                'roboclub'    => ['table' => 'roboclub_registrations',   'label' => 'RoboClub Form',      'nameCol' => "CONCAT(first_name, ' ', last_name)", 'subCol' => 'learning_focus'],
+                'nxr_lab'     => ['table' => 'nxr_lab_inquiries',        'label' => 'NXR Lab Inquiry',    'nameCol' => 'entity_name', 'subCol' => 'rep_name'],
+                'corporate'   => ['table' => 'corporate_registrations',  'label' => 'Corporate Club',     'nameCol' => 'entity_name', 'subCol' => 'club_name'],
+                'volunteer'   => ['table' => 'volunteer_registrations',  'label' => 'Volunteer Application', 'nameCol' => 'full_name', 'subCol' => 'institution_name'],
+                'wrc'         => ['table' => 'wrc_registrations',        'label' => 'WRC Registration',   'nameCol' => 'full_name', 'subCol' => 'interest_category'],
+                'contact'     => ['table' => 'contact_messages',         'label' => 'Contact Message',    'nameCol' => 'full_name', 'subCol' => 'subject'],
+                'newsletter'  => ['table' => 'newsletter_subscribers',   'label' => 'Newsletter Signup',  'nameCol' => 'full_name', 'subCol' => 'email'],
+            ];
+
+            foreach ($leadSources as $cat => $cfg) {
+                try {
+                    $q = $pdo->query(
+                        "SELECT `id`, {$cfg['nameCol']} AS `primary_name`, `{$cfg['subCol']}` AS `sub_info`, `created_at`
+                         FROM `{$cfg['table']}`
+                         ORDER BY `created_at` DESC, `id` DESC
+                         LIMIT 5"
+                    );
+                    foreach ($q->fetchAll() as $row) {
+                        $name = trim((string)($row['primary_name'] ?? '')) ?: ('Record #' . $row['id']);
+                        $sub = trim((string)($row['sub_info'] ?? ''));
+                        $notifications[] = [
+                            'key'       => "lead:{$cat}:{$row['id']}",
+                            'category'  => 'lead',
+                            'title'     => "New {$cfg['label']}",
+                            'message'   => $sub !== '' ? "{$name} — {$sub}" : "{$name} submitted the {$cfg['label']} form.",
+                            'path'      => "{$base}/leads?tab={$cat}",
+                            'createdAt' => (string)$row['created_at'],
+                        ];
+                    }
+                } catch (Throwable $ignored) {}
+            }
+
+            // B. Pending Payment Verifications & New Enrollments
+            try {
+                $eStmt = $pdo->query(
+                    "SELECT e.`id`, e.`status`, e.`updated_at`, u.`full_name` AS `student_name`, c.`title` AS `course_title`
+                     FROM `portal_enrollments` e
+                     INNER JOIN `portal_users` u ON u.`id` = e.`student_id`
+                     INNER JOIN `portal_courses` c ON c.`id` = e.`course_id`
+                     WHERE e.`status` IN ('payment_submitted', 'pending_payment')
+                     ORDER BY e.`updated_at` DESC, e.`id` DESC
+                     LIMIT 8"
+                );
+                foreach ($eStmt->fetchAll() as $er) {
+                    $isPaymentSubmitted = $er['status'] === 'payment_submitted';
+                    $notifications[] = [
+                        'key'       => "admin_enroll:{$er['id']}:{$er['status']}",
+                        'category'  => 'payment',
+                        'title'     => $isPaymentSubmitted ? 'Payment Awaiting Approval' : 'New Course Application',
+                        'message'   => "{$er['student_name']} — {$er['course_title']}",
+                        'path'      => "{$base}/enrollments",
+                        'createdAt' => (string)$er['updated_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+
+            // C. Recent Portal Account Signups & Security/System Logs (Admin only)
+            if ($isAdmin) {
+                try {
+                    $uStmt = $pdo->query(
+                        "SELECT `id`, `full_name`, `role`, `created_at`
+                         FROM `portal_users`
+                         WHERE `id` <> {$userId}
+                         ORDER BY `created_at` DESC, `id` DESC
+                         LIMIT 5"
+                    );
+                    foreach ($uStmt->fetchAll() as $ur) {
+                        $uRole = ucfirst((string)$ur['role']);
+                        $notifications[] = [
+                            'key'       => "admin_user:{$ur['id']}",
+                            'category'  => 'user',
+                            'title'     => "New {$uRole} Account",
+                            'message'   => "{$ur['full_name']} joined the TechnoXian Portal.",
+                            'path'      => '/portal/admin/users',
+                            'createdAt' => (string)$ur['created_at'],
+                        ];
+                    }
+                } catch (Throwable $ignored) {}
+
+                try {
+                    $lStmt = $pdo->query(
+                        "SELECT `id`, `module`, `action`, `details`, `severity`, `created_at`
+                         FROM `portal_activity_logs`
+                         WHERE `severity` IN ('warning', 'critical')
+                         ORDER BY `created_at` DESC, `id` DESC
+                         LIMIT 5"
+                    );
+                    foreach ($lStmt->fetchAll() as $lr) {
+                        $notifications[] = [
+                            'key'       => "admin_log:{$lr['id']}",
+                            'category'  => 'system',
+                            'title'     => "{$lr['module']}: {$lr['action']}",
+                            'message'   => (string)($lr['details'] ?: 'Review in System Activity Logs.'),
+                            'path'      => '/portal/admin/logs',
+                            'createdAt' => (string)$lr['created_at'],
+                        ];
+                    }
+                } catch (Throwable $ignored) {}
+            } else {
+                // Staff: Recent student quiz submissions
+                try {
+                    $qStmt = $pdo->query(
+                        "SELECT qa.`id`, qa.`percentage`, qa.`submitted_at`, u.`full_name` AS `student_name`, q.`title` AS `quiz_title`
+                         FROM `portal_quiz_attempts` qa
+                         INNER JOIN `portal_users` u ON u.`id` = qa.`student_id`
+                         INNER JOIN `portal_quizzes` q ON q.`id` = qa.`quiz_id`
+                         WHERE qa.`status` = 'submitted'
+                         ORDER BY qa.`submitted_at` DESC, qa.`id` DESC
+                         LIMIT 5"
+                    );
+                    foreach ($qStmt->fetchAll() as $qr) {
+                        $pct = round((float)$qr['percentage']);
+                        $notifications[] = [
+                            'key'       => "staff_quiz:{$qr['id']}",
+                            'category'  => 'quiz',
+                            'title'     => 'CBT Quiz Submitted',
+                            'message'   => "{$qr['student_name']} scored {$pct}% on {$qr['quiz_title']}.",
+                            'path'      => '/portal/staff/quizzes',
+                            'createdAt' => (string)($qr['submitted_at'] ?: gmdate('Y-m-d H:i:s')),
+                        ];
+                    }
+                } catch (Throwable $ignored) {}
+            }
+
+            // D. Recent Staff / Global Announcements
+            try {
+                $aStmt = $pdo->query(
+                    "SELECT `id`, `title`, `body`, `created_at`
+                     FROM `portal_announcements`
+                     WHERE `audience` IN ('all', 'staff')
+                     ORDER BY `created_at` DESC, `id` DESC
+                     LIMIT 5"
+                );
+                foreach ($aStmt->fetchAll() as $ar) {
+                    $notifications[] = [
+                        'key'       => "ann:{$ar['id']}",
+                        'category'  => 'announcement',
+                        'title'     => (string)$ar['title'],
+                        'message'   => mb_substr((string)$ar['body'], 0, 120, 'UTF-8'),
+                        'path'      => "{$base}/announcements",
+                        'createdAt' => (string)$ar['created_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+        } else {
+            // STUDENT / USER-ONLY NOTIFICATIONS (strictly scoped to this user)
+
+            // 1. Global / Student / Enrolled-Course Announcements
+            try {
+                $aStmt = $pdo->prepare(
+                    "SELECT a.`id`, a.`title`, a.`body`, a.`created_at`, c.`title` AS `course_title`
+                     FROM `portal_announcements` a
+                     LEFT JOIN `portal_courses` c ON c.`id` = a.`course_id`
+                     WHERE (a.`course_id` IS NULL AND a.`audience` IN ('all', 'students'))
+                        OR a.`course_id` IN (
+                            SELECT e.`course_id` FROM `portal_enrollments` e
+                            WHERE e.`student_id` = ? AND e.`status` = 'approved'
+                        )
+                     ORDER BY a.`created_at` DESC, a.`id` DESC
+                     LIMIT 8"
+                );
+                $aStmt->execute([$userId]);
+                foreach ($aStmt->fetchAll() as $ar) {
+                    $prefix = !empty($ar['course_title']) ? "[{$ar['course_title']}] " : '';
+                    $notifications[] = [
+                        'key'       => "ann:{$ar['id']}",
+                        'category'  => 'announcement',
+                        'title'     => $prefix . (string)$ar['title'],
+                        'message'   => mb_substr((string)$ar['body'], 0, 120, 'UTF-8'),
+                        'path'      => '/portal/student/announcements',
+                        'createdAt' => (string)$ar['created_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+
+            // 2. Personal Enrollment & Payment Updates
+            try {
+                $eStmt = $pdo->prepare(
+                    "SELECT e.`id`, e.`status`, e.`updated_at`, c.`title` AS `course_title`
+                     FROM `portal_enrollments` e
+                     INNER JOIN `portal_courses` c ON c.`id` = e.`course_id`
+                     WHERE e.`student_id` = ?
+                     ORDER BY e.`updated_at` DESC, e.`id` DESC
+                     LIMIT 6"
+                );
+                $eStmt->execute([$userId]);
+                foreach ($eStmt->fetchAll() as $er) {
+                    $st = (string)$er['status'];
+                    $titleMap = [
+                        'approved'          => 'Enrollment Approved!',
+                        'payment_submitted' => 'Payment Under Review',
+                        'pending_payment'   => 'Payment Pending',
+                        'rejected'          => 'Enrollment Update Required',
+                    ];
+                    $msgMap = [
+                        'approved'          => "You now have full access to {$er['course_title']}.",
+                        'payment_submitted' => "Your payment proof for {$er['course_title']} is being verified.",
+                        'pending_payment'   => "Complete payment to unlock {$er['course_title']}.",
+                        'rejected'          => "Please review admin feedback for {$er['course_title']}.",
+                    ];
+                    $notifications[] = [
+                        'key'       => "stu_enroll:{$er['id']}:{$st}",
+                        'category'  => 'payment',
+                        'title'     => $titleMap[$st] ?? 'Enrollment Update',
+                        'message'   => $msgMap[$st] ?? "Status updated for {$er['course_title']}.",
+                        'path'      => '/portal/student/enrollments',
+                        'createdAt' => (string)$er['updated_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+
+            // 3. Personal Grades Posted / Updated
+            try {
+                $gStmt = $pdo->prepare(
+                    "SELECT g.`id`, g.`grade`, g.`total_score`, g.`updated_at`, c.`title` AS `course_title`
+                     FROM `portal_grades` g
+                     INNER JOIN `portal_courses` c ON c.`id` = g.`course_id`
+                     WHERE g.`student_id` = ?
+                     ORDER BY g.`updated_at` DESC, g.`id` DESC
+                     LIMIT 5"
+                );
+                $gStmt->execute([$userId]);
+                foreach ($gStmt->fetchAll() as $gr) {
+                    $score = round((float)$gr['total_score'], 1);
+                    $notifications[] = [
+                        'key'       => "stu_grade:{$gr['id']}:{$gr['updated_at']}",
+                        'category'  => 'grade',
+                        'title'     => "Grade Published ({$gr['grade']})",
+                        'message'   => "You scored {$score}% in {$gr['course_title']}.",
+                        'path'      => '/portal/student/grades',
+                        'createdAt' => (string)$gr['updated_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+
+            // 4. Certificates Issued
+            try {
+                $cStmt = $pdo->prepare(
+                    "SELECT cert.`id`, cert.`certificate_code`, cert.`issued_at`, c.`title` AS `course_title`
+                     FROM `portal_certificates` cert
+                     INNER JOIN `portal_courses` c ON c.`id` = cert.`course_id`
+                     WHERE cert.`student_id` = ? AND cert.`status` = 'active'
+                     ORDER BY cert.`issued_at` DESC, cert.`id` DESC
+                     LIMIT 5"
+                );
+                $cStmt->execute([$userId]);
+                foreach ($cStmt->fetchAll() as $cr) {
+                    $notifications[] = [
+                        'key'       => "stu_cert:{$cr['id']}",
+                        'category'  => 'certificate',
+                        'title'     => 'Certificate Issued!',
+                        'message'   => "Your verified certificate ({$cr['certificate_code']}) for {$cr['course_title']} is ready.",
+                        'path'      => '/portal/student/grades',
+                        'createdAt' => (string)$cr['issued_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+
+            // 5. Published CBT Quizzes in Approved Courses
+            try {
+                $qStmt = $pdo->prepare(
+                    "SELECT q.`id`, q.`title`, q.`created_at`, c.`title` AS `course_title`
+                     FROM `portal_quizzes` q
+                     INNER JOIN `portal_courses` c ON c.`id` = q.`course_id`
+                     INNER JOIN `portal_enrollments` e ON e.`course_id` = q.`course_id`
+                     WHERE e.`student_id` = ? AND e.`status` = 'approved' AND q.`status` = 'published'
+                     ORDER BY q.`created_at` DESC, q.`id` DESC
+                     LIMIT 5"
+                );
+                $qStmt->execute([$userId]);
+                foreach ($qStmt->fetchAll() as $qr) {
+                    $notifications[] = [
+                        'key'       => "stu_quiz:{$qr['id']}",
+                        'category'  => 'quiz',
+                        'title'     => 'CBT Assessment Available',
+                        'message'   => "{$qr['title']} ({$qr['course_title']})",
+                        'path'      => '/portal/student/quizzes',
+                        'createdAt' => (string)$qr['created_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+
+            // 6. Recent Personal Attendance Records
+            try {
+                $attStmt = $pdo->prepare(
+                    "SELECT a.`id`, a.`status`, a.`session_date`, a.`updated_at`, c.`title` AS `course_title`
+                     FROM `portal_attendance` a
+                     INNER JOIN `portal_courses` c ON c.`id` = a.`course_id`
+                     WHERE a.`student_id` = ?
+                     ORDER BY a.`updated_at` DESC, a.`id` DESC
+                     LIMIT 4"
+                );
+                $attStmt->execute([$userId]);
+                foreach ($attStmt->fetchAll() as $att) {
+                    $stLabel = ucfirst((string)$att['status']);
+                    $notifications[] = [
+                        'key'       => "stu_att:{$att['id']}:{$att['status']}",
+                        'category'  => 'attendance',
+                        'title'     => "Attendance Marked: {$stLabel}",
+                        'message'   => "{$att['course_title']} ({$att['session_date']})",
+                        'path'      => '/portal/student/attendance',
+                        'createdAt' => (string)$att['updated_at'],
+                    ];
+                }
+            } catch (Throwable $ignored) {}
+        }
+
+        // Sort newest first & cap at 25
+        usort($notifications, static function (array $a, array $b): int {
+            return strcmp($b['createdAt'], $a['createdAt']);
+        });
+        $notifications = array_slice($notifications, 0, 25);
+
+        $unreadCount = 0;
+        foreach ($notifications as &$item) {
+            $item['isRead'] = isset($readMap[$item['key']]);
+            if (!$item['isRead']) {
+                $unreadCount++;
+            }
+        }
+        unset($item);
+
+        tx_json_response(200, [
+            'success'       => true,
+            'role'          => $role,
+            'unreadCount'   => $unreadCount,
+            'notifications' => $notifications,
+        ]);
+    }
+
     return false;
 }
 
@@ -1008,6 +1376,41 @@ function tx_handle_extra_post_routes(PDO $pdo, string $action, array $payload): 
         $pdo->prepare("UPDATE `portal_certificates` SET `status` = 'revoked' WHERE `id` = ?")->execute([$certificateId]);
         tx_log_activity($pdo, $actor, 'Grades & Certificates', 'Certificate Revoked', "Revoked certificate #{$certificateId}", 'critical', 'certificate', $certificateId);
         tx_json_response(200, ['success' => true, 'message' => 'Certificate revoked.']);
+    }
+
+    // 10. Mark Notifications Read (Authenticated User — personal UI read state)
+    if ($action === 'mark_notifications_read') {
+        $user = tx_require_auth($pdo);
+        $userId = (int)$user['id'];
+        $keys = $payload['keys'] ?? [];
+
+        if (!is_array($keys) || count($keys) === 0) {
+            tx_json_response(200, ['success' => true, 'marked' => 0]);
+        }
+
+        try {
+            $pdo->exec(
+                "CREATE TABLE IF NOT EXISTS `portal_notification_reads` (
+                  `user_id` INT UNSIGNED NOT NULL,
+                  `notif_key` VARCHAR(120) NOT NULL,
+                  `read_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                  PRIMARY KEY (`user_id`, `notif_key`),
+                  INDEX `idx_portal_notif_reads_at` (`read_at`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+            );
+        } catch (Throwable $ignored) {}
+
+        $stmt = $pdo->prepare('INSERT IGNORE INTO `portal_notification_reads` (`user_id`, `notif_key`) VALUES (?, ?)');
+        $marked = 0;
+        foreach (array_slice($keys, 0, 100) as $rawKey) {
+            $k = tx_clean_str((string)$rawKey, 120);
+            if ($k !== '') {
+                $stmt->execute([$userId, $k]);
+                $marked++;
+            }
+        }
+
+        tx_json_response(200, ['success' => true, 'marked' => $marked]);
     }
 
     return false;

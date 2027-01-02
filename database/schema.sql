@@ -431,3 +431,13 @@ CREATE TABLE IF NOT EXISTS `portal_activity_logs` (
   INDEX `idx_portal_logs_severity` (`severity`),
   INDEX `idx_portal_logs_actor` (`actor_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 22. Portal Notification Read Tracking (Per-User Unread Bell State)
+CREATE TABLE IF NOT EXISTS `portal_notification_reads` (
+  `user_id` INT UNSIGNED NOT NULL,
+  `notif_key` VARCHAR(120) NOT NULL,
+  `read_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`user_id`, `notif_key`),
+  INDEX `idx_portal_notif_reads_at` (`read_at`),
+  CONSTRAINT `fk_portal_notif_reads_user` FOREIGN KEY (`user_id`) REFERENCES `portal_users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
