@@ -161,10 +161,19 @@ const PortalDashboard = ({ role, user }) => {
             <button
               type="button"
               onClick={() => navigate(`/portal/${role}/leads`)}
-              className="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-black text-xs transition-all flex items-center gap-2"
+              className="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-black text-xs transition-all flex items-center gap-2 cursor-pointer"
             >
               <Inbox size={15} /> Form Leads ({stats.totalWebsiteLeads ?? 0})
             </button>
+            {role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => navigate('/portal/admin/cms')}
+                className="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-black text-xs transition-all cursor-pointer"
+              >
+                Website Content
+              </button>
+            )}
           </div>
         </div>
 

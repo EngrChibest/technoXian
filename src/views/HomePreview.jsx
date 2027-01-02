@@ -25,6 +25,7 @@ import HomeV2Footer from '../components/homev2/HomeV2Footer';
 import PartnerLogoMarquee from '../components/homev2/PartnerLogoMarquee';
 import NewsData from '../components/sections/home/NewsData';
 import promoVideo from '../assets/images/section/nxrlab/competition.mp4';
+import { usePublicSiteCms } from '../utils/siteCms';
 import {
   HOME_FAQS,
   HOME_GALLERY,
@@ -70,6 +71,7 @@ export default function HomePreview() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
+  const cms = usePublicSiteCms();
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -114,7 +116,33 @@ export default function HomePreview() {
     setIsMuted(vid.muted);
   };
 
-  const featuredNews = NewsData.slice(0, 3);
+  // Merge live admin CMS content seamlessly with built-in defaults
+  const cmsEvents = (cms.events || []).map((e) => ({
+    id: `cms-event-${e.id}`,
+    image: e.imageUrl,
+    date: e.date,
+    location: e.location,
+    title: e.title,
+    description: e.description,
+    linkUrl: e.linkUrl || '',
+  }));
+
+  const featuredNews =
+    cmsEvents.length > 0 && !cms.settings?.includeDefaultEvents
+      ? cmsEvents.slice(0, 6)
+      : [...cmsEvents, ...NewsData].slice(0, Math.max(3, Math.min(6, cmsEvents.length + 3)));
+
+  const liveStories =
+    cms.stories && cms.stories.length > 0 ? cms.stories : HOME_TESTIMONIALS;
+
+  const cmsHomeGallery = (cms.gallery || [])
+    .filter((g) => g.placement === 'both' || g.placement === 'home')
+    .map((g) => ({ src: g.imageUrl, alt: g.caption, id: `cms-gal-${g.id}` }));
+
+  const liveGallery =
+    cmsHomeGallery.length > 0 && !cms.settings?.includeDefaultGallery
+      ? cmsHomeGallery
+      : [...cmsHomeGallery, ...HOME_GALLERY];
 
   return (
     <div className="tx-home-v2 w-full min-h-screen bg-white text-[#0B1220] overflow-x-clip">
@@ -327,9 +355,9 @@ export default function HomePreview() {
 
             {/* 3-Column Testimonial Cards */}
             <div className="grid md:grid-cols-3 gap-6">
-              {HOME_TESTIMONIALS.map((item, idx) => (
+              {liveStories.map((item, idx) => (
                 <motion.article
-                  key={item.author}
+                  key={item.id || `${item.author}-${idx}`}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -410,6 +438,29 @@ export default function HomePreview() {
                           {item.description}
                         </p>
                       </div>
+                      {item.linkUrl && (
+                        <div className="pt-2">
+                          {item.linkUrl.startsWith('/') ? (
+                            <Link
+                              to={item.linkUrl}
+                              className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#007A41] hover:text-[#00A859]"
+                            >
+                              <span>Learn More</span>
+                              <ArrowRight size={14} />
+                            </Link>
+                          ) : (
+                            <a
+                              href={item.linkUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#007A41] hover:text-[#00A859]"
+                            >
+                              <span>Learn More</span>
+                              <ArrowRight size={14} />
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </motion.article>
                 ))}
@@ -433,9 +484,9 @@ export default function HomePreview() {
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                {HOME_GALLERY.map((photo, idx) => (
+                {liveGallery.map((photo, idx) => (
                   <motion.button
-                    key={idx}
+                    key={photo.id || idx}
                     type="button"
                     whileHover={{ scale: 1.03 }}
                     transition={{ duration: 0.2 }}

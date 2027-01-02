@@ -17,6 +17,7 @@ import aboutHeroImg from '../assets/images/section/about/about-hero.png';
 import problemImg from '../assets/images/section/about/problem.png';
 import summaryImg from '../assets/images/section/about/summary.jpg';
 import PartnerLogoMarquee from '../components/homev2/PartnerLogoMarquee';
+import { usePublicSiteCms } from '../utils/siteCms';
 
 import g1 from '../assets/images/section/about/gallery/g1.jpg';
 import g2 from '../assets/images/section/about/gallery/g2.jpg';
@@ -80,6 +81,16 @@ const INSTITUTIONAL_PILLARS = [
 
 export default function About() {
   const [lightboxImg, setLightboxImg] = useState(null);
+  const cms = usePublicSiteCms();
+
+  const cmsAboutGallery = (cms.gallery || [])
+    .filter((g) => g.placement === 'both' || g.placement === 'about')
+    .map((g) => ({ src: g.imageUrl, alt: g.caption, id: `cms-about-gal-${g.id}` }));
+
+  const liveAboutGallery =
+    cmsAboutGallery.length > 0 && !cms.settings?.includeDefaultGallery
+      ? cmsAboutGallery
+      : [...cmsAboutGallery, ...ABOUT_GALLERY];
 
   return (
     <ModernPageLayout
@@ -298,9 +309,9 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ABOUT_GALLERY.map((photo, idx) => (
+            {liveAboutGallery.map((photo, idx) => (
               <button
-                key={idx}
+                key={photo.id || idx}
                 type="button"
                 onClick={() => setLightboxImg(photo)}
                 className="group relative rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1220] h-[250px] sm:h-[270px] cursor-pointer text-left"

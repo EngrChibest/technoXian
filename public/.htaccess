@@ -19,9 +19,9 @@ Options -Indexes
   # Do not rewrite PHP API routes
   RewriteRule ^api/ - [L]
 
-  # Return a real 404 for missing static assets instead of serving index.html (prevents MIME/blank-page errors)
+  # Return a real 404 for missing static assets or CMS uploads instead of serving index.html
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteRule ^assets/ - [R=404,L]
+  RewriteRule ^(assets|uploads)/ - [R=404,L]
 
   # Serve existing files, directories, and index.html directly
   RewriteRule ^index\.html$ - [L]

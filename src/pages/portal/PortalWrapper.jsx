@@ -14,6 +14,7 @@ const PortalQuizzes = lazy(() => import('./PortalQuizzes'));
 const PortalGradesCertificates = lazy(() => import('./PortalGradesCertificates'));
 const PortalAnnouncements = lazy(() => import('./PortalAnnouncements'));
 const PortalLeads = lazy(() => import('./PortalLeads'));
+const PortalCms = lazy(() => import('./PortalCms'));
 const PortalUsers = lazy(() => import('./PortalUsers'));
 const PortalLogs = lazy(() => import('./PortalLogs'));
 const PortalSettings = lazy(() => import('./PortalSettings'));
@@ -27,6 +28,7 @@ const TAB_TITLES = {
   grades: 'Grades & Certificates',
   announcements: 'Announcements',
   leads: 'Website Form Leads',
+  cms: 'Website Content Manager',
   users: 'Users & Access Control',
   logs: 'System Activity Logs',
   settings: 'Account Settings',
@@ -122,6 +124,12 @@ const PortalWrapper = () => {
           <PortalLeads role={effectiveRole} user={user} />
         ) : (
           <Navigate to="/portal/student" replace />
+        );
+      case 'cms':
+        return effectiveRole === 'admin' ? (
+          <PortalCms user={user} />
+        ) : (
+          <Navigate to={getPortalHomeForUser(user)} replace />
         );
       case 'users':
         return effectiveRole === 'admin' ? (

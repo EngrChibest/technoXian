@@ -66,6 +66,7 @@ const Sidebar = ({ role, user, isOpen, onClose, pendingVerifications = 0 }) => {
       { name: 'Grades & Certificates', icon: Award, path: '/portal/admin/grades' },
       { name: 'Announcements', icon: Bell, path: '/portal/admin/announcements' },
       { name: 'Website Form Leads', icon: Inbox, path: '/portal/admin/leads' },
+      { name: 'Website Content', icon: Globe, path: '/portal/admin/cms' },
       { name: 'Users & Access', icon: Users, path: '/portal/admin/users' },
       { name: 'System Logs', icon: Shield, path: '/portal/admin/logs' },
       { name: 'Account Settings', icon: Settings, path: '/portal/admin/settings' },

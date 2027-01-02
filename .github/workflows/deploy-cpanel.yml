@@ -81,6 +81,7 @@ jobs:
           test -f build/api/auth.php
           test -f build/api/portal.php
           test -f build/api/portal_extra_routes.php
+          test -f build/api/cms.php
           test -f build/api/.htaccess
 
       - name: Check required cPanel FTP secrets
@@ -119,6 +120,7 @@ jobs:
             **/node_modules/**
             .well-known/**
             cgi-bin/**
+            uploads/**
 
       - name: Deploy build/ to cPanel via FTPS (preserving manual api/config.php)
         if: steps.db_config.outputs.generated != 'true'
@@ -142,3 +144,4 @@ jobs:
             api/config.php
             .well-known/**
             cgi-bin/**
+            uploads/**
